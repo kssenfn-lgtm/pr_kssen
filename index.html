@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ROBRUN Casino — kssen_5rp</title>
+<title>ROBRUN Casino × Приватка 5РП — kssen_5rp</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
 :root{
@@ -1255,8 +1255,66 @@ html{scroll-behavior:smooth}
   font-size:10px;color:rgba(245,158,11,.3);line-height:1;
 }
 </style>
+<style id="pv-css">
+.product{display:none}
+body[data-product="robrun"] #product-robrun,body[data-product="5rp"] #product-5rp{display:block}
+.prod-switch{display:flex;gap:6px;margin-bottom:1rem}
+.prod-switch button,.nav-prod button{background:var(--dim);border:1px solid var(--border);border-radius:10px;color:var(--muted);font-family:inherit;font-weight:800;cursor:pointer;transition:all .15s}
+.prod-switch button{flex:1;padding:.55rem .4rem;font-size:11px}
+.nav-prod{display:flex;gap:4px;margin-left:.8rem}
+.nav-prod button{padding:4px 10px;font-size:10px;border-radius:8px;letter-spacing:.3px}
+.prod-switch button:hover,.nav-prod button:hover{border-color:var(--p);color:var(--p2)}
+.prod-switch button.on,.nav-prod button.on{background:var(--pl);border-color:var(--p);color:var(--p2)}
+.navgrp{display:inline-flex;gap:1.2rem}
+body[data-product="5rp"]{--p:#ff8a2b;--p2:#ffb067;--p3:#d96a0b;--pl:rgba(255,138,43,.12);--teal:#19b36b;--teal2:#4ade80;--teall:rgba(25,179,107,.12);--gold:#ffd23f;--gold2:#ffe27a;--goldl:rgba(255,210,63,.10);--ru-white:#ffd23f;--ru-blue:#ff8a2b;--ru-red:#d96a0b}
+body[data-product="5rp"] .btn-p,body[data-product="5rp"] .tgbtn{background:linear-gradient(135deg,#d96a0b,#ff8a2b)!important;color:#160a02!important;box-shadow:0 6px 22px rgba(255,138,43,.35)!important}
+body[data-product="5rp"] .gate-icon{box-shadow:0 8px 28px rgba(255,138,43,.5)}
+body[data-product="5rp"] .h-badge{background:rgba(255,138,43,.12);border-color:rgba(255,138,43,.35);color:#ffb067}
+</style>
+<style id="rp5-css">
+.clip-filters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 1.2rem}
+.clip-chip{background:var(--dim);border:1px solid var(--border);border-radius:20px;padding:5px 12px;font-size:11px;font-weight:700;color:var(--muted);cursor:pointer;font-family:inherit;transition:all .15s}
+.clip-chip:hover{border-color:rgba(255,138,43,.5);color:var(--p2)}
+.clip-chip.on{background:var(--pl);border-color:var(--p);color:var(--p2)}
+.clip-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.9rem}
+.clip-card{background:var(--bg1);border:1px solid var(--border);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:all .22s;position:relative}
+.clip-card:hover{border-color:rgba(255,138,43,.35);transform:translateY(-3px);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.clip-thumb{height:130px;display:flex;align-items:center;justify-content:center;font-size:34px;position:relative;background:linear-gradient(135deg,rgba(255,138,43,.18),rgba(25,179,107,.10)),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 8px,transparent 8px 16px)}
+.clip-play{position:absolute;right:10px;bottom:10px;width:30px;height:30px;border-radius:50%;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:11px;color:#fff}
+.clip-body{padding:.9rem 1rem 1rem;display:flex;flex-direction:column;gap:.4rem;flex:1}
+.clip-meta{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+.clip-body h3{font-size:14px;font-weight:800;line-height:1.3}
+.clip-body p{font-size:12px;color:var(--muted);line-height:1.6;flex:1}
+.clip-act{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;margin-top:.4rem;padding:.55rem .8rem;border-radius:9px;font-size:12px;font-weight:800;text-decoration:none;border:1px solid rgba(255,138,43,.4);background:var(--pl);color:var(--p2);cursor:pointer;font-family:inherit;transition:all .15s;text-align:center}
+.clip-act:hover{background:var(--p);color:#111}
+.clip-act.dis{opacity:.5;cursor:default;pointer-events:none}
+.clip-act.up{border-color:rgba(255,210,63,.35);background:var(--goldl);color:var(--gold2)}
+.clip-act.up:hover{background:var(--gold);color:#111}
+.clip-card.locked .clip-thumb,.clip-card.locked h3,.clip-card.locked p{filter:blur(3px);opacity:.55;user-select:none}
+.clip-empty{padding:2rem;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--border2);border-radius:14px}
+</style>
 </head>
 <body class="locked">
+<script id="pv-early">
+var PRODUCTS={
+ 'robrun':{key:'robrun',tag:'ROBRUN',icon:'🎰',gateTitle:'ROBRUN <span>Casino</span>',sub:'Приватная тактика · by kssen_5rp',logo:'ROB<span>RUN</span> Casino',title:'ROBRUN Casino — kssen_5rp',updWord:'тактики',upWord:'Купить тактику',
+  store:{access:'rr_access',tier:'rr_tier',used:'rr_used_codes',used2:'rr_used',since:'rr_since',code:'rr_code',token:'rr_token'},
+  gateDesc:{base:'Тактика + схема · обновления не включены',full:'Тактика + разборы · обновления 30 дней',vip:'Всё + личный разбор с создателем · обновления навсегда'},
+  buyHead:{icon:'📊',st:'Купить тактику',h3:'ROBRUN Casino — Приватный канал'},
+  buyDesc:{base:'Тактика + схема ставок',full:'Тактика + разборы',vip:'Всё + личный разбор'}},
+ '5rp':{key:'5rp',tag:'Приватка 5РП',icon:'🎬',gateTitle:'ПРИВАТКА <span>5РП</span>',sub:'Закрытый доступ · by kssen_5rp',logo:'ПРИВАТКА <span>5РП</span>',title:'Приватка 5РП — kssen_5rp',updWord:'приватки',upWord:'Улучшить подписку',
+  store:{access:'rp5_access',tier:'rp5_tier',used:'rp5_used_codes',used2:'rp5_used',since:'rp5_since',code:'rp5_code',token:'rp5_token'},
+  gateDesc:{base:'Архив клипов на момент покупки · без новых',full:'Архив + новые клипы 30 дней',vip:'Всё + консультация · новые клипы навсегда'},
+  buyHead:{icon:'🎬',st:'Получить доступ',h3:'Приватка 5РП — закрытый доступ'},
+  buyDesc:{base:'Архив клипов',full:'Архив + новые клипы',vip:'Всё + консультация'}}
+};
+var PRODUCT=(function(){var h=(location.hash||'').toLowerCase();if(h==='#5rp'||h==='#rp5')return '5rp';if(h==='#robrun')return 'robrun';try{var l=localStorage.getItem('pv_last');if(l&&PRODUCTS[l])return l;}catch(e){}return 'robrun';})();
+document.body.setAttribute('data-product',PRODUCT);
+function _K(n){return PRODUCTS[PRODUCT].store[n];}
+function _tgp(){return PRODUCTS[PRODUCT].tag+':';}
+function _updWord(){return PRODUCTS[PRODUCT].updWord;}
+</script>
+
 
 <div id="scan-line"></div>
 <div id="particles"></div>
@@ -1285,10 +1343,14 @@ html{scroll-behavior:smooth}
   <div class="gate-card">
 
     <div class="gate-glow-inner"></div>
+    <div class="prod-switch" id="gate-prod-switch">
+      <button type="button" data-p="robrun" onclick="setProduct('robrun')">🎰 ROBRUN Casino</button>
+      <button type="button" data-p="5rp" onclick="setProduct('5rp')">🎬 Приватка 5РП</button>
+    </div>
     <div class="gate-logo">
-      <div class="gate-icon">🎰</div>
-      <h2>ROBRUN <span>Casino</span></h2>
-      <p>Приватная тактика · by kssen_5rp</p>
+      <div class="gate-icon" id="gate-icon">🎰</div>
+      <h2 id="gate-title">ROBRUN <span>Casino</span></h2>
+      <p id="gate-sub">Приватная тактика · by kssen_5rp</p>
     </div>
 
     <div class="prices-label">Выбери тариф</div>
@@ -1396,20 +1458,25 @@ html{scroll-behavior:smooth}
     <a href="https://t.me/zxkssen5rp" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.7rem;padding:.55rem;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);font-size:11px;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='rgba(200,200,200,.25)';this.style.color='var(--p2)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">
       💬 Поддержка — @zxkssen5rp
     </a>
+    <button class="unlock-dot" onclick="devUnlock()">·</button>
   </div>
 </div>
 
 <nav>
-  <a href="#" onclick="[window,document.documentElement,document.body].forEach(function(el){try{el.scrollTo({top:0,behavior:'smooth'});}catch(e){}});document.documentElement.scrollTop=0;document.body.scrollTop=0;return false;" style="text-decoration:none;color:inherit;cursor:pointer" class="nav-logo">ROB<span>RUN</span> Casino</a>
+  <a href="#" onclick="[window,document.documentElement,document.body].forEach(function(el){try{el.scrollTo({top:0,behavior:'smooth'});}catch(e){}});document.documentElement.scrollTop=0;document.body.scrollTop=0;return false;" style="text-decoration:none;color:inherit;cursor:pointer" class="nav-logo" id="nav-logo">ROB<span>RUN</span> Casino</a>
+  <div class="nav-prod" id="nav-prod">
+    <button type="button" data-p="robrun" onclick="setProduct('robrun')">🎰 ROBRUN</button>
+    <button type="button" data-p="5rp" onclick="setProduct('5rp')">🎬 5РП</button>
+  </div>
   <div class="nav-links">
-    <a href="#tactic">Тактика</a>
-    <a href="#bankroll">По банкролу</a>
+    <span class="navgrp" data-for="robrun"><a href="#tactic">Тактика</a><a href="#bankroll">По банкролу</a></span><span class="navgrp" data-for="5rp"><a href="#inside">Что внутри</a><a href="#clips">Клипы</a></span>
     <a href="#buy">Доступ</a>
-    <button onclick="openUpd()" style="cursor:pointer;color:var(--gold2);border:1px solid rgba(245,158,11,.35);border-radius:6px;padding:3px 10px;background:var(--goldl);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase">Купить одно обновление тактики</button>
-    <button onclick="openGateUpgrade()" style="cursor:pointer;color:var(--p2);border:1px solid rgba(200,200,200,.22);border-radius:6px;padding:3px 10px;background:var(--pl);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase">Купить тактику</button>
+    <button onclick="openUpd()" style="cursor:pointer;color:var(--gold2);border:1px solid rgba(245,158,11,.35);border-radius:6px;padding:3px 10px;background:var(--goldl);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase">Купить одно обновление <span class="upd-word">тактики</span></button>
+    <button onclick="openGateUpgrade()" style="cursor:pointer;color:var(--p2);border:1px solid rgba(200,200,200,.22);border-radius:6px;padding:3px 10px;background:var(--pl);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase"><span class="up-word">Купить тактику</span></button>
   </div>
 </nav>
 
+<div id="product-robrun" class="product">
 <div class="hero" style="position:relative;overflow:hidden;padding:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center">
   <!-- CINEMATIC BG LAYERS -->
   <div class="hero-bg"></div>
@@ -1850,13 +1917,111 @@ html{scroll-behavior:smooth}
     </div>
   </div>
 
+
+</div>
+
+<div id="product-5rp" class="product">
+<div class="hero" style="position:relative;overflow:hidden;padding:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <canvas id="hero-canvas-5" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.6"></canvas>
+  <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(0,0,0,.08) 2px,rgba(0,0,0,.08) 4px);animation:scanMove 8s linear infinite"></div>
+  <div style="position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(0,0,0,.7) 100%)"></div>
+  <div class="hero-corner tl"></div>
+  <div class="hero-corner tr"></div>
+  <div class="hero-corner bl"></div>
+  <div class="hero-corner br"></div>
+  <div class="float-chip fc1">🎬</div>
+  <div class="float-chip fc2">🚗</div>
+  <div class="float-chip fc3">💸</div>
+  <div class="float-chip fc4">🏙️</div>
+  <div class="float-chip fc5">🚔</div>
+  <div class="float-chip fc6">🎥</div>
+
+  <div style="position:relative;z-index:2;text-align:center;padding:3rem 1rem;width:100%;max-width:900px">
+    <div class="h-badge" style="animation:fu .4s ease both">🔒 Приват · by kssen_5rp</div>
+    <div class="glitch-wrap" style="margin-bottom:.8rem">
+      <h1 class="glitch-title" data-text="ПРИВАТКА 5РП">ПРИВАТКА 5РП</h1>
+    </div>
+    <div class="hero-sub-line">
+      <span class="type-text" id="type-txt-5"></span><span class="type-cursor">|</span>
+    </div>
+    <div class="hero-divider"></div>
+    <div class="cinematic-stats">
+      <div class="cs-item"><div class="cs-num">🎬</div><div class="cs-label">клипы с разбором</div><div class="cs-sub">всё важное по 5РП</div></div>
+      <div class="cs-sep">+</div>
+      <div class="cs-item cs-highlight"><div class="cs-num">⚡</div><div class="cs-label">новое по мере выхода</div><div class="cs-sub">зависит от тарифа</div></div>
+      <div class="cs-sep">+</div>
+      <div class="cs-item"><div class="cs-num">🔒</div><div class="cs-label">закрытый доступ</div><div class="cs-sub">по коду после оплаты</div></div>
+    </div>
+    <div class="hero-btns" style="margin-top:2rem">
+      <a href="#buy" class="btn-p btn-epic">🔓 Получить доступ</a>
+      <a href="#inside" class="btn-s">Что внутри ↓</a>
+    </div>
+  </div>
+</div>
+
+<hr class="d">
+
+<div class="wrap fadein" id="inside">
+  <div class="sl">Что внутри</div><div class="st">Всё важное для 5РП</div>
+  <div class="ss">Клипы с разбором по темам. Лента пополняется — новое выходит по мере записи.</div>
+  <div class="tgrid" id="cat-grid"></div>
+</div>
+
+<hr class="d">
+
+<div class="wrap fadein" id="clips">
+  <div class="sl">Лента</div><div class="st">Клипы</div>
+  <div class="ss">Фильтруй по теме. Что доступно именно тебе — зависит от тарифа: закрытые клипы помечены замком.</div>
+  <div class="clip-filters" id="clip-filters"></div>
+  <div class="clip-grid" id="clip-grid"></div>
+  <div class="clip-empty" id="clip-empty" style="display:none">Пока пусто — клипы скоро появятся.</div>
+</div>
+
+<hr class="d">
+
+<div class="wrap fadein" id="how">
+  <div class="sl">Как это работает</div><div class="st">4 шага до доступа</div>
+  <div class="story-card fadein"><h3>1 · Выбери тариф</h3><p>Базовый, Полный или VIP — в начале страницы или в блоке «Доступ». Цена сразу пересчитывается в твою валюту.</p></div>
+  <div class="story-card fadein"><h3>2 · Оплати</h3><p>Картой, криптой, скинами Steam или звёздами Telegram — как удобно. Всё идёт через @zxkssen5rp.</p></div>
+  <div class="story-card fadein"><h3>3 · Получи код</h3><p>После оплаты напиши в Telegram — проверю и пришлю <strong>10-значный код</strong> под твой тариф.</p></div>
+  <div class="story-card fadein"><h3>4 · Введи код</h3><p>Код вводится в окне доступа. Страница откроется, клипы будут в ленте.</p></div>
+  <div class="story-card fadein"><h3>❓ Что входит в тарифы</h3><p><strong>Базовый</strong> — архив клипов на момент покупки, без новых. <strong>Полный</strong> — плюс новые клипы 30 дней. <strong>VIP</strong> — новые клипы навсегда, VIP-клипы и личная консультация.</p></div>
+  <div class="story-card fadein"><h3>❓ Код не подходит</h3><p>Код одноразовый и привязывается к браузеру, где его ввели. Сменил устройство или код не принимает — напиши в поддержку @zxkssen5rp.</p></div>
+</div>
+
+  <div class="vip-review-section" id="vip-review-5rp" style="display:none">
+    <div class="sl">VIP</div>
+    <div class="st">Личная консультация с создателем</div>
+    <div class="vip-review-card">
+      <span class="vip-crown">👑</span>
+      <div class="vip-review-title">Личная консультация с <em>создателем</em></div>
+      <p class="vip-review-sub">Разговор 1 на 1 в Discord: разберём твою ситуацию на проекте и что из архива смотреть в первую очередь.</p>
+      <ul class="vip-bullets">
+        <li>Разбор твоей ситуации на проекте</li>
+        <li>Подскажу, какие клипы из архива смотреть под твою цель</li>
+        <li>Ответы на вопросы по 5РП</li>
+        <li>Голосовой разбор в Discord</li>
+      </ul>
+      <a href="#" class="dc-btn" onclick="return openDiscordDM(event)">
+        <svg viewBox="0 0 24 24"><path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057c.001.022.015.04.034.051a19.9 19.9 0 0 0 5.993 3.03.077.077 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.11 13.11 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03z"/></svg>
+        Записаться на консультацию — Discord
+      </a>
+      <div class="dc-hint">Discord: <b>zxkssen</b> · по клику скопируется готовый текст — вставь его в личку и допиши свои данные</div>
+    </div>
+  </div>
+
+
+</div>
+
 <hr class="d">
 
 <div class="wrap fadein" id="buy">
-  <div class="sl">Доступ</div><div class="st">Купить тактику</div>
+  <div class="sl">Доступ</div><div class="st" id="buy-st">Купить тактику</div>
   <div class="buy-wrap">
-    <div style="font-size:38px;margin-bottom:.4rem">📊</div>
-    <h3>ROBRUN Casino — Приватный канал</h3>
+    <div style="font-size:38px;margin-bottom:.4rem" id="buy-icon">📊</div>
+    <h3 id="buy-h3">ROBRUN Casino — Приватный канал</h3>
     <p>Написать в тг, выбрать тариф — получить код доступа</p>
     <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:.5rem">① Выбери тариф</div>
     <div class="price-cards">
@@ -2007,7 +2172,7 @@ html{scroll-behavior:smooth}
 </div>
 
 <footer>
-  <strong>ROBRUN Casino Tactic</strong> · by kssen_5rp · Только для подписчиков<br>
+  <strong>ROBRUN Casino × Приватка 5РП</strong> · by kssen_5rp · Только для подписчиков<br>
   <span style="font-size:9px;opacity:.35;margin-top:.3rem;display:block">Перепродажа и распространение запрещены.</span>
 </footer>
 
@@ -2046,7 +2211,7 @@ let pmSelectedUrl='';
 function pmUpdPrice(){
   const local=calcPrice(pmStars,pmKey);
   const tierName=pmCurTier==='base'?'Базовый 300⭐':pmCurTier==='full'?'Полный 500⭐':'VIP 800⭐';
-  const msg=`Хочу ${tierName} | Оплата: ${pmLabel} | Цена: ${local}`;
+  const msg=`${_tgp()} хочу ${tierName} | Оплата: ${pmLabel} | Цена: ${local}`;
   pmSelectedUrl='https://t.me/zxkssen5rp?text='+encodeURIComponent(msg);
   document.getElementById('pm-local').textContent=local;
   document.getElementById('pm-stars').textContent=pmStars+' ⭐';
@@ -2130,12 +2295,19 @@ function showToast(msg){
 })();
 
 // ══ CODES — одноразовые через localStorage ══
-const USED_KEY='rr_used_codes';
+// 🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟 КЛЮЧИ ЗДЕСЬ 🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟
+const TIER_CODES={
+  base: '',
+  full: '',
+  vip:  ''
+};
+// 🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟
+var USED_KEY=_K('used');
 function getUsed(){try{return JSON.parse(localStorage.getItem(USED_KEY)||'[]')}catch{return[]}}
 function markUsed(code){const u=getUsed();u.push(code);localStorage.setItem(USED_KEY,JSON.stringify(u))}
 function isUsed(code){return getUsed().includes(code)}
 
-const ACCESS_KEY='rr_access';
+var ACCESS_KEY=_K('access');
 // не пропускаем автоматически — gate всегда показывается при открытии
 // (доступ открывается только через код)
 
@@ -2179,7 +2351,7 @@ function updCryptoBtn(){
     return;
   }
   var price=calcPrice(planStars,payKey), tn=_tierName();
-  var msg='Хочу доступ — '+tn+' '+planStars+'⭐ | Оплата: '+payMethod+' | Цена: '+price;
+  var msg=_tgp()+' хочу доступ — '+tn+' '+planStars+'⭐ | Оплата: '+payMethod+' | Цена: '+price;
   if(row) row.innerHTML='Тариф: <b>'+tn+' · '+planStars+' ⭐</b> &nbsp;·&nbsp; К оплате: <b>'+price+'</b>';
   btn.className='crypto-pay ready';
   btn.setAttribute('href','https://t.me/zxkssen5rp?text='+encodeURIComponent(msg));
@@ -2201,7 +2373,7 @@ function updLink(){
     if(line) line.textContent=tierName+': '+selectedPrice;
     confirmBtn.style.display='none';
     if(window.skinsGameLabel){
-      const msg='Хочу оплатить скинами — игра: '+window.skinsGameLabel+' | Подписка: '+tierLabel+' | Цена: '+selectedPrice;
+      const msg=_tgp()+' хочу оплатить скинами — игра: '+window.skinsGameLabel+' | Подписка: '+tierLabel+' | Цена: '+selectedPrice;
       tgbtn.href='https://t.me/zxkssen5rp?text='+encodeURIComponent(msg);
       tgbtn.textContent='✈ Оплатить скинами '+window.skinsGameLabel+' — '+tierName+' '+selectedPrice+' → @zxkssen5rp';
     } else {
@@ -2210,7 +2382,7 @@ function updLink(){
     }
     tgbtn.style.display='flex';
   } else if(payTab==='stars'){
-    const msg='Хочу доступ — '+tierLabel+' | Оплата: Telegram Stars';
+    const msg=_tgp()+' хочу доступ — '+tierLabel+' | Оплата: Telegram Stars';
     tgbtn.href='https://t.me/zxkssen5rp?text='+encodeURIComponent(msg);
     tgbtn.textContent='✈ Оплатить '+tierName+' — '+planStars+' ⭐ → @zxkssen5rp';
     tgbtn.style.display='flex';
@@ -2222,7 +2394,7 @@ function updLink(){
     updCryptoBtn();
   } else if(payKey){
     // карта с выбранной валютой
-    const msg='Хочу доступ — '+tierLabel+' | Оплата: '+payMethod+' | Цена: '+price;
+    const msg=_tgp()+' хочу доступ — '+tierLabel+' | Оплата: '+payMethod+' | Цена: '+price;
     confirmBtn.href='https://t.me/zxkssen5rp?text='+encodeURIComponent(msg);
     confirmBtn.textContent='✈ Оплатить '+tierName+' — '+price+' → @zxkssen5rp';
     confirmBtn.style.display='flex';
@@ -2260,7 +2432,7 @@ function tryCodeEl(inp){
   var okEl=errEl.nextElementSibling;
   // используем основную логику tryCode
   var allCodes=typeof TIER_CODES!=='undefined'?Object.values(TIER_CODES):[];
-  function isUsed2(v){try{return(JSON.parse(localStorage.getItem('rr_used')||'[]')).includes(v);}catch(e){return false;}}
+  function isUsed2(v){try{return(JSON.parse(localStorage.getItem(_K('used2'))||'[]')).includes(v);}catch(e){return false;}}
   if(!allCodes.includes(val)){errEl.textContent='❌ Неверный код';errEl.style.display='block';setTimeout(function(){errEl.style.display='none';},3000);return;}
   if(isUsed2(val)){errEl.textContent='❌ Код уже введён';errEl.style.display='block';setTimeout(function(){errEl.style.display='none';},3000);return;}
   // делегируем в основной tryCode
@@ -2277,13 +2449,13 @@ function tryCode(){
   const ok=document.getElementById('code-ok');
   const allCodes=Object.values(TIER_CODES);
   if(!allCodes.includes(val)){err.textContent='❌ Неверный код';err.style.display='block';setTimeout(()=>err.style.display='none',3000);return;}
-  if(isUsed(val)){err.textContent='❌ Код уже введён';err.style.display='block';setTimeout(()=>err.style.display='none',3000);return;}
+  if(isUsed(val) && localStorage.getItem(_K('code'))!==val){err.textContent='❌ Код уже введён';err.style.display='block';setTimeout(()=>err.style.display='none',3000);return;}
   // определяем тариф
   let userTier='base';
   if(val===TIER_CODES.vip) userTier='vip';
   else if(val===TIER_CODES.full) userTier='full';
   else userTier='base';
-  markUsed(val);localStorage.setItem(ACCESS_KEY,'1');localStorage.setItem('rr_tier',userTier);
+  if(localStorage.getItem(_K('code'))!==val){markUsed(val);localStorage.setItem(_K('since'),String(Date.now()));}localStorage.setItem(ACCESS_KEY,'1');localStorage.setItem(_K('tier'),userTier);localStorage.setItem(_K('code'),val);
   ok.style.display='block';
   applyTierAccess(userTier);
   setTimeout(()=>{
@@ -2295,6 +2467,7 @@ function tryCode(){
   },800);
 }
 document.getElementById('code-inp').addEventListener('keydown',e=>{if(e.key==='Enter')tryCode()});
+function devUnlock(){if(localStorage.getItem('pv_owner')!=='1')return;document.getElementById('gate').style.display='none';document.body.classList.remove('locked')}
 updLink();
 
 // ══ CONFETTI ══
@@ -2658,8 +2831,8 @@ const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target
 document.querySelectorAll('.fadein').forEach(el=>obs.observe(el));
 
 // ══ HERO CANVAS — PARTICLES ══
-(function(){
-  const canvas=document.getElementById('hero-canvas');if(!canvas)return;
+['hero-canvas','hero-canvas-5'].forEach(function(_cid){
+  const canvas=document.getElementById(_cid);if(!canvas)return;
   const ctx=canvas.getContext('2d');
   let W,H,pts=[];
   function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
@@ -2699,12 +2872,12 @@ document.querySelectorAll('.fadein').forEach(el=>obs.observe(el));
     requestAnimationFrame(draw);
   }
   draw();
-})();
+});
 
 // ══ TYPEWRITER ══
-(function(){
-  const lines=['Зашёл с 79 фишками — вышел с 3000 по 5К','15 000 000 монет за одну сессию','Не удача. Система.','Приватная тактика · kssen_5rp'];
-  const el=document.getElementById('type-txt');if(!el)return;
+[['type-txt',['Зашёл с 79 фишками — вышел с 3000 по 5К','15 000 000 монет за одну сессию','Не удача. Система.','Приватная тактика · kssen_5rp']],['type-txt-5',['Клипы и разборы по GTA 5 RP','Всё важное для 5РП — в одном месте','Новые клипы — по мере выхода','Закрытый доступ · kssen_5rp']]].forEach(function(_tw){
+  const lines=_tw[1];
+  const el=document.getElementById(_tw[0]);if(!el)return;
   let li=0,ci=0,del=false,pause=0;
   function tick(){
     if(pause>0){pause--;setTimeout(tick,30);return;}
@@ -2718,7 +2891,7 @@ document.querySelectorAll('.fadein').forEach(el=>obs.observe(el));
     }
   }
   setTimeout(tick,800);
-})();
+});
 
 // ══ COUNTER ANIMATION ══
 (function(){
@@ -2870,7 +3043,7 @@ buildAllProfitMaps();
           var tl = tier==='base'?'Базовый 300⭐':tier==='full'?'Полный 500⭐':'VIP 800⭐';
           var ckey = window.skinsCurKey||'USD';
           var price = typeof calcPrice==='function'?calcPrice(typeof planStars!=='undefined'?planStars:300, ckey):'';
-          var msg = 'Хочу купить подписку — '+tl+' | Оплата скинами: '+label+(price?' | Цена: '+price:'');
+          var msg = _tgp()+' хочу купить подписку — '+tl+' | Оплата скинами: '+label+(price?' | Цена: '+price:'');
           var btn=document.getElementById('tgbtn');
           if(btn) btn.href='https://t.me/zxkssen5rp?text='+encodeURIComponent(msg);
           // активируем кнопку подтвердить
@@ -2908,13 +3081,13 @@ buildAllProfitMaps();
     msg.className='renew-code-msg';
     if(!val){msg.className='renew-code-msg err';msg.textContent='❌ Введи код';return;}
     var codes=typeof TIER_CODES!=='undefined'?Object.values(TIER_CODES):[];
-    var used=[];try{used=JSON.parse(localStorage.getItem('rr_used_codes')||'[]');}catch(e){}
+    var used=[];try{used=JSON.parse(localStorage.getItem(_K('used'))||'[]');}catch(e){}
     if(!codes.includes(val)){msg.className='renew-code-msg err';msg.textContent='❌ Неверный код';}
     else if(used.includes(val)){msg.className='renew-code-msg err';msg.textContent='❌ Код уже введён';}
     else{
       used.push(val);
-      try{localStorage.setItem('rr_used_codes',JSON.stringify(used));}catch(e){}
-      try{localStorage.setItem('rr_access','1');}catch(e){}
+      try{localStorage.setItem(_K('used'),JSON.stringify(used));}catch(e){}
+      try{localStorage.setItem(_K('access'),'1');}catch(e){}
       msg.className='renew-code-msg ok';msg.textContent='✅ Подписка обновлена!';
       var gate=document.getElementById('gate');if(gate)gate.style.display='none';
       document.body.classList.remove('locked');
@@ -2942,7 +3115,7 @@ buildAllProfitMaps();
     <!-- header -->
     <div style="text-align:center;margin-bottom:1.4rem">
       <div style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:18px;font-size:28px;background:linear-gradient(135deg,rgba(220,220,220,.18),rgba(239,68,68,.3));border:1px solid rgba(245,158,11,.4);box-shadow:0 8px 28px rgba(245,158,11,.35);margin-bottom:.7rem;animation:iconPulse 2.5s ease-in-out infinite">🔄</div>
-      <h2 style="font-size:19px;font-weight:900;letter-spacing:-.3px">Одно обновление тактики</h2>
+      <h2 style="font-size:19px;font-weight:900;letter-spacing:-.3px">Одно обновление <span class="upd-word">тактики</span></h2>
       <p style="font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:1px;text-transform:uppercase">Разовый доступ к новой версии</p>
     </div>
     <!-- fixed price badge -->
@@ -3011,7 +3184,7 @@ buildAllProfitMaps();
     </div>
     <!-- tg button -->
     <a id="upd-tgbtn" href="https://t.me/zxkssen5rp" target="_blank" class="tgbtn" style="background:linear-gradient(135deg,rgba(180,80,20,1),var(--gold),rgba(220,100,30,1))">✈ Написать @zxkssen5rp</a>
-    <div class="gate-note" style="margin-top:.8rem">Оплати → напиши @zxkssen5rp → получи обновление тактики</div>
+    <div class="gate-note" style="margin-top:.8rem">Оплати → напиши @zxkssen5rp → получи обновление <span class="upd-word">тактики</span></div>
 
 
   </div>
@@ -3063,7 +3236,7 @@ function selUptCur(el,key,label){
 }
 function updUptLink(){
   const price=calcPrice(UPD_STARS, updKey);
-  let msg='Хочу купить одно обновление тактики — 300⭐';
+  let msg=_tgp()+' хочу купить одно обновление '+_updWord()+' — 300⭐';
   if(updTab==='skins' && window.updSkinsGameLabel){
     const skinPrice=calcPrice(UPD_STARS, window.updSkinsCurKey||'USD');
     msg+=' | Оплата скинами: '+window.updSkinsGameLabel+' | Цена: '+skinPrice;
@@ -3378,7 +3551,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePlan
 
         // цены всех трёх тарифов
         var allPrices = PLANS.map(function(p){return p.name+': '+fmtSkinPrice(p.stars, buySkinsCur);}).join(' / ');
-        var msg = 'Хочу оплатить скинами — игра: '+game
+        var msg = _tgp()+' хочу оплатить скинами — игра: '+game
           +' | Подписка: [Выберите: Базовый/Полный/VIP]'
           +' | Цены: '+allPrices;
         var url = 'https://t.me/zxkssen5rp?text='+encodeURIComponent(msg);
@@ -3406,7 +3579,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePlan
 </script>
 <script id="tier-js">
 // ── TIER ACCESS ──
-function applyTierAccess(tier){
+function _applyRobrunAccess(tier){
   // base: только tactic (sp0 только), bankroll заблокирован
   // full: tactic все + bankroll, vip-review нет
   // vip: всё + vip-review
@@ -3428,6 +3601,7 @@ function applyTierAccess(tier){
       var lockDiv = document.createElement('div');
       lockDiv.style.cssText='position:absolute;inset:0;background:rgba(5,7,16,.85);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;border-radius:16px;gap:.5rem';
       lockDiv.innerHTML='<div style="font-size:28px">🔒</div><div style="font-size:13px;font-weight:800;color:rgba(255,255,255,.7)">Доступно в Полном тарифе</div><a href="#buy" style="font-size:11px;color:var(--teal2);font-weight:700;text-decoration:none">↑ Купить Полный — 500 ⭐ ≈ '+(typeof calcPrice==='function'?calcPrice(500,typeof _priceKey==='function'?_priceKey():'RUB'):'')+'</a>';
+      var _old=bankroll.querySelector('[style*="backdrop-filter"]');if(_old)_old.remove();
       bankroll.appendChild(lockDiv);
     }
     if(vipReview) vipReview.style.display='none';
@@ -3444,6 +3618,22 @@ function applyTierAccess(tier){
   }
 }
 
+function applyTierAccess(tier){
+  if(PRODUCT==='5rp'){
+    var v5=document.getElementById('vip-review-5rp'); if(v5) v5.style.display=(tier==='vip')?'block':'none';
+    if(typeof renderClips==='function') renderClips();
+    return;
+  }
+  return _applyRobrunAccess(tier);
+}
+
+// ── RESTORE ON RELOAD ──
+(function(){
+  var tier = localStorage.getItem(_K('tier'));
+  if(tier && localStorage.getItem(_K('access'))==='1'){
+    applyTierAccess(tier);
+  }
+})();
 
 // ── SGAME FIX ──
 (function(){
@@ -3474,7 +3664,7 @@ function applyTierAccess(tier){
           }
         });
         var tl=tier==='base'?'Базовый 300⭐':tier==='full'?'Полный 500⭐':'VIP 800⭐';
-        var text='Хочу купить подписку — '+tl+' | Оплата скинами: '+g.label;
+        var text=_tgp()+' хочу купить подписку — '+tl+' | Оплата скинами: '+g.label;
         var url='https://t.me/zxkssen5rp?text='+encodeURIComponent(text);
         var btn=document.getElementById('skin-pay-btn');
         if(btn){btn.href=url;btn.textContent='✈ Оплатить '+g.label+' → @zxkssen5rp';btn.style.display='block';}
@@ -3524,7 +3714,7 @@ window.tryRenewCode=function(){
   msg.className='renew-code-msg';
   var codes=typeof TIER_CODES!=='undefined'?TIER_CODES:{};
   var allCodes=Object.values(codes);
-  var used=[];try{used=JSON.parse(localStorage.getItem('rr_used_codes')||'[]');}catch(e){}
+  var used=[];try{used=JSON.parse(localStorage.getItem(_K('used'))||'[]');}catch(e){}
   if(!allCodes.includes(val)){msg.className='renew-code-msg err';msg.textContent='❌ Неверный код';}
   else if(used.includes(val)){msg.className='renew-code-msg err';msg.textContent='❌ Код уже введён';}
   else{
@@ -3532,8 +3722,8 @@ window.tryRenewCode=function(){
     if(val===codes.vip)userTier='vip';
     else if(val===codes.full)userTier='full';
     used.push(val);
-    try{localStorage.setItem('rr_used_codes',JSON.stringify(used));}catch(e){}
-    try{localStorage.setItem('rr_access','1');localStorage.setItem('rr_tier',userTier);}catch(e){}
+    try{localStorage.setItem(_K('used'),JSON.stringify(used));}catch(e){}
+    try{localStorage.setItem(_K('access'),'1');localStorage.setItem(_K('tier'),userTier);localStorage.setItem(_K('since'),String(Date.now()));localStorage.setItem(_K('code'),val);}catch(e){}
     msg.className='renew-code-msg ok';msg.textContent='✅ Подписка обновлена ('+userTier+')!';
     var gate=document.getElementById('gate');if(gate)gate.style.display='none';
     document.body.classList.remove('locked');
@@ -3560,7 +3750,7 @@ if(ri) ri.addEventListener('keydown',function(e){if(e.key==='Enter')window.tryRe
 // показываем floating кнопку только с доступом
 (function(){
   function checkFloat(){
-    var hasAccess = !!localStorage.getItem('rr_token');
+    var hasAccess = localStorage.getItem(_K('access'))==='1';
     var fb = document.getElementById('float-support');
     if(fb) fb.style.display = hasAccess ? 'flex' : 'none';
   }
@@ -3654,6 +3844,99 @@ if(ri) ri.addEventListener('keydown',function(e){if(e.key==='Enter')window.tryRe
     <div id="plan-info-content"></div>
   </div>
 </div>
+<script id="rp5-content">
+// ══ ПРИВАТКА 5РП — ЛЕНТА КЛИПОВ ══════════════════════════════════
+// Темы. id — ключ, его ставишь клипу в поле cat.
+var CATEGORIES=[
+  {id:'money',icon:'💰',name:'Заработок',desc:'Клипы про способы заработка и фарма на проекте.'},
+  {id:'jobs',icon:'🧰',name:'Работы и фракции',desc:'Разборы работ, организаций и должностей.'},
+  {id:'biz',icon:'🏠',name:'Бизнес и имущество',desc:'Что покупать, на что смотреть, где подвох.'},
+  {id:'situations',icon:'🎯',name:'Разборы ситуаций',desc:'Разбираю конкретные случаи из игры.'},
+  {id:'tips',icon:'⚡',name:'Фишки и лайфхаки',desc:'Мелочи, которые экономят время и деньги.'},
+  {id:'news',icon:'🛠',name:'Обновления проекта',desc:'Что изменилось на проекте и как подстроиться.'}
+];
+// Сколько дней «Полный» получает новые клипы после активации кода.
+var UPDATE_DAYS=30;
+// КЛИПЫ — добавляй сюда (новые сверху или снизу, порядок не важен: лента сортируется по дате).
+//  title — название · cat — id темы · added — дата выхода ГГГГ-ММ-ДД (от неё зависит доступ по тарифу)
+//  vip:true — клип только для VIP · url — ссылка на клип (https://…) · desc — 1–2 строки
+// Базовый видит клипы с added ≤ дня активации. Полный — ещё UPDATE_DAYS дней после. VIP — всё.
+var CLIPS=[
+  {title:'ПРИМЕР: название клипа',cat:'money',added:'2026-12-01',vip:false,url:'',desc:'Одна-две строки о том, что в клипе. Замени этот пример своим клипом.'},
+  {title:'ПРИМЕР: свежий клип',cat:'tips',added:'2026-12-12',vip:false,url:'',desc:'Новый клип: «Базовый» его не увидит, если купил раньше даты выхода.'},
+  {title:'ПРИМЕР: VIP-клип',cat:'situations',added:'2026-12-10',vip:true,url:'',desc:'Клип только для VIP — остальным показывается с замком.'}
+];
+
+var _clipCat='all';
+function _rp5get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function _el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+function _catOf(id){return CATEGORIES.filter(function(c){return c.id===id;})[0]||{icon:'🎬',name:'Клип'};}
+function _fmtDate(d){var t=Date.parse(d);return isNaN(t)?'':new Date(t).toLocaleDateString('ru-RU');}
+
+// 'open' | 'full' (нужен Полный) | 'expired' (окно Полного закончилось) | 'vip'
+function clipAccess(c){
+  var tier=_rp5get('rp5_tier')||'base';
+  if(c.vip&&tier!=='vip') return 'vip';
+  if(tier==='vip') return 'open';
+  var added=Date.parse(c.added); if(isNaN(added)) added=0;
+  var since=+_rp5get('rp5_since')||Date.now();
+  if(added<=since) return 'open';
+  if(tier==='full') return added<=since+UPDATE_DAYS*864e5?'open':'expired';
+  return 'full';
+}
+function renderCats(){
+  var g=document.getElementById('cat-grid'); if(!g) return; g.innerHTML='';
+  CATEGORIES.forEach(function(cat,i){
+    var n=CLIPS.filter(function(c){return c.cat===cat.id;}).length;
+    var card=_el('div','tc');
+    card.appendChild(_el('div','tc-n',String(i+1)));
+    card.appendChild(_el('h3',null,cat.icon+' '+cat.name));
+    card.appendChild(_el('p',null,cat.desc+(n?' · клипов: '+n:'')));
+    g.appendChild(card);
+  });
+}
+function renderFilters(){
+  var f=document.getElementById('clip-filters'); if(!f) return; f.innerHTML='';
+  function chip(id,label){
+    var b=_el('button','clip-chip'+(_clipCat===id?' on':''),label); b.type='button';
+    b.onclick=function(){_clipCat=id;renderFilters();renderClips();}; f.appendChild(b);
+  }
+  chip('all','Все ('+CLIPS.length+')');
+  CATEGORIES.forEach(function(c){
+    var n=CLIPS.filter(function(x){return x.cat===c.id;}).length;
+    if(n) chip(c.id,c.icon+' '+c.name+' ('+n+')');
+  });
+}
+function clipCard(c){
+  var st=clipAccess(c), cat=_catOf(c.cat);
+  var card=_el('div','clip-card'+(st==='open'?'':' locked'));
+  var th=_el('div','clip-thumb',cat.icon); th.appendChild(_el('span','clip-play','▶')); card.appendChild(th);
+  var body=_el('div','clip-body');
+  body.appendChild(_el('div','clip-meta',cat.name+(c.added?' · '+_fmtDate(c.added):'')+(c.vip?' · VIP':'')));
+  body.appendChild(_el('h3',null,c.title));
+  body.appendChild(_el('p',null,c.desc||''));
+  var act;
+  if(st==='open'){
+    if(/^https?:\/\/\S+$/i.test(c.url||'')){
+      act=_el('a','clip-act','▶ Смотреть клип'); act.href=c.url; act.target='_blank'; act.rel='noopener noreferrer';
+    } else act=_el('span','clip-act dis','Ссылка скоро');
+  } else {
+    var lbl=st==='vip'?'🔒 Только для VIP':st==='expired'?'🔒 Окно обновлений закончилось':'🔒 Новое — с тарифом «Полный»';
+    act=_el('button','clip-act up',lbl+' · улучшить'); act.type='button';
+    act.onclick=function(){if(typeof openGateUpgrade==='function')openGateUpgrade();};
+  }
+  body.appendChild(act); card.appendChild(body);
+  return card;
+}
+function renderClips(){
+  var g=document.getElementById('clip-grid'); if(!g) return; g.innerHTML='';
+  var list=CLIPS.filter(function(c){return _clipCat==='all'||c.cat===_clipCat;})
+    .sort(function(a,b){return (Date.parse(b.added)||0)-(Date.parse(a.added)||0);});
+  var empty=document.getElementById('clip-empty'); if(empty) empty.style.display=list.length?'none':'block';
+  list.forEach(function(c){g.appendChild(clipCard(c));});
+}
+renderCats(); renderFilters(); renderClips();
+</script>
 <script id="discord-dm">
 // ══ DISCORD ЛС ══
 var DC_USERNAME='zxkssen';
@@ -3679,61 +3962,166 @@ function openDiscordDM(e){
   if(e&&e.preventDefault) e.preventDefault();
   var url=DC_USER_ID?('https://discord.com/users/'+DC_USER_ID):'https://discord.com/app';
   window.open(url,'_blank');
-  _dcCopy(DC_MSG).then(function(){
+  _dcCopy(PRODUCT==='5rp'?DC_MSG_5RP:DC_MSG).then(function(){
     _dcToast(DC_USER_ID?'Текст скопирован — вставь в сообщение (Ctrl+V) и допиши свои данные':'Текст скопирован. Найди в Discord '+DC_USERNAME+' и вставь в личку');
   },function(){_dcToast('Не удалось скопировать. Ник в Discord: '+DC_USERNAME);});
   return false;
 }
 </script>
-<script id="server-auth">
-(function(){
-  var TOK='rr_token';
-  function dev(){
-    var d=null;try{d=localStorage.getItem('rr_dev')}catch(e){}
-    if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():String(Math.random()).slice(2)+Date.now();try{localStorage.setItem('rr_dev',d)}catch(e){}}
-    return d;
+<script id="pv-layer">
+// ══ ДВЕ ПРИВАТКИ В ОДНОМ ИНДЕКСЕ ═══════════════════════════════
+// false — gate показывается при каждом открытии (ключ вводится заново; сервер пускает до MAX_DEVICES устройств на один ключ)
+// true  — если доступ уже есть на устройстве, gate пропускается
+var AUTO_SKIP_GATE=false;
+var DC_MSG_5RP=['Привет! Купил VIP в приватке 5РП — хочу личную консультацию.','','Ник / сервер в игре: ','Код доступа (VIP): ','Что хочу разобрать: ','Удобное время (МСК): '].join('\n');
+var PLAN_INFOS={'robrun':PLAN_INFO,'5rp':{
+  base: {
+    title: '300 ⭐ — Базовый',
+    color: 'rgba(255,138,43,.5)',
+    items: [
+      ['✅','Архив клипов на момент покупки'],
+      ['✅','Все темы: заработок, работы, бизнес, фишки'],
+      ['✅','Ссылки на клипы в ленте'],
+      ['🚫','Новые клипы после покупки не включены'],
+      ['🚫','VIP-клипов и консультации нет'],
+    ],
+    note: 'Чтобы посмотреть, что внутри. Разовая выдача архива.'
+  },
+  full: {
+    title: '500 ⭐ — Полный',
+    color: '#ffd23f',
+    items: [
+      ['✅','Всё из Базового'],
+      ['✅','Новые клипы 30 дней после активации'],
+      ['✅','Разборы ситуаций из ленты'],
+      ['🚫','VIP-клипов и консультации нет'],
+    ],
+    note: '🔥 Лучший выбор: архив и свежие клипы целый месяц.'
+  },
+  vip: {
+    title: '800 ⭐ — VIP',
+    color: '#ff8a2b',
+    items: [
+      ['✅','Всё из Полного'],
+      ['✅','Новые клипы навсегда — без доплат'],
+      ['✅','VIP-клипы'],
+      ['✅','Личная консультация в Discord'],
+      ['✅','Приоритетная поддержка в TG'],
+    ],
+    note: '♾️ Платишь один раз — новые клипы навсегда и консультация.'
   }
-  function call(payload){
-    return fetch('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-      .then(function(r){return r.json().catch(function(){return{ok:false,err:'Ошибка сервера'}})})
-      .catch(function(){return{ok:false,err:'Нет связи с сервером'}});
+}};
+function pvHas(p){try{var st=PRODUCTS[p].store;return localStorage.getItem(st.access)==='1'&&!!localStorage.getItem(st.token);}catch(e){return false;}}
+function pvTier(p){try{return localStorage.getItem(PRODUCTS[p].store.tier)||'base';}catch(e){return 'base';}}
+function _pvHtml(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;}
+function setProduct(p,opts){
+  opts=opts||{};
+  if(!PRODUCTS[p]) p='robrun';
+  PRODUCT=p; var cfg=PRODUCTS[p];
+  document.body.setAttribute('data-product',p);
+  USED_KEY=cfg.store.used; ACCESS_KEY=cfg.store.access;
+  PLAN_INFO=PLAN_INFOS[p];
+  document.querySelectorAll('[data-p]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-p')===p);});
+  document.querySelectorAll('.navgrp').forEach(function(g){g.style.display=(g.getAttribute('data-for')===p)?'':'none';});
+  _pvHtml('gate-icon',cfg.icon); _pvHtml('gate-title',cfg.gateTitle); _pvHtml('nav-logo',cfg.logo);
+  var gs=document.getElementById('gate-sub'); if(gs) gs.textContent=cfg.sub;
+  var gd=document.querySelectorAll('#gate .price-tabs .ptb .pd');
+  ['base','full','vip'].forEach(function(t,i){if(gd[i]) gd[i].textContent=cfg.gateDesc[t];});
+  _pvHtml('buy-icon',cfg.buyHead.icon); _pvHtml('buy-st',cfg.buyHead.st); _pvHtml('buy-h3',cfg.buyHead.h3);
+  var bd=document.querySelectorAll('#buy .price-cards .pcard .pd');
+  ['base','full','vip'].forEach(function(t,i){if(bd[i]) bd[i].textContent=cfg.buyDesc[t];});
+  document.querySelectorAll('.upd-word').forEach(function(e){e.textContent=cfg.updWord;});
+  document.querySelectorAll('.up-word').forEach(function(e){e.textContent=cfg.upWord;});
+  document.title=cfg.title;
+  var has=pvHas(p);
+  if(has) applyTierAccess(pvTier(p));
+  var showGate=opts.forceGate?true:!has;
+  var gate=document.getElementById('gate'); if(gate) gate.style.display=showGate?'flex':'none';
+  document.body.classList.toggle('locked',showGate);
+  var pub=document.getElementById('post-unlock-btns'); if(pub) pub.style.display=has?'flex':'none';
+  var fs=document.getElementById('float-support'); if(fs) fs.style.display=has?'flex':'none';
+  try{localStorage.setItem('pv_last',p);}catch(e){}
+  if(typeof updLink==='function') updLink();
+  window.dispatchEvent(new Event('resize'));
+}
+// ── сервер ключей: /api/verify (Vercel). Кодов в странице нет ──
+function pvDev(){
+  var d=null; try{d=localStorage.getItem('pv_dev');}catch(e){}
+  if(!d){
+    var a=new Uint8Array(12); (window.crypto||window.msCrypto).getRandomValues(a);
+    d=Array.prototype.map.call(a,function(x){return ('0'+x.toString(16)).slice(-2);}).join('');
+    try{localStorage.setItem('pv_dev',d);}catch(e){}
   }
-  function unlock(tier,token,confetti){
-    try{localStorage.setItem(TOK,token)}catch(e){}
-    var g=document.getElementById('gate');if(g)g.style.display='none';
+  return d;
+}
+function pvPost(body){
+  return fetch('/api/verify',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});});
+}
+// записать доступ после ответа сервера; возвращает приватку, к которой подошёл ключ
+function pvSave(j,val){
+  var p=PRODUCTS[j.product]?j.product:'robrun', st=PRODUCTS[p].store, S=localStorage;
+  var prev=S.getItem(st.code);
+  S.setItem(st.access,'1'); S.setItem(st.tier,j.tier); S.setItem(st.token,j.token);
+  if(prev!==val){S.setItem(st.since,String(Date.now()));S.setItem(st.code,val);}
+  return p;
+}
+function pvClear(p){var st=PRODUCTS[p].store;[st.access,st.tier,st.token,st.since,st.code].forEach(function(k){try{localStorage.removeItem(k);}catch(e){}});}
+function _pvDigits(v){return v.length===10&&/^[0-9]+$/.test(v);}
+window.tryCode=function(){
+  var inp=document.getElementById('code-inp'), err=document.getElementById('code-err'), ok=document.getElementById('code-ok');
+  var btn=document.querySelector('.code-row .code-btn');
+  var val=((inp&&inp.value)||'').trim();
+  function fail(t){err.textContent='❌ '+t;err.style.display='block';setTimeout(function(){err.style.display='none';},3500);}
+  if(!_pvDigits(val)){fail('Код — 10 цифр');return Promise.resolve();}
+  if(btn) btn.disabled=true;
+  return pvPost({code:val,dev:pvDev()}).then(function(x){
+    if(btn) btn.disabled=false;
+    if(!x.j.ok){fail(x.j.err||'Неверный код');return;}
+    var p=pvSave(x.j,val);
+    if(p!==PRODUCT) setProduct(p,{forceGate:true});
+    ok.style.display='block';
+    applyTierAccess(x.j.tier);
+    setTimeout(function(){
+      document.getElementById('gate').style.display='none';
+      document.body.classList.remove('locked');
+      spawnConfetti();
+      var pub=document.getElementById('post-unlock-btns'); if(pub) pub.style.display='flex';
+      var fs=document.getElementById('float-support'); if(fs) fs.style.display='flex';
+    },800);
+  }).catch(function(){if(btn) btn.disabled=false;fail('Нет связи с сервером, попробуй ещё раз');});
+};
+window.tryRenewCode=function(){
+  var inp=document.getElementById('renew-inp'), msg=document.getElementById('renew-msg');
+  if(!msg) return;
+  var val=((inp&&inp.value)||'').trim();
+  msg.className='renew-code-msg';
+  if(!_pvDigits(val)){msg.className='renew-code-msg err';msg.textContent='❌ Код — 10 цифр';return;}
+  pvPost({code:val,dev:pvDev()}).then(function(x){
+    if(!x.j.ok){msg.className='renew-code-msg err';msg.textContent='❌ '+(x.j.err||'Неверный код');return;}
+    var p=pvSave(x.j,val);
+    if(p!==PRODUCT) setProduct(p,{forceGate:true});
+    msg.className='renew-code-msg ok';msg.textContent='✅ Подписка обновлена ('+x.j.tier+')!';
+    var gate=document.getElementById('gate'); if(gate) gate.style.display='none';
     document.body.classList.remove('locked');
-    if(typeof applyTierAccess==='function')applyTierAccess(tier);
-    var pub=document.getElementById('post-unlock-btns');if(pub)pub.style.display='flex';
-    if(confetti&&typeof spawnConfetti==='function')spawnConfetti();
-  }
-  window.tryCode=function(){
-    var inp=document.getElementById('code-inp'),err=document.getElementById('code-err'),ok=document.getElementById('code-ok');
-    var val=inp.value.trim();
-    function bad(t){err.textContent='❌ '+t;err.style.display='block';setTimeout(function(){err.style.display='none'},3000)}
-    if(!val)return bad('Введи код');
-    call({code:val,dev:dev()}).then(function(r){
-      if(!r.ok)return bad(r.err||'Неверный код');
-      ok.style.display='block';
-      setTimeout(function(){unlock(r.tier,r.token,true)},800);
-    });
-  };
-  window.tryRenewCode=function(){
-    var inp=document.getElementById('renew-inp'),msg=document.getElementById('renew-msg');
-    var val=((inp&&inp.value)||'').trim();
-    msg.className='renew-code-msg';
-    if(!val){msg.className='renew-code-msg err';msg.textContent='❌ Введи код';return;}
-    call({code:val,dev:dev()}).then(function(r){
-      if(!r.ok){msg.className='renew-code-msg err';msg.textContent='❌ '+(r.err||'Неверный код');return;}
-      msg.className='renew-code-msg ok';msg.textContent='✅ Подписка обновлена ('+r.tier+')!';
-      unlock(r.tier,r.token,true);
-    });
-  };
-  var t=null;try{t=localStorage.getItem(TOK)}catch(e){}
-  if(t)call({token:t}).then(function(r){
-    if(r.ok)unlock(r.tier,t,false);
-    else if(r.bad){try{localStorage.removeItem(TOK)}catch(e){}}
+    applyTierAccess(x.j.tier);
+    var pub=document.getElementById('post-unlock-btns'); if(pub) pub.style.display='flex';
+    spawnConfetti();
+  }).catch(function(){msg.className='renew-code-msg err';msg.textContent='❌ Нет связи с сервером';});
+};
+// при открытии: сохранённые токены перепроверяются сервером (отозванный ключ перестаёт работать)
+function pvRevalidate(){
+  Object.keys(PRODUCTS).forEach(function(p){
+    var st=PRODUCTS[p].store, tok=null; try{tok=localStorage.getItem(st.token);}catch(e){}
+    if(!tok) return;
+    pvPost({token:tok}).then(function(x){
+      if(x.s===401||x.j.bad){pvClear(p); if(p===PRODUCT) setProduct(p,{forceGate:true}); return;}
+      if(x.j.ok){try{localStorage.setItem(st.tier,x.j.tier);}catch(e){} if(p===PRODUCT&&pvHas(p)) applyTierAccess(x.j.tier);}
+    }).catch(function(){/* сеть/сервер упали — не выкидываем человека */});
   });
-})();
+}
+setProduct(PRODUCT,{forceGate:!(AUTO_SKIP_GATE&&pvHas(PRODUCT))});
+pvRevalidate();
 </script>
 </body>
 </html>
