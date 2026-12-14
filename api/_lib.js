@@ -1,29 +1,44 @@
 const crypto = require('crypto');
 
 const TIERS = ['base', 'full', 'vip'];
+const PRODUCTS = ['robrun', '5rp'];
 
 function eq(a, b) {
   const A = Buffer.from(String(a)), B = Buffer.from(String(b));
   return A.length === B.length && crypto.timingSafeEqual(A, B);
 }
 
-// код = 3 цифры serial + 7 цифр MAC(secret, tier:serial). всего 10
-function mac(secret, tier, serial) {
-  const h = crypto.createHmac('sha256', secret).update(tier + ':' + serial).digest();
+// код = 3 цифры serial + 7 цифр MAC(secret, ...). всего 10
+// robrun считается как раньше (tier:serial) — уже проданные ключи продолжают работать.
+// 5rp — своё пространство (5rp:tier:serial): ключ ROBRUN не откроет 5РП и наоборот.
+function mac(secret, tier, serial, product) {
+  const pre = product && product !== 'robrun' ? product + ':' : '';
+  const h = crypto.createHmac('sha256', secret).update(pre + tier + ':' + serial).digest();
   return String(h.readUIntBE(0, 6) % 1e7).padStart(7, '0');
 }
 
-function codeFor(secret, tier, n) {
+function codeFor(secret, tier, n, product) {
   const s = String(n).padStart(3, '0');
-  return s + mac(secret, tier, s);
+  return s + mac(secret, tier, s, product);
 }
 
-function tierOf(secret, code, issued) {
+// тариф кода внутри одной приватки (product по умолчанию robrun — старая сигнатура не сломана)
+function tierOf(secret, code, issued, product) {
   if (!/^\d{10}$/.test(code)) return null;
   const s = code.slice(0, 3), m = code.slice(3);
   if (parseInt(s, 10) >= issued) return null;
   let found = null;
-  for (const t of TIERS) if (eq(mac(secret, t, s), m)) found = t; // без раннего выхода
+  for (const t of TIERS) if (eq(mac(secret, t, s, product), m)) found = t; // без раннего выхода
+  return found;
+}
+
+// какая приватка и какой тариф. issuedMap = { robrun: 200, '5rp': 200 }
+function identify(secret, code, issuedMap) {
+  let found = null;
+  for (const p of PRODUCTS) {
+    const t = tierOf(secret, code, issuedMap[p] || 0, p);
+    if (t && !found) found = { p, t };
+  }
   return found;
 }
 
@@ -46,4 +61,4 @@ function readToken(secret, tok) {
   try { return JSON.parse(Buffer.from(p, 'base64url').toString()); } catch { return null; }
 }
 
-module.exports = { TIERS, codeFor, tierOf, hashCode, makeToken, readToken };
+module.exports = { TIERS, PRODUCTS, codeFor, tierOf, identify, hashCode, makeToken, readToken };
