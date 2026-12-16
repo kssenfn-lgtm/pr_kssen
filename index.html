@@ -1256,6 +1256,7 @@ html{scroll-behavior:smooth}
 }
 </style>
 <style id="pv-css">
+html.pv-skip #gate{display:none!important}
 .product{display:none}
 body[data-product="robrun"] #product-robrun,body[data-product="5rp"] #product-5rp{display:block}
 .prod-switch{display:flex;gap:6px;margin-bottom:1rem}
@@ -1308,8 +1309,23 @@ var PRODUCTS={
   buyHead:{icon:'🎬',st:'Получить доступ',h3:'Приватка 5РП — закрытый доступ'},
   buyDesc:{base:'Архив клипов',full:'Архив + новые клипы',vip:'Всё + консультация'}}
 };
-var PRODUCT=(function(){var h=(location.hash||'').toLowerCase();if(h==='#5rp'||h==='#rp5')return '5rp';if(h==='#robrun')return 'robrun';try{var l=localStorage.getItem('pv_last');if(l&&PRODUCTS[l])return l;}catch(e){}return 'robrun';})();
+// true — устройство, которое уже вводило ключ, заходит сразу, без кода (токен перепроверяется сервером).
+// false — gate показывается при каждом открытии, ключ вводится заново.
+var AUTO_SKIP_GATE=true;
+function _pvHasEarly(k){try{var s=PRODUCTS[k].store;return localStorage.getItem(s.access)==='1'&&!!localStorage.getItem(s.token);}catch(e){return false;}}
+var PRODUCT=(function(){
+  var h=(location.hash||'').toLowerCase();
+  if(h==='#5rp'||h==='#rp5') return '5rp';
+  if(h==='#robrun') return 'robrun';
+  var l=null; try{l=localStorage.getItem('pv_last');}catch(e){}
+  if(l&&PRODUCTS[l]&&_pvHasEarly(l)) return l;
+  for(var k in PRODUCTS) if(_pvHasEarly(k)) return k;
+  if(l&&PRODUCTS[l]) return l;
+  return 'robrun';
+})();
 document.body.setAttribute('data-product',PRODUCT);
+// есть токен → gate не рисуем вообще (без мигания); дальше решает setProduct + проверка сервером
+if(AUTO_SKIP_GATE&&_pvHasEarly(PRODUCT)) document.documentElement.classList.add('pv-skip');
 function _K(n){return PRODUCTS[PRODUCT].store[n];}
 function _tgp(){return PRODUCTS[PRODUCT].tag+':';}
 function _updWord(){return PRODUCTS[PRODUCT].updWord;}
@@ -3970,9 +3986,7 @@ function openDiscordDM(e){
 </script>
 <script id="pv-layer">
 // ══ ДВЕ ПРИВАТКИ В ОДНОМ ИНДЕКСЕ ═══════════════════════════════
-// false — gate показывается при каждом открытии (ключ вводится заново; сервер пускает до MAX_DEVICES устройств на один ключ)
-// true  — если доступ уже есть на устройстве, gate пропускается
-var AUTO_SKIP_GATE=false;
+// AUTO_SKIP_GATE задан в начале страницы (скрипт pv-early)
 var DC_MSG_5RP=['Привет! Купил VIP в приватке 5РП — хочу личную консультацию.','','Ник / сервер в игре: ','Код доступа (VIP): ','Что хочу разобрать: ','Удобное время (МСК): '].join('\n');
 var PLAN_INFOS={'robrun':PLAN_INFO,'5rp':{
   base: {
@@ -4016,6 +4030,7 @@ function pvTier(p){try{return localStorage.getItem(PRODUCTS[p].store.tier)||'bas
 function _pvHtml(id,html){var e=document.getElementById(id);if(e)e.innerHTML=html;}
 function setProduct(p,opts){
   opts=opts||{};
+  document.documentElement.classList.remove('pv-skip');
   if(!PRODUCTS[p]) p='robrun';
   PRODUCT=p; var cfg=PRODUCTS[p];
   document.body.setAttribute('data-product',p);
@@ -4035,6 +4050,10 @@ function setProduct(p,opts){
   document.title=cfg.title;
   var has=pvHas(p);
   if(has) applyTierAccess(pvTier(p));
+  else {
+    ['vip-review','vip-review-5rp'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});
+    if(typeof renderClips==='function') renderClips();
+  }
   var showGate=opts.forceGate?true:!has;
   var gate=document.getElementById('gate'); if(gate) gate.style.display=showGate?'flex':'none';
   document.body.classList.toggle('locked',showGate);
