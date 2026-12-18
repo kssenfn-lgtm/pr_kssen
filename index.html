@@ -1294,6 +1294,18 @@ body[data-product="5rp"] .h-badge{background:rgba(255,138,43,.12);border-color:r
 .clip-card.locked .clip-thumb,.clip-card.locked h3,.clip-card.locked p{filter:blur(3px);opacity:.55;user-select:none}
 .clip-empty{padding:2rem;text-align:center;color:var(--muted);font-size:13px;border:1px dashed var(--border2);border-radius:14px}
 </style>
+<style id="rp5-files-css">
+.file-tools{margin:0 0 .9rem}
+.file-q{width:100%;max-width:420px;background:var(--dim);border:1px solid var(--border);border-radius:10px;padding:.55rem .9rem;color:var(--text);font-family:inherit;font-size:13px;outline:none;transition:border-color .15s}
+.file-q:focus{border-color:var(--p)}
+.file-hot{position:absolute;left:10px;top:10px;z-index:2;font-size:10px;font-weight:800;padding:2px 8px;border-radius:12px;background:rgba(255,138,43,.2);border:1px solid rgba(255,138,43,.5);color:#ffb067}
+.file-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.file-audio{width:100%;height:32px;margin-top:.3rem}
+.file-how{font-size:12px;color:var(--muted);margin-top:.2rem}
+.file-how summary{cursor:pointer;color:var(--p2);font-weight:700}
+.file-how p{margin-top:.4rem;line-height:1.6;white-space:pre-line}
+.file-note{margin-top:1rem;padding:.7rem 1rem;border:1px dashed var(--border2);border-radius:12px;font-size:12px;color:var(--muted);line-height:1.6}
+</style>
 </head>
 <body class="locked">
 <script id="pv-early">
@@ -1485,7 +1497,7 @@ function _updWord(){return PRODUCTS[PRODUCT].updWord;}
     <button type="button" data-p="5rp" onclick="setProduct('5rp')">🎬 5РП</button>
   </div>
   <div class="nav-links">
-    <span class="navgrp" data-for="robrun"><a href="#tactic">Тактика</a><a href="#bankroll">По банкролу</a></span><span class="navgrp" data-for="5rp"><a href="#inside">Что внутри</a><a href="#clips">Клипы</a></span>
+    <span class="navgrp" data-for="robrun"><a href="#tactic">Тактика</a><a href="#bankroll">По банкролу</a></span><span class="navgrp" data-for="5rp"><a href="#inside">Что внутри</a><a href="#clips">Клипы</a><a href="#files">Файлы</a></span>
     <a href="#buy">Доступ</a>
     <button onclick="openUpd()" style="cursor:pointer;color:var(--gold2);border:1px solid rgba(245,158,11,.35);border-radius:6px;padding:3px 10px;background:var(--goldl);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase">Купить одно обновление <span class="upd-word">тактики</span></button>
     <button onclick="openGateUpgrade()" style="cursor:pointer;color:var(--p2);border:1px solid rgba(200,200,200,.22);border-radius:6px;padding:3px 10px;background:var(--pl);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase"><span class="up-word">Купить тактику</span></button>
@@ -1993,6 +2005,17 @@ function _updWord(){return PRODUCTS[PRODUCT].updWord;}
   <div class="clip-filters" id="clip-filters"></div>
   <div class="clip-grid" id="clip-grid"></div>
   <div class="clip-empty" id="clip-empty" style="display:none">Пока пусто — клипы скоро появятся.</div>
+</div>
+
+<hr class="d">
+
+<div class="wrap fadein" id="files">
+  <div class="sl">Файлы</div><div class="st">Редуксы, дороги, звуки и не только</div>
+  <div class="ss">Файлы для 5РП: трендовые редуксы, текстуры дорог, звуки и конфиги. Что доступно именно тебе — зависит от тарифа, закрытое помечено замком.</div>
+  <div class="file-tools"><input class="file-q" id="file-q" type="search" placeholder="Поиск по файлам…" oninput="_fl.q=this.value;renderFiles()"></div>
+  <div class="clip-filters" id="file-filters"></div>
+  <div class="clip-grid" id="file-grid"></div>
+  <div class="file-note">⚠️ Файлы ставишь на свой риск: проверь правила проекта 5РП и сделай копию оригинальных файлов игры перед заменой.</div>
 </div>
 
 <hr class="d">
@@ -3638,6 +3661,7 @@ function applyTierAccess(tier){
   if(PRODUCT==='5rp'){
     var v5=document.getElementById('vip-review-5rp'); if(v5) v5.style.display=(tier==='vip')?'block':'none';
     if(typeof renderClips==='function') renderClips();
+    if(typeof loadFiles==='function') loadFiles(true);
     return;
   }
   return _applyRobrunAccess(tier);
@@ -3953,6 +3977,93 @@ function renderClips(){
 }
 renderCats(); renderFilters(); renderClips();
 </script>
+<script id="rp5-files">
+// ══ ПРИВАТКА 5РП: ФАЙЛЫ ══════════════════════════════════════════
+// Каталог приходит с сервера (/api/catalog) только по действующему токену — ссылок в этой странице нет.
+// Добавлять файлы: api/_catalog.js в репозитории.
+var FILE_CATS=[
+  {id:'redux',icon:'🎨',name:'Редуксы'},
+  {id:'roads',icon:'🛣️',name:'Дороги / текстуры'},
+  {id:'sounds',icon:'🔊',name:'Звуки'},
+  {id:'fps',icon:'⚙️',name:'FPS и конфиги'},
+  {id:'other',icon:'📦',name:'Разное'}
+];
+var _fl={status:'idle',items:[],cat:'all',q:'',err:''};
+function _flCat(id){return FILE_CATS.filter(function(c){return c.id===id;})[0]||{icon:'📦',name:'Файл'};}
+function _flUrl(u){return /^https?:\/\/\S+$/i.test(u||'');}
+function resetFiles(){_fl.status='idle';_fl.items=[];renderFiles();}
+function loadFiles(force){
+  var tok=null; try{tok=localStorage.getItem('rp5_token');}catch(e){}
+  if(!tok){_fl.status='noauth';renderFiles();return;}
+  if(_fl.status==='loading') return;
+  if(_fl.status==='ok'&&!force){renderFiles();return;}
+  _fl.status='loading'; renderFiles();
+  fetch('/api/catalog',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tok})})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){return {s:r.status,j:j};});})
+    .then(function(x){
+      if(x.s===200&&x.j.ok){_fl.items=x.j.files||[];_fl.status='ok';}
+      else if(x.s===401){_fl.status='noauth';}
+      else{_fl.status='err';_fl.err=x.j.err||'Не удалось загрузить каталог';}
+      renderFiles();
+    })
+    .catch(function(){_fl.status='err';_fl.err='Нет связи с сервером';renderFiles();});
+}
+function fileCard(f){
+  var cat=_flCat(f.cat), open=(f.state==='open');
+  var card=_el('div','clip-card'+(open?'':' locked'));
+  var th=_el('div','clip-thumb');
+  if(open&&_flUrl(f.img)){
+    var im=document.createElement('img'); im.src=f.img; im.alt=''; im.loading='lazy'; im.referrerPolicy='no-referrer'; im.className='file-img'; th.appendChild(im);
+  } else th.textContent=cat.icon;
+  if(f.hot) th.appendChild(_el('span','file-hot','🔥 тренд'));
+  card.appendChild(th);
+  var body=_el('div','clip-body');
+  body.appendChild(_el('div','clip-meta',cat.name+(f.ver?' · v'+f.ver:'')+(f.size?' · '+f.size:'')+(f.vip?' · VIP':'')));
+  body.appendChild(_el('h3',null,f.title));
+  body.appendChild(_el('p',null,f.desc||''));
+  if(open&&_flUrl(f.audio)){var au=document.createElement('audio'); au.controls=true; au.preload='none'; au.src=f.audio; au.className='file-audio'; body.appendChild(au);}
+  if(open&&f.howto){var d=document.createElement('details'); d.className='file-how'; d.appendChild(_el('summary',null,'Как установить')); d.appendChild(_el('p',null,f.howto)); body.appendChild(d);}
+  var act;
+  if(open){
+    if(_flUrl(f.url)){act=_el('a','clip-act','⬇ Скачать'); act.href=f.url; act.target='_blank'; act.rel='noopener noreferrer';}
+    else act=_el('span','clip-act dis','Ссылка скоро');
+  } else {
+    var lbl=f.state==='vip'?'🔒 Только для VIP':f.state==='expired'?'🔒 Окно обновлений закончилось':'🔒 Новое — с тарифом «Полный»';
+    act=_el('button','clip-act up',lbl+' · улучшить'); act.type='button';
+    act.onclick=function(){if(typeof openGateUpgrade==='function')openGateUpgrade();};
+  }
+  body.appendChild(act); card.appendChild(body);
+  return card;
+}
+function renderFiles(){
+  var g=document.getElementById('file-grid'), f=document.getElementById('file-filters'); if(!g||!f) return;
+  f.innerHTML=''; g.innerHTML='';
+  if(_fl.status!=='ok'){
+    var msg=_fl.status==='loading'?'Загружаю каталог…':_fl.status==='noauth'?'Введи ключ, чтобы увидеть файлы.':_fl.status==='err'?('⚠️ '+(_fl.err||'Не удалось загрузить каталог')):'';
+    g.style.display='block';
+    if(msg){
+      var m=_el('div','clip-empty',msg);
+      if(_fl.status==='err'){var b=_el('button','clip-act','Повторить'); b.type='button'; b.onclick=function(){loadFiles(true);}; m.appendChild(document.createElement('br')); m.appendChild(b);}
+      g.appendChild(m);
+    }
+    return;
+  }
+  g.style.display='';
+  function chip(id,label){var c=_el('button','clip-chip'+(_fl.cat===id?' on':''),label); c.type='button'; c.onclick=function(){_fl.cat=id;renderFiles();}; f.appendChild(c);}
+  chip('all','Все ('+_fl.items.length+')');
+  FILE_CATS.forEach(function(c){var n=_fl.items.filter(function(x){return x.cat===c.id;}).length; if(n) chip(c.id,c.icon+' '+c.name+' ('+n+')');});
+  var q=(_fl.q||'').trim().toLowerCase();
+  var list=_fl.items.filter(function(it){return (_fl.cat==='all'||it.cat===_fl.cat)&&(!q||((it.title||'')+' '+(it.desc||'')).toLowerCase().indexOf(q)>-1);});
+  list.sort(function(a,b){return (b.hot?1:0)-(a.hot?1:0)||(Date.parse(b.added)||0)-(Date.parse(a.added)||0);});
+  if(!list.length){g.style.display='block'; g.appendChild(_el('div','clip-empty',q?'Ничего не найдено.':'Пока пусто — файлы скоро появятся.')); return;}
+  list.forEach(function(it){g.appendChild(fileCard(it));});
+}
+// карточка «Файлы» в блоке «Что внутри»
+(function(){var g=document.getElementById('cat-grid'); if(!g) return;
+  var c=_el('div','tc'); c.appendChild(_el('div','tc-n',String(g.children.length+1))); c.appendChild(_el('h3',null,'📁 Файлы'));
+  c.appendChild(_el('p',null,'Редуксы, дороги и текстуры, звуки, FPS-конфиги — отдельный каталог для 5РП.')); g.appendChild(c);})();
+renderFiles();
+</script>
 <script id="discord-dm">
 // ══ DISCORD ЛС ══
 var DC_USERNAME='zxkssen';
@@ -4053,6 +4164,7 @@ function setProduct(p,opts){
   else {
     ['vip-review','vip-review-5rp'].forEach(function(id){var e=document.getElementById(id);if(e)e.style.display='none';});
     if(typeof renderClips==='function') renderClips();
+    if(typeof resetFiles==='function') resetFiles();
   }
   var showGate=opts.forceGate?true:!has;
   var gate=document.getElementById('gate'); if(gate) gate.style.display=showGate?'flex':'none';
