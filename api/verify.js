@@ -60,7 +60,13 @@ module.exports = async (req, res) => {
       }
     }
 
-    const token = makeToken(secret, { t: hit.t, p: hit.p, c: hashCode(code), iat: Math.floor(Date.now() / 1000) });
+    // момент ПЕРВОЙ активации ключа — от него считается окно «обновления 30 дней». Повторный ввод его не сдвигает.
+    // без Redis хранить негде — тогда это просто время текущей выдачи
+    let act = Math.floor(Date.now() / 1000);
+    const ra = await redis([['SET', 'act:' + hashCode(code), String(act), 'NX'], ['GET', 'act:' + hashCode(code)]]);
+    if (ra && ra[1]) act = parseInt(ra[1], 10) || act;
+
+    const token = makeToken(secret, { t: hit.t, p: hit.p, c: hashCode(code), iat: Math.floor(Date.now() / 1000), a: act });
     return res.status(200).json({ ok: true, tier: hit.t, product: hit.p, token });
   } catch (e) {
     return res.status(500).json({ ok: false, err: 'Ошибка сервера, попробуй ещё раз' });
