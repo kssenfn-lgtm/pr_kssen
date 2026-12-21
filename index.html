@@ -3986,6 +3986,7 @@ var FILE_CATS=[
   {id:'roads',icon:'🛣️',name:'Дороги / текстуры'},
   {id:'sounds',icon:'🔊',name:'Звуки'},
   {id:'fps',icon:'⚙️',name:'FPS и конфиги'},
+  {id:'guides',icon:'📖',name:'Гайды'},
   {id:'other',icon:'📦',name:'Разное'}
 ];
 var _fl={status:'idle',items:[],cat:'all',q:'',err:''};
@@ -4008,6 +4009,21 @@ function loadFiles(force){
     })
     .catch(function(){_fl.status='err';_fl.err='Нет связи с сервером';renderFiles();});
 }
+// файл, который отдаёт сам сервер (/api/download): скачивается по токену, ссылки на него нет в странице
+function downloadBuiltin(f,btn){
+  var tok=null; try{tok=localStorage.getItem('rp5_token');}catch(e){}
+  if(!tok) return;
+  var old=btn.textContent; btn.disabled=true; btn.textContent='Скачиваю…';
+  fetch('/api/download',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token:tok,id:f.id})})
+    .then(function(r){if(!r.ok) throw new Error(String(r.status)); return r.blob();})
+    .then(function(bl){
+      var u=URL.createObjectURL(bl), a=document.createElement('a');
+      a.href=u; a.download=f.filename||'file'; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){URL.revokeObjectURL(u);},4000);
+      btn.textContent='✅ Скачано'; setTimeout(function(){btn.disabled=false;btn.textContent=old;},2500);
+    })
+    .catch(function(){btn.disabled=false; btn.textContent='⚠️ Не вышло — повтори'; setTimeout(function(){btn.textContent=old;},3000);});
+}
 function fileCard(f){
   var cat=_flCat(f.cat), open=(f.state==='open');
   var card=_el('div','clip-card'+(open?'':' locked'));
@@ -4022,17 +4038,20 @@ function fileCard(f){
   body.appendChild(_el('h3',null,f.title));
   body.appendChild(_el('p',null,f.desc||''));
   if(open&&_flUrl(f.audio)){var au=document.createElement('audio'); au.controls=true; au.preload='none'; au.src=f.audio; au.className='file-audio'; body.appendChild(au);}
-  if(open&&f.howto){var d=document.createElement('details'); d.className='file-how'; d.appendChild(_el('summary',null,'Как установить')); d.appendChild(_el('p',null,f.howto)); body.appendChild(d);}
-  var act;
+  var isGuide=(f.cat==='guides');
+  if(open&&f.howto){var d=document.createElement('details'); d.className='file-how'; d.appendChild(_el('summary',null,isGuide?'📖 Читать гайд':'Как установить')); d.appendChild(_el('p',null,f.howto)); body.appendChild(d);}
+  var act=null;
   if(open){
-    if(_flUrl(f.url)){act=_el('a','clip-act','⬇ Скачать'); act.href=f.url; act.target='_blank'; act.rel='noopener noreferrer';}
-    else act=_el('span','clip-act dis','Ссылка скоро');
+    if(f.dl){act=_el('button','clip-act','⬇ Скачать '+(f.filename||'файл')); act.type='button'; act.onclick=function(){downloadBuiltin(f,act);};}
+    else if(_flUrl(f.url)){act=_el('a','clip-act','⬇ Скачать'); act.href=f.url; act.target='_blank'; act.rel='noopener noreferrer';}
+    else if(!isGuide) act=_el('span','clip-act dis','Ссылка скоро');
   } else {
     var lbl=f.state==='vip'?'🔒 Только для VIP':f.state==='expired'?'🔒 Окно обновлений закончилось':'🔒 Новое — с тарифом «Полный»';
     act=_el('button','clip-act up',lbl+' · улучшить'); act.type='button';
     act.onclick=function(){if(typeof openGateUpgrade==='function')openGateUpgrade();};
   }
-  body.appendChild(act); card.appendChild(body);
+  if(act) body.appendChild(act);
+  card.appendChild(body);
   return card;
 }
 function renderFiles(){
@@ -4061,7 +4080,7 @@ function renderFiles(){
 // карточка «Файлы» в блоке «Что внутри»
 (function(){var g=document.getElementById('cat-grid'); if(!g) return;
   var c=_el('div','tc'); c.appendChild(_el('div','tc-n',String(g.children.length+1))); c.appendChild(_el('h3',null,'📁 Файлы'));
-  c.appendChild(_el('p',null,'Редуксы, дороги и текстуры, звуки, FPS-конфиги — отдельный каталог для 5РП.')); g.appendChild(c);})();
+  c.appendChild(_el('p',null,'Редуксы, текстуры, звуки, батник оптимизации и гайды — отдельный каталог для 5РП.')); g.appendChild(c);})();
 renderFiles();
 </script>
 <script id="discord-dm">
