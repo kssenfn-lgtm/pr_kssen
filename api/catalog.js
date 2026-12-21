@@ -1,18 +1,7 @@
 const { readToken, hashCode } = require('./_lib');
 const { FILES } = require('./_catalog');
 
-const UPDATE_DAYS = parseInt(process.env.UPDATE_DAYS || '30', 10);
-
-// open — доступно · full — нужен «Полный» · expired — окно обновлений «Полного» закончилось · vip — только VIP
-function stateOf(f, tier, actMs) {
-  if (f.vip && tier !== 'vip') return 'vip';
-  if (tier === 'vip') return 'open';
-  const t = Date.parse(f.added);
-  const added = isNaN(t) ? 0 : t;
-  if (added <= actMs) return 'open';
-  if (tier === 'full') return added <= actMs + UPDATE_DAYS * 864e5 ? 'open' : 'expired';
-  return 'full';
-}
+const { stateOf } = require('./_access');
 
 module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
@@ -38,7 +27,11 @@ module.exports = async (req, res) => {
     const o = { id: f.id, title: f.title, cat: f.cat, desc: f.desc || '', size: f.size || '', ver: f.ver || '',
                 added: f.added || '', hot: !!f.hot, vip: !!f.vip, state: st };
     // ссылки, превью и инструкция уходят только если файл доступен этому тарифу
-    if (st === 'open') { o.url = f.url || ''; o.audio = f.audio || ''; o.img = f.img || ''; o.howto = f.howto || ''; }
+    if (st === 'open') {
+      o.url = f.url || ''; o.audio = f.audio || ''; o.img = f.img || ''; o.howto = f.howto || '';
+      // файл, который отдаёт сам сервер (api/download.js): ссылки нет, страница скачивает его по токену
+      if (f.builtin) { o.dl = true; o.filename = f.filename || 'file'; }
+    }
     return o;
   });
   return res.status(200).json({ ok: true, tier: p.t, files });
