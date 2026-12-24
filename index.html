@@ -1402,18 +1402,18 @@ function pvLoad(p){
 
     <div class="prices-label">Выбери тариф</div>
     <div class="price-tabs">
-      <div class="ptb on" data-stars="400" onclick="selPlan(this,400,'base')">
+      <div class="ptb on" data-stars="300" onclick="selPlan(this,300,'base')">
         <span class="pv">Базовый</span>
         <span class="ptp"></span>
         <span class="pd">Тактика + схема · обновления не включены</span>
       </div>
-      <div class="ptb" data-stars="600" onclick="selPlan(this,600,'full')">
+      <div class="ptb" data-stars="500" onclick="selPlan(this,500,'full')">
         <span class="hot-tag">🔥 хит</span>
         <span class="pv">Полный</span>
         <span class="ptp"></span>
         <span class="pd">Тактика + разборы · обновления 30 дней</span>
       </div>
-      <div class="ptb" data-stars="900" onclick="selPlan(this,900,'vip')">
+      <div class="ptb" data-stars="800" onclick="selPlan(this,800,'vip')">
         <span class="pv">VIP</span>
         <span class="ptp"></span>
         <span class="pd">Всё + личный разбор с создателем · обновления навсегда</span>
@@ -1532,20 +1532,20 @@ function pvLoad(p){
     <p>Написать в тг, выбрать тариф — получить код доступа</p>
     <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin-bottom:.5rem">① Выбери тариф</div>
     <div class="price-cards">
-      <div class="pcard" style="position:relative;cursor:pointer" onclick="buySelectPlan(this,400,'base')">
+      <div class="pcard" style="position:relative;cursor:pointer" onclick="buySelectPlan(this,300,'base')">
         <button class="plan-info-btn" onclick="event.stopPropagation();openPlanInfo('base')">?</button>
         <div class="pv">Базовый</div>
         <div class="pd">Тактика + схема ставок</div>
         <div style="font-size:9px;color:var(--red);margin-top:5px;font-weight:700">🚫 Без обновлений</div>
       </div>
-      <div class="pcard on" style="position:relative;cursor:pointer" onclick="buySelectPlan(this,600,'full')">
+      <div class="pcard on" style="position:relative;cursor:pointer" onclick="buySelectPlan(this,500,'full')">
         <button class="plan-info-btn" onclick="event.stopPropagation();openPlanInfo('full')">?</button>
         <div style="font-size:8px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">🔥 Хит</div>
         <div class="pv">Полный</div>
         <div class="pd">Тактика + разборы</div>
         <div style="font-size:9px;color:var(--teal2);margin-top:5px;font-weight:700">📅 Обновления 30 дней</div>
       </div>
-      <div class="pcard" style="position:relative;cursor:pointer" onclick="buySelectPlan(this,900,'vip')">
+      <div class="pcard" style="position:relative;cursor:pointer" onclick="buySelectPlan(this,800,'vip')">
         <button class="plan-info-btn" onclick="event.stopPropagation();openPlanInfo('vip')">?</button>
         <div class="pv">VIP</div>
         <div class="pd">Всё + личный разбор</div>
@@ -1678,20 +1678,20 @@ function pvLoad(p){
 
 <script>
 // ══ PAY MODAL ══
-let pmKey='',pmLabel='',pmStars=400,pmCurTier='base';
+let pmKey='',pmLabel='',pmStars=300,pmCurTier='base';
 
 function openPayModal(key,label){
   pmKey=key;pmLabel=label;
   // читаем актуальный выбор тарифа из buy-секции
   pmStars=planStars; pmCurTier=planTier;
   document.getElementById('pm-method-name').textContent=label;
-  var tierNames={base:'Базовый — 400 ⭐',full:'Полный — 600 ⭐',vip:'VIP — 900 ⭐'};
+  var tierNames={base:'Базовый — 300 ⭐',full:'Полный — 500 ⭐',vip:'VIP — 800 ⭐'};
   var lbl=document.getElementById('pm-selected-plan-label');
   if(lbl)lbl.textContent='Тариф: '+tierNames[pmCurTier];
   // sync pm-plan buttons
   document.querySelectorAll('.pm-plan').forEach(function(p){
     var s=parseInt(p.getAttribute('data-stars')||p.getAttribute('onclick')||'0');
-    var t=p.getAttribute('data-tier')||(s===400?'base':s===900?'vip':'full');
+    var t=p.getAttribute('data-tier')||(s===300?'base':s===800?'vip':'full');
     p.classList.toggle('on', t===pmCurTier);
   });
   pmUpdPrice();
@@ -1710,7 +1710,7 @@ function pmSelPlan(el,stars,tier){
 let pmSelectedUrl='';
 function pmUpdPrice(){
   const local=calcPrice(pmStars,pmKey);
-  const tierName=pmCurTier==='base'?'Базовый 400⭐':pmCurTier==='full'?'Полный 600⭐':'VIP 900⭐';
+  const tierName=pmCurTier==='base'?'Базовый 300⭐':pmCurTier==='full'?'Полный 500⭐':'VIP 800⭐';
   const msg=`${_tgp()} хочу ${tierName} | Оплата: ${pmLabel} | Цена: ${local}`;
   pmSelectedUrl='https://t.me/zxkssen5rp?text='+encodeURIComponent(msg);
   document.getElementById('pm-local').textContent=local;
@@ -1718,7 +1718,7 @@ function pmUpdPrice(){
 }
 function pmConfirmSelect(){
   // запоминаем выбор и показываем confirm bar
-  const tierName=pmCurTier==='base'?'Базовый 400⭐':pmCurTier==='full'?'Полный 600⭐':'VIP 900⭐';
+  const tierName=pmCurTier==='base'?'Базовый 300⭐':pmCurTier==='full'?'Полный 500⭐':'VIP 800⭐';
   const local=document.getElementById('pm-local').textContent;
   const bar=document.getElementById('pm-confirm-bar');
   document.getElementById('pm-confirm-info').textContent=tierName+' · '+pmLabel+' · '+local;
@@ -1824,7 +1824,7 @@ function calcPrice(stars,key){
   return CRYPTO.includes(key)?`${fmt} ${sym}`:`${sym} ${fmt}`;
 }
 
-let planStars=400,planTier='base',payKey='',payMethod='',payTab='card';
+let planStars=300,planTier='base',payKey='',payMethod='',payTab='card';
 function _tierName(){return planTier==='base'?'Базовый':planTier==='full'?'Полный':'VIP';}
 function _priceKey(){
   var k;
@@ -2471,7 +2471,7 @@ buildAllProfitMaps();
   function updateSkinsPriceLine(){
     var line = document.getElementById('skins-price-line');
     if(!line) return;
-    var stars = typeof planStars!=='undefined' ? planStars : 400;
+    var stars = typeof planStars!=='undefined' ? planStars : 300;
     var key = window.skinsCurKey || 'USD';
     if(typeof calcPrice==='function'){
       line.textContent = window.skinsGameLabel
@@ -2504,9 +2504,9 @@ buildAllProfitMaps();
           updateSkinsPriceLine();
           // обновляем ссылку в tgbtn но НЕ открываем тг сразу — ждём кнопку подтвердить
           var tier = typeof planTier!=='undefined'?planTier:'full';
-          var tl = tier==='base'?'Базовый 400⭐':tier==='full'?'Полный 600⭐':'VIP 900⭐';
+          var tl = tier==='base'?'Базовый 300⭐':tier==='full'?'Полный 500⭐':'VIP 800⭐';
           var ckey = window.skinsCurKey||'USD';
-          var price = typeof calcPrice==='function'?calcPrice(typeof planStars!=='undefined'?planStars:400, ckey):'';
+          var price = typeof calcPrice==='function'?calcPrice(typeof planStars!=='undefined'?planStars:300, ckey):'';
           var msg = _tgp()+' хочу купить подписку — '+tl+' | Оплата скинами: '+label+(price?' | Цена: '+price:'');
           var btn=document.getElementById('tgbtn');
           if(btn) btn.href='https://t.me/zxkssen5rp?text='+encodeURIComponent(msg);
@@ -2522,14 +2522,14 @@ buildAllProfitMaps();
   function initPcard(){
     var pcards=document.querySelectorAll('.price-cards .pcard');
     var tierMap=['base','full','vip'];
-    var starsMap=[400,600,900];
+    var starsMap=[300,500,800];
     pcards.forEach(function(pc,i){
       pc.onclick=null;
       pc.addEventListener('click',function(){
         document.querySelectorAll('.pcard').forEach(function(c){c.classList.remove('on');});
         this.classList.add('on');
         var tier=tierMap[i]||'full';
-        var stars=starsMap[i]||600;
+        var stars=starsMap[i]||500;
         if(typeof planTier!=='undefined'){planTier=tier;planStars=stars;}
         var ptbs=document.querySelectorAll('.ptb');
         ptbs.forEach(function(t){t.classList.remove('on');});
@@ -2762,7 +2762,7 @@ function updateUpdSkinsPriceLine(){
 }
 
 // ══ BUY PAGE — выбор тарифа до оплаты ══
-var buyStars = 600, buyTier = 'full';
+var buyStars = 500, buyTier = 'full';
 // единая синхронизация тарифа: gate → секция покупки (подсветка, подпись, цена скинов)
 function syncBuyTier(stars, tier){
   buyStars = stars; buyTier = tier;
@@ -2789,7 +2789,7 @@ function buySelectPlan(el, stars, tier){
 // ══ PLAN INFO POPUP ══
 var PLAN_INFO = {
   base: {
-    title: '400 — Базовый',
+    title: '300 — Базовый',
     color: 'rgba(200,200,200,.5)',
     items: [
       ['✅','Доступ к основной тактике ROBRUN Casino'],
@@ -2804,7 +2804,7 @@ var PLAN_INFO = {
     note: 'Для тех кто хочет попробовать и изучить схему. Одна выдача без апдейтов.'
   },
   full: {
-    title: '600 — Полный',
+    title: '500 — Полный',
     color: '#f59e0b',
     items: [
       ['✅','Всё из Базового тарифа'],
@@ -2818,7 +2818,7 @@ var PLAN_INFO = {
     note: '🔥 Лучший выбор. Получаешь живую тактику с апдейтами на месяц.'
   },
   vip: {
-    title: '900 — VIP',
+    title: '800 — VIP',
     color: '#a855f7',
     items: [
       ['✅','Всё из Полного тарифа'],
@@ -2842,7 +2842,7 @@ function openPlanInfo(key){
   };
   var c = CFG[key]||CFG.full;
   var tierNames = {base:'Базовый',full:'Полный',vip:'VIP'};
-  var nums = {base:'400',full:'600',vip:'900'};
+  var nums = {base:'300',full:'500',vip:'800'};
 
   var html = '<div class="pi-shimmer" style="background:linear-gradient(90deg,transparent,'+c.shimmer+',transparent)"></div>';
   html += '<button class="pi-close" onclick="closePlanInfo()">✕</button>';
@@ -2927,8 +2927,8 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePlan
 <script>
 // ══ BUY-SECTION SKINS BLOCK ══
 (function(){
-  // STAR_USD = 0.021, тарифы: 400/600/900
-  var PLANS = [{stars:400,name:'Баз'},{stars:600,name:'Полн'},{stars:900,name:'VIP'}];
+  // STAR_USD = 0.021, тарифы: 300/500/800
+  var PLANS = [{stars:300,name:'Баз'},{stars:500,name:'Полн'},{stars:800,name:'VIP'}];
   var buySkinsCur = 'RUB';
 
   function fmtSkinPrice(stars, key){
@@ -2941,7 +2941,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePlan
     var curPrice = document.getElementById('buy-skins-cur-price');
     if(!curPrice) return;
     // используем buyStars/buyTier из текущего выбора на странице
-    var stars = (typeof buyStars!=='undefined') ? buyStars : 600;
+    var stars = (typeof buyStars!=='undefined') ? buyStars : 500;
     var tier  = (typeof buyTier!=='undefined')  ? buyTier  : 'full';
     var nameMap = {base:'Базовый', full:'Полный', vip:'VIP'};
     curPrice.textContent = (nameMap[tier]||'Выбранный')+': '+fmtSkinPrice(stars, buySkinsCur);
@@ -2990,17 +2990,17 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePlan
         return;
 
         // читаем тариф из DOM — единственный надёжный источник
-        var starsMap = {base:400, full:600, vip:900};
+        var starsMap = {base:300, full:500, vip:800};
         var nameMap  = {base:'Базовый', full:'Полный', vip:'VIP'};
-        var tier = 'base'; var tierStars = 400;
+        var tier = 'base'; var tierStars = 300;
         var selPlan = document.querySelector('.pm-plan.on');
         if(selPlan){
           var ppv = selPlan.querySelector('.ppv');
           // звёзды прямо из текста "300 ⭐"
           if(ppv){ var s=parseInt(ppv.textContent); if(s) tierStars=s; }
           // tier по количеству звёзд
-          if(tierStars===600) tier='full';
-          else if(tierStars===900) tier='vip';
+          if(tierStars===500) tier='full';
+          else if(tierStars===800) tier='vip';
           else tier='base';
         }
         var tierName = nameMap[tier]||'Базовый';
@@ -3121,14 +3121,14 @@ function applyTierAccess(tier){
       el.addEventListener('click', function(){
         Object.keys(GAMES).forEach(function(gid){var ge=document.getElementById(gid);if(ge)ge.classList.remove('on');});
         el.classList.add('on');
-        var tier='full', stars=600;
+        var tier='full', stars=500;
         document.querySelectorAll('.ptb').forEach(function(pt,i){
           if(pt.classList.contains('on')){
-            var m=[{t:'base',s:400},{t:'full',s:600},{t:'vip',s:900}];
+            var m=[{t:'base',s:300},{t:'full',s:500},{t:'vip',s:800}];
             if(m[i]){tier=m[i].t;stars=m[i].s;}
           }
         });
-        var tl=tier==='base'?'Базовый 400⭐':tier==='full'?'Полный 600⭐':'VIP 900⭐';
+        var tl=tier==='base'?'Базовый 300⭐':tier==='full'?'Полный 500⭐':'VIP 800⭐';
         var text=_tgp()+' хочу купить подписку — '+tl+' | Оплата скинами: '+g.label;
         var url='https://t.me/zxkssen5rp?text='+encodeURIComponent(text);
         var btn=document.getElementById('skin-pay-btn');
@@ -3542,7 +3542,7 @@ function openDiscordDM(e){
 var DC_MSG_5RP=['Привет! Купил VIP в приватке 5РП — хочу личную консультацию.','','Ник / сервер в игре: ','Код доступа (VIP): ','Что хочу разобрать: ','Удобное время (МСК): '].join('\n');
 var PLAN_INFOS={'robrun':PLAN_INFO,'5rp':{
   base: {
-    title: '400 — Базовый',
+    title: '300 — Базовый',
     color: 'rgba(255,138,43,.5)',
     items: [
       ['✅','Архив клипов на момент покупки'],
@@ -3554,7 +3554,7 @@ var PLAN_INFOS={'robrun':PLAN_INFO,'5rp':{
     note: 'Чтобы посмотреть, что внутри. Разовая выдача архива.'
   },
   full: {
-    title: '600 — Полный',
+    title: '500 — Полный',
     color: '#ffd23f',
     items: [
       ['✅','Всё из Базового'],
@@ -3565,7 +3565,7 @@ var PLAN_INFOS={'robrun':PLAN_INFO,'5rp':{
     note: '🔥 Лучший выбор: архив и свежие клипы целый месяц.'
   },
   vip: {
-    title: '900 — VIP',
+    title: '800 — VIP',
     color: '#ff8a2b',
     items: [
       ['✅','Всё из Полного'],
