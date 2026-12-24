@@ -1403,22 +1403,19 @@ function pvLoad(p){
     <div class="prices-label">Выбери тариф</div>
     <div class="price-tabs">
       <div class="ptb on" data-stars="400" onclick="selPlan(this,400,'base')">
-        <span class="pv">400</span>
+        <span class="pv">Базовый</span>
         <span class="ptp"></span>
-        <span class="pn">Базовый</span>
         <span class="pd">Тактика + схема · обновления не включены</span>
       </div>
       <div class="ptb" data-stars="600" onclick="selPlan(this,600,'full')">
         <span class="hot-tag">🔥 хит</span>
-        <span class="pv">600</span>
+        <span class="pv">Полный</span>
         <span class="ptp"></span>
-        <span class="pn">Полный</span>
         <span class="pd">Тактика + разборы · обновления 30 дней</span>
       </div>
       <div class="ptb" data-stars="900" onclick="selPlan(this,900,'vip')">
-        <span class="pv">900</span>
+        <span class="pv">VIP</span>
         <span class="ptp"></span>
-        <span class="pn">VIP</span>
         <span class="pd">Всё + личный разбор с создателем · обновления навсегда</span>
       </div>
     </div>
@@ -1517,7 +1514,6 @@ function pvLoad(p){
   <div class="nav-links">
     <span class="navgrp" data-for="robrun"><a href="#tactic">Тактика</a><a href="#bankroll">По банкролу</a></span><span class="navgrp" data-for="5rp"><a href="#inside">Что внутри</a><a href="#clips">Клипы</a><a href="#files">Файлы</a></span>
     <a href="#buy">Доступ</a>
-    <button onclick="openUpd()" style="cursor:pointer;color:var(--gold2);border:1px solid rgba(245,158,11,.35);border-radius:6px;padding:3px 10px;background:var(--goldl);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase">Купить одно обновление <span class="upd-word">тактики</span></button>
     <button onclick="openGateUpgrade()" style="cursor:pointer;color:var(--p2);border:1px solid rgba(200,200,200,.22);border-radius:6px;padding:3px 10px;background:var(--pl);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase"><span class="up-word">Купить тактику</span></button>
   </div>
 </nav>
@@ -1538,28 +1534,25 @@ function pvLoad(p){
     <div class="price-cards">
       <div class="pcard" style="position:relative;cursor:pointer" onclick="buySelectPlan(this,400,'base')">
         <button class="plan-info-btn" onclick="event.stopPropagation();openPlanInfo('base')">?</button>
-        <div class="pv">400</div>
-        <div class="pl">Базовый</div>
+        <div class="pv">Базовый</div>
         <div class="pd">Тактика + схема ставок</div>
         <div style="font-size:9px;color:var(--red);margin-top:5px;font-weight:700">🚫 Без обновлений</div>
       </div>
       <div class="pcard on" style="position:relative;cursor:pointer" onclick="buySelectPlan(this,600,'full')">
         <button class="plan-info-btn" onclick="event.stopPropagation();openPlanInfo('full')">?</button>
         <div style="font-size:8px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">🔥 Хит</div>
-        <div class="pv">600</div>
-        <div class="pl">Полный</div>
+        <div class="pv">Полный</div>
         <div class="pd">Тактика + разборы</div>
         <div style="font-size:9px;color:var(--teal2);margin-top:5px;font-weight:700">📅 Обновления 30 дней</div>
       </div>
       <div class="pcard" style="position:relative;cursor:pointer" onclick="buySelectPlan(this,900,'vip')">
         <button class="plan-info-btn" onclick="event.stopPropagation();openPlanInfo('vip')">?</button>
-        <div class="pv">900</div>
-        <div class="pl">VIP</div>
+        <div class="pv">VIP</div>
         <div class="pd">Всё + личный разбор</div>
         <div style="font-size:9px;color:var(--p2);margin-top:5px;font-weight:700">♾️ Обновления навсегда</div>
       </div>
     </div>
-    <div id="buy-plan-hint" style="font-size:10px;color:var(--gold2);font-weight:700;margin:.4rem 0 .2rem;min-height:16px;text-align:center">✓ Выбран: Полный — 600</div>
+    <div id="buy-plan-hint" style="font-size:10px;color:var(--gold2);font-weight:700;margin:.4rem 0 .2rem;min-height:16px;text-align:center">✓ Выбран: Полный</div>
     <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.2px;color:var(--muted);margin:.6rem 0 .4rem">② Выбери способ оплаты</div>
 
 
@@ -1611,10 +1604,6 @@ function pvLoad(p){
       <div class="renew-code-msg" id="renew-msg"></div>
     </div>
     <div id="post-unlock-btns" style="display:none;margin-top:1rem;flex-direction:column;gap:.6rem">
-      <button onclick="openUpd()"
-         style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.65rem;border-radius:10px;background:rgba(160,160,160,.06);border:1px solid rgba(20,184,166,.35);color:var(--teal2);font-size:12px;font-weight:800;cursor:pointer;width:100%;font-family:inherit;transition:all .2s">
-        📦 Купить одно обновление
-      </button>
       <a href="https://t.me/zxkssen5rp" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.6rem;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);font-size:11px;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='rgba(200,200,200,.25)';this.style.color='var(--p2)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">
         💬 Поддержка — @zxkssen5rp
       </a>
@@ -2781,7 +2770,7 @@ function syncBuyTier(stars, tier){
     var oc = c.getAttribute('onclick') || '';
     c.classList.toggle('on', oc.indexOf('buySelectPlan(this,'+stars+',') === 0);
   });
-  var names = {base:'Базовый — 400', full:'Полный — 600', vip:'VIP — 900'};
+  var names = {base:'Базовый', full:'Полный', vip:'VIP'};
   var hint = document.getElementById('buy-plan-hint');
   if(hint) hint.textContent = '✓ Выбран: ' + names[tier];
   if(typeof updBuySkinsPricesGlobal==='function') updBuySkinsPricesGlobal();
