@@ -527,7 +527,7 @@ const RP5_SKELETON = `
 <div class="wrap fadein" id="how">
   <div class="sl">Как это работает</div><div class="st">4 шага до доступа</div>
   <div class="story-card fadein"><h3>1 · Выбери тариф</h3><p>Базовый, Полный или VIP — в начале страницы или в блоке «Доступ». Цена сразу пересчитывается в твою валюту.</p></div>
-  <div class="story-card fadein"><h3>2 · Оплати</h3><p>Картой, криптой, скинами Steam или звёздами Telegram — как удобно. Всё идёт через @zxkssen5rp.</p></div>
+  <div class="story-card fadein"><h3>2 · Оплати</h3><p>Выбери удобный способ оплаты. Всё идёт через @zxkssen5rp.</p></div>
   <div class="story-card fadein"><h3>3 · Получи код</h3><p>После оплаты напиши в Telegram — проверю и пришлю <strong>10-значный код</strong> под твой тариф.</p></div>
   <div class="story-card fadein"><h3>4 · Введи код</h3><p>Код вводится в окне доступа. Страница откроется, клипы будут в ленте.</p></div>
   <div class="story-card fadein"><h3>❓ Что входит в тарифы</h3><p><strong>Базовый</strong> — архив клипов на момент покупки, без новых. <strong>Полный</strong> — плюс новые клипы 30 дней. <strong>VIP</strong> — новые клипы навсегда, VIP-клипы и личная консультация.</p></div>
