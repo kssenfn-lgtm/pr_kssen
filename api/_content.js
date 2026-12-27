@@ -141,7 +141,7 @@ const ROBRUN_SKELETON = `
     <span style="font-size:1.3rem;line-height:1;flex-shrink:0">🧊</span>
     <div>
       <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.8px;color:#e0e0e0;margin-bottom:.25rem">Выбор сектора — холодная зона</div>
-      <div style="font-size:12px;color:#888;line-height:1.65">Смотри на последние 3 прокрута — если сектор <strong style="color:#d0d0d0">не выпадал подряд 3 раза</strong>, он становится приоритетным для перекрытия. Добавляй на него <strong style="color:#d0d0d0">+1 фишку сверх базы</strong> до первого попадания, потом возвращаешься к стандарту.</div>
+      <div style="font-size:12px;color:#888;line-height:1.65">Смотри на последние 4 прокрута — если сектор <strong style="color:#d0d0d0">не выпадал подряд 4 раза</strong>, он становится приоритетным для перекрытия. Добавляй на него <strong style="color:#d0d0d0">+1 фишку сверх базы</strong> максимум на 4 прокрута. Зашло — возвращаешься к базе.<br><strong style=\"color:#d0d0d0\">Стоп-правило:</strong> не зашло за 4 прокрута (сектор молчит уже 8+ подряд) — снимаешь добавку и на этот сектор больше не догоняешь до конца сессии. Играешь только базу. Новую добавку можно поставить на другой сектор, который молчит 4+ подряд, но не больше одной добавки за раз.</div>
     </div>
   </div>
 
