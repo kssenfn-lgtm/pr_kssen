@@ -21,5 +21,6 @@ module.exports = async (req, res) => {
   const product = p.p || 'robrun';
   const actMs = ((p.a || p.iat) || 0) * 1000;
   const data = product === '5rp' ? C.rp5(p.t, actMs, stateOf) : C.robrun(p.t);
-  return res.status(200).json({ ok: true, product, tier: p.t, ...data });
+  const wm = String(p.c || '').slice(0, 6).toUpperCase(); // ID ключа для водяного знака: по скрину находишь, чей ключ слил
+  return res.status(200).json({ ok: true, product, tier: p.t, wm, ...data });
 };
