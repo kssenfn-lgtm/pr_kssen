@@ -786,6 +786,10 @@ body::after{
 .tac-tab{flex:1;padding:.5rem .4rem;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:11px;font-weight:800;cursor:pointer;transition:all .2s;font-family:inherit}
 .tac-tab:hover{border-color:rgba(200,200,200,.25);color:var(--p2)}
 .tac-tab.on{background:var(--pl);border-color:var(--p);color:var(--p2);box-shadow:0 0 16px rgba(200,200,200,.09)}
+.sec-bar{display:flex;gap:6px;margin:0 0 .9rem;flex-wrap:wrap}
+.sec-tab{flex:1;min-width:110px;padding:.45rem .5rem;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.02);color:var(--muted);font-size:10.5px;font-weight:800;cursor:pointer;transition:all .2s;font-family:inherit}
+.sec-tab:hover{border-color:rgba(200,200,200,.25);color:var(--p2)}
+.sec-tab.on{background:var(--pl);border-color:var(--p);color:#fff}
 .scheme-panel{display:none}.scheme-panel.on{display:block}
 
 .tac-desc{display:flex;flex-direction:column;gap:5px;margin-top:.9rem}
@@ -2110,18 +2114,21 @@ function makeChipEl(color, label, mode = 'corner'){
   return stack;
 }
 
-const SCHEME_CONFIGS = (window.__PVC&&window.__PVC.scheme)||[[],[],[]];
+const SCHEME_CONFIGS = (window.__PVC&&window.__PVC.scheme)||[[],[],[]];  // [тактика][сектор] = список фишек
+const SECTOR=[0,0,0];
 
 function buildTacTable(idx){
   const gridId='sp'+idx+'-grid';
   const drowId='sp'+idx+'-drow';
   const orowId='sp'+idx+'-orow';
-  const chips=SCHEME_CONFIGS[idx];
+  const chips=((SCHEME_CONFIGS[idx]||[])[SECTOR[idx]||0])||[];
 
   const g=document.getElementById(gridId);
   const dr=document.getElementById(drowId);
   const or=document.getElementById(orowId);
   if(!g)return;
+  secUI(idx);
+  ensureTacWm();
 
   g.innerHTML='';
   g.style.cssText='display:flex;flex-direction:column;gap:2px;position:relative';
@@ -2272,6 +2279,96 @@ function buildTacTable(idx){
   }
 }
 
+
+// ══ СЕКТОРЫ: переключатель, легенда и профит под выбранную дюжину ══
+function plural(n){n=+n;const a=n%10,b=n%100;return a===1&&b!==11?'фишка':(a>=2&&a<=4&&(b<10||b>=20))?'фишки':'фишек';}
+function profitOf(chips){
+  let total=0;chips.forEach(c=>{total+=parseInt(c.label||'1',10);});
+  const map={};
+  for(let n=0;n<=36;n++){
+    let r=0;
+    chips.forEach(c=>{
+      const k=parseInt(c.label||'1',10);let hit=false,m=0;
+      if(c.type==='straight'){hit=c.nums.includes(n);m=36;}
+      else if(c.type==='split'){hit=c.nums.includes(n);m=18;}
+      else if(c.type==='corner'){hit=c.nums.includes(n);m=9;}
+      else if(c.type==='dozen'){hit=n>0&&Math.ceil(n/12)===c.d;m=3;}
+      else if(c.type==='column'){hit=ROWS[c.col].includes(n);m=3;}
+      else if(c.type==='outside'){
+        m=2;
+        if(c.key==='1-18')hit=n>=1&&n<=18;
+        else if(c.key==='19-36')hit=n>=19;
+        else if(c.key==='even')hit=n>0&&n%2===0;
+        else if(c.key==='odd')hit=n%2===1;
+        else if(c.key==='red')hit=reds.has(n);
+        else if(c.key==='black')hit=n>0&&!reds.has(n);
+      }
+      if(hit)r+=k*m;
+    });
+    map[n]=r-total;
+  }
+  return {map,total};
+}
+function secLegend(idx,chips){
+  const panel=document.getElementById('sp'+idx);if(!panel)return;
+  const box=panel.querySelector('.tac-desc');if(!box)return;
+  if(box.dataset.orig===undefined)box.dataset.orig=box.innerHTML;
+  const ttl=panel.querySelector('.t3d-title');
+  if(ttl&&ttl.dataset.orig===undefined)ttl.dataset.orig=ttl.textContent;
+  const s=SECTOR[idx]||0;
+  if(ttl)ttl.textContent=ttl.dataset.orig+(s>0?' · СЕКТОР '+(s+1):'');
+  const tacNote=()=>{
+    const pr=profitOf(chips);let best=-1e9;for(let n=1;n<=36;n++)best=Math.max(best,pr.map[n]);
+    const bn=[];for(let n=1;n<=36;n++)if(pr.map[n]===best)bn.push(n);
+    const m=/вход от ([\d ]+)/.exec(box.dataset.orig);
+    return `${pr.total} ${plural(pr.total)} / прокрут${m?' · вход от '+m[1].trim():''} · 0: +${pr.map[0]} · лучший: ${bn.join(',')}: +${best}`;
+  };
+  if(!chips.length){box.innerHTML=box.dataset.orig;return;}
+  if(s===0){box.innerHTML=box.dataset.orig;const nt=box.querySelector('.tac-note');if(nt)nt.textContent=tacNote();return;}
+  const nm=['1st','2nd','3rd'],rg=['1–12','13–24','25–36'];
+  const row=(dot,name,tail)=>`<div class="tac-row"><span class="chip-dot ${dot}"></span><strong>${name}</strong> — ${tail}</div>`;
+  let h='';
+  chips.forEach(c=>{
+    const k=c.label||'1',f=k+' '+plural(k);
+    if(c.type==='straight')h+=row('cd-gr','Ноль (0)',f+' (по центру 0) · ×35');
+    else if(c.type==='split')h+=row('cd-gold','Сплит '+c.nums.join('–'),f+' (по центру между '+c.nums[0]+' и '+c.nums[1]+') · ×17');
+    else if(c.type==='corner')h+=row('cd-red','Каре '+c.nums.join('–'),f+' (строго по центру '+c.nums.join(', ')+') · ×8');
+    else if(c.type==='dozen')h+=`<div class="tac-row"><span class="chip-dot cd-pu"></span><strong>${nm[c.d-1]} 12</strong> (${rg[c.d-1]}) — ${f} · ×2</div>`;
+    else if(c.type==='outside')h+=row('cd-blue',c.key==='1-18'?'1 to 18':c.key==='19-36'?'19 to 36':c.key.toUpperCase(),f+' · ×1');
+    else if(c.type==='column')h+=`<div class="tac-row"><span class="chip-dot cd-teal"></span><strong>Средняя колонна</strong> (2 to 1: 2, 5, 8…35) — ${f} · ×2</div>`;
+  });
+  h+=`<div class="tac-note">${tacNote()}</div>`;
+  box.innerHTML=h;
+}
+function secUI(idx){
+  const panel=document.getElementById('sp'+idx);if(!panel)return;
+  const secs=SCHEME_CONFIGS[idx]||[];
+  let bar=document.getElementById('sp'+idx+'-sec');
+  if(secs.length<2||!(secs[0]&&secs[0].length)){if(bar)bar.remove();return;}
+  if(!bar){bar=document.createElement('div');bar.id='sp'+idx+'-sec';bar.className='sec-bar';panel.insertBefore(bar,panel.querySelector('.table-scene'));}
+  bar.innerHTML=['1st 12','2nd 12','3rd 12'].map((n,i)=>`<button class="sec-tab${(SECTOR[idx]||0)===i?' on':''}" onclick="setSector(${idx},${i})">Сектор ${i+1} · ${n}</button>`).join('');
+  secLegend(idx,secs[SECTOR[idx]||0]||[]);
+}
+function setSector(idx,s){SECTOR[idx]=s;buildTacTable(idx);buildProfitMap('pmap'+idx,idx);}
+
+// ══ ВОДЯНОЙ ЗНАК ТАКТИКИ: бренд + ID покупателя поверх стола, легенды и профита ══
+function tacWmCss(){
+  const id=(window.__PVC&&window.__PVC.wm)||'';
+  const svg="<svg xmlns='http://www.w3.org/2000/svg' width='340' height='210'><g transform='rotate(-24 170 105)' font-family='Arial,sans-serif' font-weight='800' fill='white'><text x='26' y='98' font-size='31'>@pr_kssen</text><text x='28' y='126' font-size='15'>ID "+id+"</text></g></svg>";
+  return "position:absolute!important;left:0!important;top:0!important;right:0!important;bottom:0!important;pointer-events:none!important;z-index:20!important;opacity:.17!important;display:block!important;visibility:visible!important;background-image:url(\""+"data:image/svg+xml;utf8,"+encodeURIComponent(svg)+"\")!important;background-size:340px 210px!important";
+}
+function ensureTacWm(){
+  document.querySelectorAll('.scheme-panel').forEach(p=>{
+    if(!p.querySelector('.table-scene'))return;          // заглушки закрытых тарифов не метим
+    if(getComputedStyle(p).position==='static')p.style.position='relative';
+    let w=p.querySelector(':scope > .tac-wm');
+    if(!w){w=document.createElement('div');w.className='tac-wm';w.setAttribute('aria-hidden','true');p.appendChild(w);}
+    const css=tacWmCss();if(w.getAttribute('style')!==css)w.setAttribute('style',css);
+  });
+}
+setInterval(ensureTacWm,1500);
+new MutationObserver(()=>ensureTacWm()).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});
+
 function buildAllSchemeTables(){
   buildTacTable(0);
   buildTacTable(1);
@@ -2381,38 +2478,6 @@ document.querySelectorAll('.fadein').forEach(el=>obs.observe(el));
 })();
 
 // ══ PROFIT MAP DATA ══
-const PROFIT_DATA = {
-  0: {
-    total: 8,
-    map: {0:28,2:14,8:14,5:12,11:12,6:11,10:11,3:9,7:9,
-          4:2,12:2,1:0,9:0,14:-1,17:-3,
-          16:-4,18:-4,20:-4,26:-4,32:-4,
-          23:-5,29:-5,35:-5,
-          13:-6,15:-6,22:-6,24:-6,28:-6,30:-6,34:-6,36:-6,
-          19:-8,21:-8,25:-8,27:-8,31:-8,33:-8}
-  },
-  1: {
-    total: 15,
-    map: {0:57,2:18,8:18,4:16,12:16,5:14,11:14,6:12,10:12,
-          1:12,9:12,3:8,7:8,14:-1,
-          17:-5,20:-5,26:-5,32:-5,
-          16:-7,18:-7,
-          23:-9,29:-9,35:-9,
-          13:-11,15:-11,22:-11,24:-11,28:-11,30:-11,34:-11,36:-11,
-          19:-15,21:-15,25:-15,27:-15,31:-15,33:-15}
-  },
-  2: {
-    total: 24,
-    map: {0:84,2:24,4:24,8:24,12:21,1:18,9:18,
-          5:15,11:15,6:12,10:12,3:3,7:3,
-          14:-3,
-          17:-9,20:-9,26:-9,32:-9,
-          16:-12,18:-12,
-          23:-15,29:-15,35:-15,
-          13:-18,15:-18,22:-18,24:-18,28:-18,30:-18,34:-18,36:-18,
-          19:-24,21:-24,25:-24,27:-24,31:-24,33:-24}
-  }
-};
 
 function pmTier(v, total) {
   if (v === undefined || v === null) return 'pm-z';
@@ -2427,9 +2492,9 @@ function pmTier(v, total) {
 function buildProfitMap(cid, tidx) {
   const el = document.getElementById(cid);
   if (!el) return;
-  const pd = PROFIT_DATA[tidx];
-  if (!pd) return;
-  const { map, total } = pd;
+  const chips = ((SCHEME_CONFIGS[tidx]||[])[SECTOR[tidx]||0])||[];
+  if (!chips.length) return;
+  const { map, total } = profitOf(chips);
   let h = '<div class="pmap">';
   const zv = map[0];
   h += `<div class="pm-cell pm-zero pm-s3" title="0 — выплата ×35"><span class="pmn">0</span><span class="pmv">+${zv}</span></div>`;
@@ -3686,6 +3751,22 @@ function pvRevalidate(){
 }
 setProduct(PRODUCT,{forceGate:!(AUTO_SKIP_GATE&&pvHas(PRODUCT))});
 pvRevalidate();
+</script>
+<script id="pv-wm-js">
+// водяной знак с ID ключа: по любому скриншоту видно, чей это ключ
+(function(){
+  var j=window.__PVC; if(!j||!j.wm) return;
+  var svg="<svg xmlns='http://www.w3.org/2000/svg' width='300' height='190'><text x='24' y='118' transform='rotate(-24 150 95)' font-family='Arial,sans-serif' font-size='22' font-weight='700' fill='white'>ID "+j.wm+"</text></svg>";
+  var css="position:fixed!important;left:0!important;top:0!important;right:0!important;bottom:0!important;pointer-events:none!important;z-index:9990!important;opacity:.13!important;display:block!important;visibility:visible!important;background-image:url(\""+"data:image/svg+xml;utf8,"+encodeURIComponent(svg)+"\")!important;background-size:300px 190px!important";
+  function mk(){
+    var d=document.getElementById('pv-wm');
+    if(!d){d=document.createElement('div');d.id='pv-wm';d.setAttribute('aria-hidden','true');document.body.appendChild(d);}
+    if(d.getAttribute('style')!==css) d.setAttribute('style',css);
+  }
+  mk();
+  new MutationObserver(mk).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class','hidden']});
+  setInterval(mk,1500);
+})();
 </script>
 </body>
 </html>
