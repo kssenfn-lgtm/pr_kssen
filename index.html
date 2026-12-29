@@ -790,6 +790,16 @@ body::after{
 .sec-tab{flex:1;min-width:110px;padding:.45rem .5rem;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.02);color:var(--muted);font-size:10.5px;font-weight:800;cursor:pointer;transition:all .2s;font-family:inherit}
 .sec-tab:hover{border-color:rgba(200,200,200,.25);color:var(--p2)}
 .sec-tab.on{background:var(--pl);border-color:var(--p);color:#fff}
+.plan-compare{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:.7rem 0 .3rem}
+.pc-col{text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:.7rem .75rem}
+.pc-col.hit{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.05)}
+.pc-h{font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#fff;margin-bottom:.45rem;display:flex;align-items:center;gap:6px}
+.pc-h small{font-size:8px;color:var(--gold2);letter-spacing:1px}
+.pc-li{font-size:10.5px;line-height:1.45;color:#b8b8b8;padding-left:15px;position:relative;margin:.22rem 0}
+.pc-li::before{content:'✓';position:absolute;left:0;color:#e8e8e8;font-weight:900}
+.pc-li.no{color:#7a7a7a}.pc-li.no::before{content:'–';color:#7a7a7a}
+@media(max-width:640px){.plan-compare{grid-template-columns:1fr}}
+
 .scheme-panel{display:none}.scheme-panel.on{display:block}
 
 .tac-desc{display:flex;flex-direction:column;gap:5px;margin-top:.9rem}
@@ -1316,9 +1326,9 @@ body[data-product="5rp"] .h-badge{background:rgba(255,138,43,.12);border-color:r
 var PRODUCTS={
  'robrun':{key:'robrun',tag:'ROBRUN',icon:'🎰',gateTitle:'ROBRUN <span>Casino</span>',sub:'Приватная тактика · by kssen_5rp',logo:'ROB<span>RUN</span> Casino',title:'ROBRUN Casino — kssen_5rp',updWord:'тактики',upWord:'Купить тактику',
   store:{access:'rr_access',tier:'rr_tier',used:'rr_used_codes',used2:'rr_used',since:'rr_since',code:'rr_code',token:'rr_token'},
-  gateDesc:{base:'Тактика + схема · обновления не включены',full:'Тактика + разборы · обновления 30 дней',vip:'Всё + личный разбор с создателем · обновления навсегда'},
+  gateDesc:{base:'1 тактика под 1 баланс · обновления не включены',full:'3 тактики · 6 балансов · обновления 30 дней',vip:'Всё + созвоны в Discord и разбор демок · обновления навсегда'},
   buyHead:{icon:'📊',st:'Купить тактику',h3:'ROBRUN Casino — Приватный канал'},
-  buyDesc:{base:'Тактика + схема ставок',full:'Тактика + разборы',vip:'Всё + личный разбор'}},
+  buyDesc:{base:'1 тактика под один баланс',full:'3 тактики · 6 балансов',vip:'Всё + Discord и разбор демок'}},
  '5rp':{key:'5rp',tag:'Приватка 5РП',icon:'🎬',gateTitle:'ПРИВАТКА <span>5РП</span>',sub:'Закрытый доступ · by kssen_5rp',logo:'ПРИВАТКА <span>5РП</span>',title:'Приватка 5РП — kssen_5rp',updWord:'приватки',upWord:'Улучшить подписку',
   store:{access:'rp5_access',tier:'rp5_tier',used:'rp5_used_codes',used2:'rp5_used',since:'rp5_since',code:'rp5_code',token:'rp5_token'},
   gateDesc:{base:'Архив клипов на момент покупки · без новых',full:'Архив + новые клипы 30 дней',vip:'Всё + консультация · новые клипы навсегда'},
@@ -1409,18 +1419,18 @@ function pvLoad(p){
       <div class="ptb on" data-stars="300" onclick="selPlan(this,300,'base')">
         <span class="pv">Базовый</span>
         <span class="ptp"></span>
-        <span class="pd">Тактика + схема · обновления не включены</span>
+        <span class="pd">1 тактика под 1 баланс · обновления не включены</span>
       </div>
       <div class="ptb" data-stars="500" onclick="selPlan(this,500,'full')">
         <span class="hot-tag">🔥 хит</span>
         <span class="pv">Полный</span>
         <span class="ptp"></span>
-        <span class="pd">Тактика + разборы · обновления 30 дней</span>
+        <span class="pd">3 тактики · 6 балансов · обновления 30 дней</span>
       </div>
       <div class="ptb" data-stars="800" onclick="selPlan(this,800,'vip')">
         <span class="pv">VIP</span>
         <span class="ptp"></span>
-        <span class="pd">Всё + личный разбор с создателем · обновления навсегда</span>
+        <span class="pd">Всё + созвоны в Discord и разбор демок · обновления навсегда</span>
       </div>
     </div>
 
@@ -1539,21 +1549,45 @@ function pvLoad(p){
       <div class="pcard" style="position:relative;cursor:pointer" onclick="buySelectPlan(this,300,'base')">
         <button class="plan-info-btn" onclick="event.stopPropagation();openPlanInfo('base')">?</button>
         <div class="pv">Базовый</div>
-        <div class="pd">Тактика + схема ставок</div>
+        <div class="pd">1 тактика под один баланс</div>
         <div style="font-size:9px;color:var(--red);margin-top:5px;font-weight:700">🚫 Без обновлений</div>
       </div>
       <div class="pcard on" style="position:relative;cursor:pointer" onclick="buySelectPlan(this,500,'full')">
         <button class="plan-info-btn" onclick="event.stopPropagation();openPlanInfo('full')">?</button>
         <div style="font-size:8px;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px">🔥 Хит</div>
         <div class="pv">Полный</div>
-        <div class="pd">Тактика + разборы</div>
+        <div class="pd">3 тактики · 6 балансов</div>
         <div style="font-size:9px;color:var(--teal2);margin-top:5px;font-weight:700">📅 Обновления 30 дней</div>
       </div>
       <div class="pcard" style="position:relative;cursor:pointer" onclick="buySelectPlan(this,800,'vip')">
         <button class="plan-info-btn" onclick="event.stopPropagation();openPlanInfo('vip')">?</button>
         <div class="pv">VIP</div>
-        <div class="pd">Всё + личный разбор</div>
+        <div class="pd">Всё + Discord и разбор демок</div>
         <div style="font-size:9px;color:var(--p2);margin-top:5px;font-weight:700">♾️ Обновления навсегда</div>
+      </div>
+    </div>
+    <div class="plan-compare">
+      <div class="pc-col">
+        <div class="pc-h">Базовый</div>
+        <div class="pc-li">1 тактика: Тактика 1, 8 фишек</div>
+        <div class="pc-li">Под один баланс — от 100 000</div>
+        <div class="pc-li">Схема ставок на столе и профит по числам</div>
+        <div class="pc-li no">Без обновлений</div>
+      </div>
+      <div class="pc-col hit">
+        <div class="pc-h">Полный <small>🔥 ХИТ</small></div>
+        <div class="pc-li">Всё из Базового</div>
+        <div class="pc-li">3 тактики: 8, 15 и 24 фишки, по 3 сектора — 9 расстановок стола</div>
+        <div class="pc-li">Расписано под 6 балансов: от 100 000 до 7 000 000+</div>
+        <div class="pc-li">Разборы реальных сессий</div>
+        <div class="pc-li">Обновления 30 дней</div>
+      </div>
+      <div class="pc-col">
+        <div class="pc-h">VIP</div>
+        <div class="pc-li">Всё из Полного</div>
+        <div class="pc-li">Созвоны в Discord: играем вместе, я на связи в голосовом</div>
+        <div class="pc-li">Разбор твоих демок и ошибок</div>
+        <div class="pc-li">Обновления навсегда</div>
       </div>
     </div>
     <div id="buy-plan-hint" style="font-size:10px;color:var(--gold2);font-weight:700;margin:.4rem 0 .2rem;min-height:16px;text-align:center">✓ Выбран: Полный</div>
@@ -2872,14 +2906,15 @@ var PLAN_INFO = {
     title: '300 — Базовый',
     color: 'rgba(200,200,200,.5)',
     items: [
-      ['✅','Доступ к основной тактике ROBRUN Casino'],
-      ['✅','Схема ставок на рулетке (8 фишек)'],
+      ['✅','1 тактика — Тактика 1 (8 фишек)'],
+      ['✅','Под один баланс — от 100 000'],
+      ['✅','Схема ставок на столе, по секторам'],
       ['✅','Таблица профита по числам'],
       ['✅','Объяснение логики входа и выхода'],
       ['✅','Раздел симулятора — тренируйся без риска'],
+      ['🚫','Тактики 2 и 3 и расписание по балансам не входят'],
       ['🚫','Обновления тактики не включены'],
-      ['🚫','Разборы сессий не включены'],
-      ['🚫','Личного разбора нет'],
+      ['🚫','Разборов и личного разбора нет'],
     ],
     note: 'Для тех кто хочет попробовать и изучить схему. Одна выдача без апдейтов.'
   },
@@ -2888,12 +2923,13 @@ var PLAN_INFO = {
     color: '#f59e0b',
     items: [
       ['✅','Всё из Базового тарифа'],
-      ['✅','Тактика 1, 2, 3 — все три схемы ставок'],
+      ['✅','3 тактики: 8, 15 и 24 фишки'],
+      ['✅','По 3 сектора у каждой — 9 расстановок стола'],
+      ['✅','Расписано под 6 балансов: от 100 000 до 7 000 000+'],
       ['✅','Разборы реальных сессий'],
       ['✅','30 дней обновлений тактики'],
       ['✅','Если выходит патч — получишь новую версию'],
-      ['✅','Доступ к закрытому разделу разборов'],
-      ['🚫','Личного разбора твоей игры нет'],
+      ['🚫','Созвонов и личного разбора твоей игры нет'],
     ],
     note: '🔥 Лучший выбор. Получаешь живую тактику с апдейтами на месяц.'
   },
@@ -2902,13 +2938,13 @@ var PLAN_INFO = {
     color: '#a855f7',
     items: [
       ['✅','Всё из Полного тарифа'],
-      ['✅','Обновления тактики навсегда — без доплат'],
-      ['✅','Личный разбор твоей игровой сессии'],
+      ['✅','Созвоны в Discord: играем вместе, я на связи в голосовом'],
+      ['✅','Разбор твоих демок и твоих ошибок'],
       ['✅','Персональные рекомендации под твой банк'],
+      ['✅','Обновления тактики навсегда — без доплат'],
       ['✅','Приоритетная поддержка в TG'],
-      ['✅','Доступ к эксклюзивным разборам VIP-уровня'],
     ],
-    note: '♾️ Платишь один раз — получаешь все обновления навсегда плюс личный разбор.'
+    note: '♾️ Один платёж: обновления навсегда, Discord и разбор твоей игры.'
   }
 };
 
