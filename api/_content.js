@@ -208,6 +208,15 @@ const ROBRUN_SKELETON = `
 
 <hr class="d">
 
+<div class="wrap fadein" id="tracker">
+  <div class="stag">Трекер сессии</div>
+  <h2 class="st">Веди сессию — трекер подскажет, что делать</h2>
+  <div class="ss">Нажимай выпавшие числа. Трекер считает профит по твоей расстановке и сам подсказывает по правилам: холодный сектор, стоп-лосс, смена стола.</div>
+  <div class="trk" id="trk"></div>
+</div>
+
+<hr class="d">
+
 <!-- ══ BANKROLL GUIDE ══ -->
 <!--@bankroll-->
 
@@ -629,6 +638,32 @@ const CLIPS = [
 ];
 
 
+
+// ── трекер сессии: баланс → тактика/фишка (как в блоке «Масштабирование»), правила и тексты подсказок
+const TRACKER_BAL = [
+  { from: 100000,  tac: 1, mult: 1, chip: 5000 },
+  { from: 300000,  tac: 2, mult: 1, chip: 5000 },
+  { from: 500000,  tac: 3, mult: 1, chip: 5000 },
+  { from: 1000000, tac: 2, mult: 1, chip: 25000 },
+  { from: 3000000, tac: 2, mult: 1, chip: 50000 },
+  { from: 7000000, tac: 3, mult: 2, chip: 100000 },
+];
+const TRACKER_RULES = { coldN: 4, coldCap: 4, weirdN: 4, loseN: 3, stopLoss: 30, takeProfit: 40 };
+const TRACKER_MSG = {
+  stop: 'Стоп-лосс: слито {pct}% банка. Выходишь, сессия закончена.',
+  take: '+{pct}% к банку — фиксируй и выходи.',
+  weird: 'Странная серия: {d} выпадает подряд (счётчик: {n}). Не лезь в серию и не добавляй фишки: пауза 2–3 прокрута или перезаход в мотель, потом снова с базы. Ноль из базы не снимай.',
+  lose: 'Проигрышей подряд по базе: {n}. По правилу «Смена стола» смени стол (перезаход): новый вход — новый цикл.',
+  addon: 'Добавка на {d}: осталось {left} из {cap} прокрутов. Зашло — возвращаешься к базе.',
+  cold: '{d} не выпадал {n} подряд — холодная зона. Добавь +1 фишку сверх базы на этот сектор, максимум на {cap} прокрута.',
+  coldMany: '{d} молчат по {n} подряд. Добавка одна за раз — выбери один сектор.',
+  banned: 'Не догоняем до конца сессии: {d}.',
+  ok: 'Играй базу. Холодных секторов нет.',
+};
+function trackerFor(tier) {
+  return { bal: tier === 'base' ? TRACKER_BAL.slice(0, 1) : TRACKER_BAL, rules: TRACKER_RULES, msg: TRACKER_MSG };
+}
+
 function fill(skel, slots, pick) {
   return skel.replace(/<!--@([\w-]+)-->/g, (_, id) => pick(id, slots[id] || '', STUBS[id] || ''));
 }
@@ -640,7 +675,7 @@ module.exports.robrun = function (tier) {
     return tier === 'base' ? stub : real; // тактики 2–3 и банкролл — с «Полного»
   });
   const scheme = tier === 'base' ? [SCHEME[0], [], []] : SCHEME;
-  return { html, scheme };
+  return { html, scheme, tracker: trackerFor(tier) };
 };
 
 module.exports.rp5 = function (tier, actMs, stateOf) {
