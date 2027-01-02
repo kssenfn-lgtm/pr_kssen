@@ -2,19 +2,20 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
+<script>(function(){var T=['emerald','carbon','ruby','gold'],t='emerald';try{var s=localStorage.getItem('pv_theme');if(T.indexOf(s)>=0)t=s;}catch(e){}document.documentElement.setAttribute('data-theme',t);window.themeRGB=function(n){return(getComputedStyle(document.documentElement).getPropertyValue(n)||'200,200,200').trim();};})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ROBRUN Casino × Приватка 5РП — kssen_5rp</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
 :root{
   /* ── CARBON / SILVER / BLACK PALETTE ── */
   --bg:#080808;--bg1:#0f0f0f;--bg2:#141414;
 
   /* primary = серебристо-белый */
-  --p:#c0c0c0;--p2:#e8e8e8;--p3:#909090;--pl:rgba(192,192,192,.10);
+  --p:#c0c0c0;--p2:#e8e8e8;--p3:#909090;--pl:rgba(var(--acc),.10);
 
   /* accent = тёмный карбон-акцент */
-  --teal:#8a8a8a;--teal2:#b0b0b0;--teall:rgba(138,138,138,.10);
+  --teal:#8a8a8a;--teal2:#b0b0b0;--teall:rgba(var(--acc2),.10);
 
   /* gold → чистый белый / серебро */
   --gold:#ffffff;--gold2:#d4d4d4;--goldl:rgba(255,255,255,.06);
@@ -29,7 +30,7 @@
   --ru-white:#ffffff;--ru-blue:#909090;--ru-red:#3a3a3a;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;font-family:'Montserrat',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
+html,body{height:100%;font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden}
 body.locked{overflow:hidden!important;height:100vh}
 
 /* PARTICLES */
@@ -41,8 +42,8 @@ body.locked{overflow:hidden!important;height:100vh}
 
 /* ══ AMBIENT GLOW ORBS ══ */
 .orb{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none;z-index:0;animation:orbFloat 8s ease-in-out infinite}
-.orb1{width:400px;height:400px;background:rgba(200,200,200,.04);top:-100px;left:-100px;animation-delay:0s}
-.orb2{width:300px;height:300px;background:rgba(160,160,160,.03);bottom:-80px;right:-80px;animation-delay:3s}
+.orb1{width:400px;height:400px;background:rgba(var(--acc),.04);top:-100px;left:-100px;animation-delay:0s}
+.orb2{width:300px;height:300px;background:rgba(var(--acc2),.03);bottom:-80px;right:-80px;animation-delay:3s}
 .orb3{width:200px;height:200px;background:rgba(255,255,255,.025);top:50%;left:50%;animation-delay:5s}
 @keyframes orbFloat{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.1)}}
 
@@ -50,14 +51,14 @@ body.locked{overflow:hidden!important;height:100vh}
 #gate{
   position:fixed;inset:0;z-index:900;overflow-y:auto;
   display:flex;align-items:flex-start;justify-content:center;padding:1.5rem 1rem;
-  background:radial-gradient(ellipse at 30% 20%,rgba(200,200,200,.05),transparent 55%),
+  background:radial-gradient(ellipse at 30% 20%,rgba(var(--acc),.05),transparent 55%),
              radial-gradient(ellipse at 70% 80%,rgba(140,140,140,.03),transparent 55%),
              rgba(4,4,4,.98);
 }
 .gate-card{
   width:100%;max-width:430px;margin:auto;
   background:var(--bg1);
-  border:1px solid rgba(200,200,200,.18);
+  border:1px solid rgba(var(--acc),.18);
   border-radius:24px;padding:2rem 1.5rem 1.5rem;
   position:relative;overflow:visible;
   box-shadow:0 0 80px rgba(180,180,180,.05),0 24px 70px rgba(0,0,0,.85);
@@ -71,7 +72,7 @@ body.locked{overflow:hidden!important;height:100vh}
   animation:shimmerLine 3s linear infinite;
 }
 @keyframes shimmerLine{0%{opacity:.4}50%{opacity:1}100%{opacity:.4}}
-.gate-glow-inner{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:280px;height:160px;background:radial-gradient(ellipse,rgba(220,220,220,.07),transparent 70%);pointer-events:none}
+.gate-glow-inner{position:absolute;top:-60px;left:50%;transform:translateX(-50%);width:280px;height:160px;background:radial-gradient(ellipse,rgba(var(--acc2),.07),transparent 70%);pointer-events:none}
 
 .gate-logo{text-align:center;margin-bottom:1.4rem}
 .gate-icon{
@@ -82,7 +83,7 @@ body.locked{overflow:hidden!important;height:100vh}
   animation:iconPulse 2.5s ease-in-out infinite;
 }
 @keyframes iconPulse{0%,100%{box-shadow:0 8px 28px rgba(26,86,196,.5)}50%{box-shadow:0 8px 40px rgba(204,31,31,.6)}}
-.gate-logo h2{font-size:22px;font-weight:900;letter-spacing:-.3px}
+.gate-logo h2{font-size:22px;font-weight:800;letter-spacing:-.3px}
 .gate-logo h2 span{background:linear-gradient(135deg,var(--ru-blue),var(--ru-red));-webkit-background-clip:text;background-clip:text;color:transparent}
 .gate-logo p{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:1px;text-transform:uppercase}
 
@@ -93,11 +94,11 @@ body.locked{overflow:hidden!important;height:100vh}
   flex:1;border-radius:12px;border:1px solid var(--border);background:transparent;
   padding:.55rem .2rem;text-align:center;cursor:pointer;transition:all .22s;position:relative;overflow:hidden;
 }
-.ptb::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,200,200,.0),rgba(200,200,200,.0));transition:all .22s}
-.ptb:hover::after{background:linear-gradient(135deg,rgba(200,200,200,.06),rgba(160,160,160,.04))}
-.ptb:hover{border-color:rgba(200,200,200,.4);transform:translateY(-1px)}
-.ptb.on{background:var(--pl);border-color:var(--p);box-shadow:0 0 20px rgba(200,200,200,.12)}
-.ptb .pv{font-size:16px;font-weight:900;color:var(--gold);display:block}
+.ptb::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(var(--acc),.0),rgba(var(--acc),.0));transition:all .22s}
+.ptb:hover::after{background:linear-gradient(135deg,rgba(var(--acc),.06),rgba(var(--acc2),.04))}
+.ptb:hover{border-color:rgba(var(--acc),.4);transform:translateY(-1px)}
+.ptb.on{background:var(--pl);border-color:var(--p);box-shadow:0 0 20px rgba(var(--acc),.12)}
+.ptb .pv{font-size:16px;font-weight:800;color:var(--gold);display:block}
 .ptb .pn{font-size:9px;color:var(--muted);display:block;margin-top:1px;text-transform:uppercase;letter-spacing:.5px}
 .ptb .pd{font-size:9px;color:var(--text);display:block;margin-top:3px;line-height:1.3;opacity:.6}
 .ptb.on .pn,.ptb.on .pd{opacity:1}
@@ -115,43 +116,43 @@ body.locked{overflow:hidden!important;height:100vh}
 .cur.ic{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 4px;min-width:52px;font-size:9px;line-height:1}
 .cur.ic img{width:28px;height:28px;object-fit:contain;border-radius:50%;display:block}
 .cur.ic span{text-align:center;word-break:break-word;max-width:52px;line-height:1.1}
-.cur:hover{border-color:rgba(200,200,200,.5);color:var(--p2);transform:scale(1.03)}
+.cur:hover{border-color:rgba(var(--acc),.5);color:var(--p2);transform:scale(1.03)}
 .cur.on{background:var(--pl);border-color:var(--p);color:var(--p2)}
 
 /* skin games */
 .sgrid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:.5rem}
 .sgame{background:#06080f;border:1px solid var(--border);border-radius:10px;padding:.6rem .7rem;min-height:56px;cursor:pointer;position:relative;display:flex;align-items:center;transition:all .2s;overflow:hidden}
-.sgame::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,200,200,.0),rgba(160,160,160,.0));transition:all .2s}
-.sgame:hover::before,.sgame.on::before{background:linear-gradient(135deg,rgba(200,200,200,.07),rgba(160,160,160,.04))}
-.sgame:hover,.sgame.on{border-color:rgba(200,200,200,.45);transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.5)}
+.sgame::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(var(--acc),.0),rgba(var(--acc2),.0));transition:all .2s}
+.sgame:hover::before,.sgame.on::before{background:linear-gradient(135deg,rgba(var(--acc),.07),rgba(var(--acc2),.04))}
+.sgame:hover,.sgame.on{border-color:rgba(var(--acc),.45);transform:translateY(-1px);box-shadow:0 4px 16px rgba(0,0,0,.5)}
 .sg-badge{position:absolute;top:4px;right:5px;font-size:7px;font-weight:800;padding:1px 5px;border-radius:3px;text-transform:uppercase;letter-spacing:.5px}
 .gb-g{background:#1a1a1a;color:#c0c0c0}
 .gb-b{background:#0a1e3a;color:#c0c0c0}
-.sg-cs{font-family:'Arial Black',sans-serif;font-size:11px;font-weight:900;line-height:1.1;color:#fff;position:relative;z-index:1}
+.sg-cs{font-family:'Arial Black',sans-serif;font-size:11px;font-weight:800;line-height:1.1;color:#fff;position:relative;z-index:1}
 .sg-cs em{color:#e0e0e0;font-style:normal}
-.sg-rust{font-family:'Arial Black',sans-serif;font-size:17px;font-weight:900;color:#d0d0d0;text-shadow:0 2px 8px rgba(200,200,200,.4);position:relative;z-index:1}
-.sg-dota{font-family:'Arial Black',sans-serif;font-size:11px;font-weight:900;color:#fff;display:flex;align-items:center;gap:5px;position:relative;z-index:1}
-.sg-sb{font-family:'Arial Black',sans-serif;font-size:11px;font-weight:900;color:#fff;position:relative;z-index:1}
+.sg-rust{font-family:'Arial Black',sans-serif;font-size:17px;font-weight:800;color:#d0d0d0;text-shadow:0 2px 8px rgba(var(--acc),.4);position:relative;z-index:1}
+.sg-dota{font-family:'Arial Black',sans-serif;font-size:11px;font-weight:800;color:#fff;display:flex;align-items:center;gap:5px;position:relative;z-index:1}
+.sg-sb{font-family:'Arial Black',sans-serif;font-size:11px;font-weight:800;color:#fff;position:relative;z-index:1}
 .sg-sb em{color:#c0c0c0;font-style:normal}
 .how-btn{width:100%;background:transparent;border:1px solid var(--border);border-radius:7px;padding:.4rem;font-size:10px;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:all .15s}
-.how-btn:hover{border-color:rgba(200,200,200,.4);color:var(--p2)}
+.how-btn:hover{border-color:rgba(var(--acc),.4);color:var(--p2)}
 
 /* price confirm */
-.price-confirm{display:none;background:var(--pl);border:1px solid rgba(200,200,200,.2);border-radius:10px;padding:.6rem 1rem;margin:.6rem 0 0;font-size:12px;align-items:center;justify-content:space-between;animation:fadeIn .2s ease}
+.price-confirm{display:none;background:var(--pl);border:1px solid rgba(var(--acc),.2);border-radius:10px;padding:.6rem 1rem;margin:.6rem 0 0;font-size:12px;align-items:center;justify-content:space-between;animation:fadeIn .2s ease}
 @keyframes fadeIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .price-confirm.show{display:flex}
-.price-confirm .amount{font-size:17px;font-weight:900;color:var(--gold)}
+.price-confirm .amount{font-size:17px;font-weight:800;color:var(--gold)}
 
 /* tg btn */
-.tgbtn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.8rem;padding:.85rem;border-radius:12px;border:none;background:linear-gradient(135deg,#1a1a1a,#3a3a3a,#6a6a6a);color:#fff;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.6),0 0 0 1px rgba(200,200,200,.15);transition:all .22s;letter-spacing:.2px;position:relative;overflow:hidden}
+.tgbtn{display:flex;align-items:center;justify-content:center;gap:.5rem;width:100%;margin-top:.8rem;padding:.85rem;border-radius:12px;border:none;background:linear-gradient(135deg,#1a1a1a,#3a3a3a,#6a6a6a);color:#fff;font-size:14px;font-weight:800;cursor:pointer;text-decoration:none;box-shadow:0 6px 24px rgba(0,0,0,.6),0 0 0 1px rgba(var(--acc),.15);transition:all .22s;letter-spacing:.2px;position:relative;overflow:hidden}
 .tgbtn::after{content:'';position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:rgba(255,255,255,.12);transform:skewX(-20deg);animation:btnShimmer 3s ease-in-out infinite}
 @keyframes btnShimmer{0%,100%{left:-60%}50%{left:120%}}
-.tgbtn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.7),0 0 0 1px rgba(220,220,220,.25)}
+.tgbtn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.7),0 0 0 1px rgba(var(--acc2),.25)}
 
 /* code section */
 .code-section{margin-top:.7rem}
 .code-toggle{width:100%;background:var(--dim);border:1px solid var(--border);border-radius:8px;padding:.5rem;font-size:11px;color:var(--muted);cursor:pointer;transition:all .15s;display:flex;align-items:center;justify-content:center;gap:.4rem;font-weight:700}
-.code-toggle:hover{border-color:rgba(200,200,200,.3);color:var(--p2)}
+.code-toggle:hover{border-color:rgba(var(--acc),.3);color:var(--p2)}
 .code-toggle .arrow{transition:transform .2s;display:inline-block}
 .code-toggle.open .arrow{transform:rotate(180deg)}
 .code-box{display:none;margin-top:.5rem;animation:fadeIn .2s ease}
@@ -166,8 +167,8 @@ body.locked{overflow:hidden!important;height:100vh}
 .code-ok{font-size:10px;color:var(--green);margin-top:4px;display:none;animation:fadeIn .2s ease}
 
 /* renew */
-.renew-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;margin-top:.5rem;padding:.6rem;border-radius:8px;border:1px solid rgba(220,220,220,.18);background:var(--goldl);color:var(--gold2);font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;transition:all .15s}
-.renew-btn:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(220,220,220,.12)}
+.renew-btn{display:flex;align-items:center;justify-content:center;gap:.4rem;width:100%;margin-top:.5rem;padding:.6rem;border-radius:8px;border:1px solid rgba(var(--acc2),.18);background:var(--goldl);color:var(--gold2);font-size:11px;font-weight:800;cursor:pointer;text-decoration:none;transition:all .15s}
+.renew-btn:hover{border-color:var(--gold);box-shadow:0 4px 16px rgba(var(--acc2),.12)}
 
 .gate-note{font-size:10px;color:var(--muted);text-align:center;margin-top:.6rem;line-height:1.6}
 .unlock-dot{background:transparent;border:none;color:transparent;font-size:6px;cursor:pointer;display:block;margin:.15rem auto 0}
@@ -175,7 +176,7 @@ body.locked{overflow:hidden!important;height:100vh}
 /* ══ SKINS POPUP ══ */
 #sp{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.85);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:1rem}
 #sp.open{display:flex}
-.sp-box{background:var(--bg1);border:1px solid rgba(200,200,200,.18);border-radius:20px;max-width:340px;width:100%;padding:1.5rem;position:relative;box-shadow:0 0 60px rgba(0,0,0,.8),0 0 30px rgba(200,200,200,.06)}
+.sp-box{background:var(--bg1);border:1px solid rgba(var(--acc),.18);border-radius:20px;max-width:340px;width:100%;padding:1.5rem;position:relative;box-shadow:0 0 60px rgba(0,0,0,.8),0 0 30px rgba(var(--acc),.06)}
 .sp-box::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p),var(--teal),transparent)}
 .sp-close{position:absolute;top:.8rem;right:.9rem;background:transparent;border:none;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;transition:color .15s}
 .sp-close:hover{color:var(--text)}
@@ -190,7 +191,7 @@ body.locked{overflow:hidden!important;height:100vh}
 
 /* ══ NAV ══ */
 nav{position:sticky;top:0;z-index:100;background:rgba(5,7,16,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.5rem}
-.nav-logo{font-size:14px;font-weight:900;letter-spacing:.5px}
+.nav-logo{font-size:14px;font-weight:800;letter-spacing:.5px}
 .nav-logo span{background:linear-gradient(135deg,var(--ru-blue),var(--ru-red));-webkit-background-clip:text;background-clip:text;color:transparent}
 .nav-links{display:flex;gap:1.2rem}
 .nav-links a{color:var(--muted);text-decoration:none;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;transition:all .15s;position:relative}
@@ -199,31 +200,31 @@ nav{position:sticky;top:0;z-index:100;background:rgba(5,7,16,.96);backdrop-filte
 
 /* ══ HERO ══ */
 .hero{position:relative;text-align:center;padding:5.5rem 1rem 4.5rem;overflow:hidden}
-.hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(200,200,200,.05) 0%,transparent 55%)}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(var(--acc),.05) 0%,transparent 55%)}
 .hero-grid{position:absolute;inset:0;pointer-events:none;opacity:.025;background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);background-size:48px 48px}
 .h-badge{display:inline-flex;align-items:center;gap:5px;background:rgba(26,86,196,.12);border:1px solid rgba(26,86,196,.35);color:#d0d0d0;font-size:10px;font-weight:800;letter-spacing:1.5px;padding:4px 14px;border-radius:20px;text-transform:uppercase;margin-bottom:1.2rem;animation:fu .6s ease both}
 @keyframes fu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
-.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:900;line-height:1.1;letter-spacing:-.5px;margin-bottom:.8rem;animation:fu .6s .1s ease both}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);font-weight:800;line-height:1.1;letter-spacing:-.5px;margin-bottom:.8rem;animation:fu .6s .1s ease both}
 .hero h1 em{font-style:normal;background:linear-gradient(135deg,var(--ru-white),var(--ru-blue),var(--ru-red));-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero p{font-size:14px;color:var(--muted);max-width:480px;margin:0 auto 2rem;line-height:1.75;animation:fu .6s .2s ease both}
 .stats{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2.5rem;animation:fu .6s .3s ease both}
 .stat{background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:.9rem 1.2rem;min-width:95px;position:relative;overflow:hidden;transition:all .2s;cursor:default}
-.stat:hover{border-color:rgba(200,200,200,.2);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.5)}
+.stat:hover{border-color:rgba(var(--acc),.2);transform:translateY(-3px);box-shadow:0 12px 30px rgba(0,0,0,.5)}
 .stat::before{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p),transparent);opacity:0;transition:opacity .2s}
 .stat:hover::before{opacity:1}
-.stat .sv{font-size:22px;font-weight:900;color:var(--gold)}
+.stat .sv{font-size:22px;font-weight:800;color:var(--gold)}
 .stat .sl{font-size:9px;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.5px}
 .hero-btns{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;animation:fu .6s .4s ease both}
 .btn-p{background:linear-gradient(135deg,var(--ru-blue),#2563eb,var(--ru-red));color:#fff;font-size:13px;font-weight:800;padding:.8rem 2rem;border-radius:10px;border:none;cursor:pointer;text-decoration:none;box-shadow:0 6px 20px rgba(26,86,196,.35);transition:all .2s;display:inline-flex;align-items:center;gap:.4rem;position:relative;overflow:hidden}
 .btn-p::after{content:'';position:absolute;top:-50%;left:-60%;width:35%;height:200%;background:rgba(255,255,255,.1);transform:skewX(-20deg);animation:btnShimmer 3s ease-in-out infinite}
-.btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(200,200,200,.3)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(var(--acc),.3)}
 .btn-s{background:transparent;color:var(--text);font-size:12px;font-weight:700;padding:.75rem 1.5rem;border-radius:10px;border:1px solid var(--border2);cursor:pointer;text-decoration:none;transition:all .15s;display:inline-flex;align-items:center;gap:.4rem}
-.btn-s:hover{border-color:rgba(200,200,200,.25);color:var(--p2);transform:translateY(-1px)}
+.btn-s:hover{border-color:rgba(var(--acc),.25);color:var(--p2);transform:translateY(-1px)}
 
 /* ══ WRAP ══ */
 .wrap{max-width:900px;margin:0 auto;padding:3.5rem 1.2rem}
 .sl{font-size:9px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal2);margin-bottom:.4rem}
-.st{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:900;letter-spacing:-.3px;margin-bottom:.5rem}
+.st{font-size:clamp(1.3rem,3vw,1.9rem);font-weight:800;letter-spacing:-.3px;margin-bottom:.5rem}
 .ss{font-size:13px;color:var(--muted);max-width:560px;line-height:1.65;margin-bottom:2rem}
 hr.d{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--border2),transparent)}
 
@@ -232,7 +233,7 @@ hr.d{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--b
 .story-card h3{font-size:12px;font-weight:800;color:var(--gold2);margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.5px}
 .story-card p{font-size:13px;color:var(--muted);line-height:1.75}
 .story-card p strong{color:var(--text)}
-.chip-t{display:inline-flex;background:var(--pl);border:1px solid rgba(200,200,200,.2);border-radius:4px;padding:1px 7px;font-size:11px;font-weight:700;color:var(--p2)}
+.chip-t{display:inline-flex;background:var(--pl);border:1px solid rgba(var(--acc),.2);border-radius:4px;padding:1px 7px;font-size:11px;font-weight:700;color:var(--p2)}
 
 .bt{background:var(--bg1);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-top:1.5rem}
 .bth{display:grid;grid-template-columns:60px 1fr 60px;padding:.55rem 1.2rem;border-bottom:1px solid var(--border);font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
@@ -245,7 +246,7 @@ hr.d{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--b
 .bc-pu{background:radial-gradient(circle at 35% 35%,#909090,#2a2a2a)}
 .bc-rd{background:radial-gradient(circle at 35% 35%,#888888,#2a2a2a)}
 .bdesc{font-size:12px;color:var(--muted)}.bdesc strong{color:var(--text)}
-.bodds{font-size:13px;font-weight:900;color:var(--gold);text-align:right}
+.bodds{font-size:13px;font-weight:800;color:var(--gold);text-align:right}
 
 /* ══ 3D ROULETTE ══ */
 .table-scene{perspective:1200px;margin-bottom:1.5rem}
@@ -268,7 +269,7 @@ hr.d{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--b
   letter-spacing:.3px;box-shadow:0 4px 14px rgba(0,0,0,.65);
   pointer-events:none;white-space:nowrap;
 }
-.board-total-badge strong{color:#fbbf24;font-weight:900}
+.board-total-badge strong{color:#fbbf24;font-weight:800}
 
 /* Проработанные красные фишки казино (5K) и реалистичные стопки */
 .red-chip-stack{
@@ -314,7 +315,7 @@ hr.d{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--b
 }
 .red-chip-val{
   position:relative;z-index:2;
-  font-size:7px;font-weight:900;letter-spacing:-.3px;
+  font-size:7px;font-weight:800;letter-spacing:-.3px;
   color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.95);
   line-height:1;
 }
@@ -322,7 +323,7 @@ hr.d{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--b
   position:absolute;left:calc(100% + 2px);top:50%;transform:translateY(-50%);
   background:rgba(15,20,36,.94);border:1px solid rgba(251,191,36,.65);
   color:#fbbf24;border-radius:4px;padding:1px 3.5px;
-  font-size:7.5px;font-weight:900;line-height:1.15;
+  font-size:7.5px;font-weight:800;line-height:1.15;
   box-shadow:0 2px 6px rgba(0,0,0,.85);white-space:nowrap;
 }
 
@@ -366,16 +367,16 @@ hr.d{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--b
 
 .arrows{display:flex;flex-direction:column;gap:.5rem;margin-top:1.2rem}
 .arr{display:flex;align-items:flex-start;gap:.6rem;background:var(--bg1);border:1px solid var(--border);border-radius:10px;padding:.6rem .9rem;font-size:12px;transition:all .2s;cursor:default}
-.arr:hover{border-color:rgba(200,200,200,.14);transform:translateX(3px)}
+.arr:hover{border-color:rgba(var(--acc),.14);transform:translateX(3px)}
 .arr .ai{font-size:14px;flex-shrink:0;margin-top:1px}
 .arr span{color:var(--muted)}.arr strong{color:var(--text)}
 
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:.9rem;margin-top:1.5rem}
 .tc{background:var(--bg1);border:1px solid var(--border);border-radius:14px;padding:1.2rem;position:relative;overflow:hidden;transition:all .22s}
-.tc:hover{border-color:rgba(200,200,200,.18);transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.5)}
+.tc:hover{border-color:rgba(var(--acc),.18);transform:translateY(-4px);box-shadow:0 16px 36px rgba(0,0,0,.5)}
 .tc::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p),var(--teal),transparent);opacity:0;transition:opacity .22s}
 .tc:hover::before{opacity:1}
-.tc-n{font-size:36px;font-weight:900;color:rgba(200,200,200,.04);position:absolute;top:.4rem;right:.9rem;line-height:1}
+.tc-n{font-size:36px;font-weight:800;color:rgba(var(--acc),.04);position:absolute;top:.4rem;right:.9rem;line-height:1}
 .tc h3{font-size:12px;font-weight:800;color:var(--p2);margin-bottom:.35rem;text-transform:uppercase;letter-spacing:.3px}
 .tc p{font-size:12px;color:var(--muted);line-height:1.7}
 .tc p strong{color:var(--text)}
@@ -407,9 +408,9 @@ hr.d{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--b
 .ibar span{color:var(--muted)}.ibar strong{color:var(--gold)}
 #bal{color:var(--green);font-weight:800;font-size:13px}
 
-.res-ov{position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);background:rgba(3,5,14,.97);border:1px solid var(--p);border-radius:16px;padding:1.5rem 2rem;text-align:center;z-index:50;display:none;min-width:170px;box-shadow:0 0 60px rgba(0,0,0,.9),0 0 40px rgba(200,200,200,.09);animation:popIn .25s ease}
+.res-ov{position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);background:rgba(3,5,14,.97);border:1px solid var(--p);border-radius:16px;padding:1.5rem 2rem;text-align:center;z-index:50;display:none;min-width:170px;box-shadow:0 0 60px rgba(0,0,0,.9),0 0 40px rgba(var(--acc),.09);animation:popIn .25s ease}
 @keyframes popIn{from{opacity:0;scale:.88}to{opacity:1;scale:1}}
-.rnum{font-size:52px;font-weight:900;line-height:1}
+.rnum{font-size:52px;font-weight:800;line-height:1}
 .rred{color:var(--red)}.rblk{color:#94a3b8}.rgrn{color:var(--green)}
 .rtxt{font-size:13px;margin-top:.35rem;font-weight:700}
 .rw{color:var(--green)}.rl{color:var(--red)}
@@ -419,12 +420,12 @@ hr.d{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--b
 /* BUY */
 .buy-wrap{background:var(--bg1);border:1px solid var(--border);border-radius:20px;padding:2rem;text-align:center;position:relative;overflow:hidden}
 .buy-wrap::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--p),var(--teal2),var(--gold),var(--teal2),var(--p),transparent);animation:shimmerLine 4s linear infinite}
-.buy-wrap h3{font-size:19px;font-weight:900;margin-bottom:.4rem}
+.buy-wrap h3{font-size:19px;font-weight:800;margin-bottom:.4rem}
 .buy-wrap p{font-size:13px;color:var(--muted);margin-bottom:1.5rem}
 .price-cards{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.5rem}
 .pcard{background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:1rem 1.1rem;min-width:115px;text-align:center;cursor:pointer;transition:all .22s;position:relative;overflow:visible}
-.pcard:hover,.pcard.on{border-color:rgba(200,200,200,.3);background:var(--pl);transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 20px rgba(200,200,200,.06)}
-.pcard .pv{font-size:19px;font-weight:900;color:var(--gold)}
+.pcard:hover,.pcard.on{border-color:rgba(var(--acc),.3);background:var(--pl);transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 20px rgba(var(--acc),.06)}
+.pcard .pv{font-size:19px;font-weight:800;color:var(--gold)}
 .pcard .pl{font-size:9px;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.5px}
 .pcard .pd{font-size:9px;color:var(--text);margin-top:5px;line-height:1.3}
 
@@ -434,32 +435,32 @@ hr.d{border:none;height:1px;background:linear-gradient(90deg,transparent,var(--b
 .pay-blk-t{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:.6rem;display:flex;align-items:center;gap:.4rem}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:5px}
 .pi{background:var(--dim);border:1px solid var(--border);border-radius:7px;padding:.45rem .3rem;text-align:center;font-size:9px;color:var(--muted);transition:all .15s;cursor:pointer;user-select:none}
-.pi:hover{border-color:rgba(200,200,200,.2);color:var(--p2);transform:scale(1.03)}
-.pi.on{border-color:var(--p);color:var(--p2);background:var(--pl);box-shadow:0 0 10px rgba(200,200,200,.14)}
+.pi:hover{border-color:rgba(var(--acc),.2);color:var(--p2);transform:scale(1.03)}
+.pi.on{border-color:var(--p);color:var(--p2);background:var(--pl);box-shadow:0 0 10px rgba(var(--acc),.14)}
 .pi .ic{font-size:15px;display:block;margin-bottom:2px}
 
 /* pay modal */
 #pay-modal{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.8);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:1rem}
 #pay-modal.show{display:flex}
-.pm-box{background:var(--bg1);border:1px solid rgba(200,200,200,.2);border-radius:20px;padding:1.6rem 1.4rem;max-width:380px;width:100%;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.85)}
+.pm-box{background:var(--bg1);border:1px solid rgba(var(--acc),.2);border-radius:20px;padding:1.6rem 1.4rem;max-width:380px;width:100%;position:relative;box-shadow:0 40px 100px rgba(0,0,0,.85)}
 .pm-close{position:absolute;top:.8rem;right:.9rem;background:transparent;border:none;color:var(--muted);cursor:pointer;font-size:16px;line-height:1}
 .pm-label{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--muted);margin-bottom:.3rem}
-.pm-method{font-size:14px;font-weight:900;margin-bottom:1.2rem}
+.pm-method{font-size:14px;font-weight:800;margin-bottom:1.2rem}
 .pm-plans{display:flex;gap:5px;margin-bottom:1rem}
 .pm-plan{flex:1;border-radius:10px;border:1px solid var(--border);background:transparent;padding:.5rem .3rem;text-align:center;cursor:pointer;transition:all .2s}
 .pm-plan.on{background:var(--pl);border-color:var(--p)}
-.pm-plan .ppv{font-size:15px;font-weight:900;color:var(--gold);display:block}
+.pm-plan .ppv{font-size:15px;font-weight:800;color:var(--gold);display:block}
 .pm-plan .ppn{font-size:8px;color:var(--muted);display:block;text-transform:uppercase;letter-spacing:.5px;margin-top:2px}
 .pm-plan.on .ppn{color:var(--p2)}
-.pm-price-row{background:rgba(200,200,200,.04);border:1px solid rgba(200,200,200,.09);border-radius:10px;padding:.8rem 1rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
-.pm-price-local{font-size:18px;font-weight:900;color:var(--gold)}
+.pm-price-row{background:rgba(var(--acc),.04);border:1px solid rgba(var(--acc),.09);border-radius:10px;padding:.8rem 1rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
+.pm-price-local{font-size:18px;font-weight:800;color:var(--gold)}
 .pm-price-stars{font-size:10px;color:var(--muted)}
 .pm-btns{display:flex;flex-direction:column;gap:7px}
-.pm-btn-renew{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.75rem;border-radius:10px;background:linear-gradient(135deg,var(--p3),var(--p));border:none;color:#fff;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;transition:all .2s;box-shadow:0 4px 16px rgba(200,200,200,.22)}
+.pm-btn-renew{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.75rem;border-radius:10px;background:linear-gradient(135deg,var(--p3),var(--p));border:none;color:#fff;font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;transition:all .2s;box-shadow:0 4px 16px rgba(var(--acc),.22)}
 .pm-btn-upgrade{display:flex;align-items:center;justify-content:center;gap:.4rem;padding:.7rem;border-radius:10px;background:var(--goldl);border:1px solid rgba(245,158,11,.35);color:var(--gold2);font-size:12px;font-weight:800;cursor:pointer;text-decoration:none;transition:all .2s}
 .sgrid-b{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .sgame-b{background:var(--dim);border:1px solid var(--border);border-radius:9px;padding:.55rem .7rem;min-height:50px;position:relative;display:flex;align-items:center;overflow:hidden;transition:all .15s;cursor:pointer;user-select:none}
-.sgame-b:hover{border-color:rgba(200,200,200,.25);background:rgba(200,200,200,.04);transform:translateY(-1px)}
+.sgame-b:hover{border-color:rgba(var(--acc),.25);background:rgba(var(--acc),.04);transform:translateY(-1px)}
 .sgame-b:active{transform:scale(.97);border-color:var(--p)}
 .sgame-b.on{border-color:#3b82f6!important;background:rgba(59,130,246,.08)!important;box-shadow:0 0 0 2px rgba(59,130,246,.25),0 4px 16px rgba(59,130,246,.12)!important;transform:translateY(-1px)}
 
@@ -477,7 +478,7 @@ footer strong{background:linear-gradient(135deg,var(--p2),var(--teal2));-webkit-
 @keyframes floatChip{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-20px) rotate(10deg)}}
 @keyframes cornerPulse{0%,100%{opacity:.4}50%{opacity:1}}
 @keyframes rgbSplit{0%{text-shadow:2px 0 #888,-2px 0 #ccc}25%{text-shadow:-3px 0 #888,3px 0 #ccc}50%{text-shadow:0 0 transparent}75%{text-shadow:3px -1px #aaa,-3px 1px #666}100%{text-shadow:0 0 transparent}}
-@keyframes epicPulse{0%,100%{box-shadow:0 6px 20px rgba(200,200,200,.22),0 0 0 0 rgba(200,200,200,.25)}50%{box-shadow:0 10px 40px rgba(200,200,200,.35),0 0 0 8px rgba(200,200,200,.0)}}
+@keyframes epicPulse{0%,100%{box-shadow:0 6px 20px rgba(var(--acc),.22),0 0 0 0 rgba(var(--acc),.25)}50%{box-shadow:0 10px 40px rgba(var(--acc),.35),0 0 0 8px rgba(var(--acc),.0)}}
 @keyframes counterRoll{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
 @keyframes dividerGrow{from{width:0;opacity:0}to{width:100%;opacity:1}}
 @keyframes statPop{from{transform:scale(.8) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
@@ -486,10 +487,10 @@ footer strong{background:linear-gradient(135deg,var(--p2),var(--teal2));-webkit-
 
 .glitch-wrap{position:relative;overflow:visible}
 .glitch-title{
-  font-size:clamp(2.8rem,8vw,5.5rem);font-weight:900;letter-spacing:-1px;
+  font-size:clamp(2.8rem,8vw,5.5rem);font-weight:800;letter-spacing:-1px;
   color:#fff;position:relative;display:inline-block;
   animation:fu .5s ease both, neonFlicker 5s 3s infinite;
-  text-shadow:0 0 20px rgba(200,200,200,.55),0 0 40px rgba(200,200,200,.25);
+  text-shadow:0 0 20px rgba(var(--acc),.55),0 0 40px rgba(var(--acc),.25);
 }
 .glitch-title::before,.glitch-title::after{
   content:attr(data-text);position:absolute;top:0;left:0;width:100%;height:100%;
@@ -511,22 +512,22 @@ footer strong{background:linear-gradient(135deg,var(--p2),var(--teal2));-webkit-
 .cs-item:nth-child(1){animation-delay:.3s}
 .cs-item:nth-child(3){animation-delay:.5s}
 .cs-item:nth-child(5){animation-delay:.7s}
-.cs-num{font-size:clamp(2rem,5vw,3.5rem);font-weight:900;color:var(--gold);text-shadow:0 0 20px rgba(220,220,220,.4);line-height:1}
-.cs-num.cs-x{color:var(--p2);text-shadow:0 0 20px rgba(200,200,200,.35)}
+.cs-num{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;color:var(--gold);text-shadow:0 0 20px rgba(var(--acc2),.4);line-height:1}
+.cs-num.cs-x{color:var(--p2);text-shadow:0 0 20px rgba(var(--acc),.35)}
 .cs-highlight .cs-num{color:var(--teal2);text-shadow:0 0 20px rgba(20,184,166,.6)}
 .cs-label{font-size:11px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.5px;margin-top:4px}
 .cs-sub{font-size:9px;color:var(--muted);margin-top:2px}
-.cs-sep{font-size:2rem;font-weight:900;color:var(--muted);opacity:.5;padding:0 .5rem}
+.cs-sep{font-size:2rem;font-weight:800;color:var(--muted);opacity:.5;padding:0 .5rem}
 
 .money-counter{
   display:inline-flex;align-items:center;gap:.7rem;
-  background:rgba(220,220,220,.05);border:1px solid rgba(220,220,220,.18);
+  background:rgba(var(--acc2),.05);border:1px solid rgba(var(--acc2),.18);
   border-radius:12px;padding:.7rem 1.5rem;margin-top:.5rem;
   animation:moneyCount .5s .9s ease both;opacity:0;animation-fill-mode:forwards;
-  box-shadow:0 0 20px rgba(220,220,220,.06),inset 0 1px 0 rgba(255,255,255,.05);
+  box-shadow:0 0 20px rgba(var(--acc2),.06),inset 0 1px 0 rgba(255,255,255,.05);
 }
 .mc-label{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--muted)}
-.mc-num{font-size:1.6rem;font-weight:900;color:var(--gold);text-shadow:0 0 16px rgba(220,220,220,.45);letter-spacing:1px}
+.mc-num{font-size:1.6rem;font-weight:800;color:var(--gold);text-shadow:0 0 16px rgba(var(--acc2),.45);letter-spacing:1px}
 .mc-currency{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:2px;color:var(--muted)}
 
 .btn-epic{
@@ -557,19 +558,19 @@ footer strong{background:linear-gradient(135deg,var(--p2),var(--teal2));-webkit-
 
 /* SECTION enhancements */
 .story-card{position:relative;overflow:hidden}
-.story-card::after{content:'';position:absolute;top:0;left:-100%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(200,200,200,.04),transparent);animation:cardShimmer 4s ease-in-out infinite}
+.story-card::after{content:'';position:absolute;top:0;left:-100%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(var(--acc),.04),transparent);animation:cardShimmer 4s ease-in-out infinite}
 @keyframes cardShimmer{0%{left:-100%}100%{left:200%}}
 
 .tc{position:relative}
 .tc::after{content:'';position:absolute;inset:0;border-radius:14px;background:transparent;transition:background .3s}
-.tc:hover::after{background:rgba(200,200,200,.03)}
+.tc:hover::after{background:rgba(var(--acc),.03)}
 
 /* STAT HOVER */
 .stat{transition:all .2s}
 .stat:hover .sv{animation:rgbSplit .4s ease}
 
 /* NAV GLOW */
-.nav-logo{text-shadow:0 0 20px rgba(200,200,200,.25);animation:neonFlicker 8s 5s infinite}
+.nav-logo{text-shadow:0 0 20px rgba(var(--acc),.25);animation:neonFlicker 8s 5s infinite}
 
 /* CONFETTI PARTICLE */
 .confetti-p{position:fixed;pointer-events:none;z-index:999;border-radius:2px;animation:confettiFall linear forwards}
@@ -784,35 +785,35 @@ body::after{
 /* ══ SCHEME TACTIC TABS ══ */
 .tac-tabs-row{display:flex;gap:6px;margin-bottom:1rem}
 .tac-tab{flex:1;padding:.5rem .4rem;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font-size:11px;font-weight:800;cursor:pointer;transition:all .2s;font-family:inherit}
-.tac-tab:hover{border-color:rgba(200,200,200,.25);color:var(--p2)}
-.tac-tab.on{background:var(--pl);border-color:var(--p);color:var(--p2);box-shadow:0 0 16px rgba(200,200,200,.09)}
+.tac-tab:hover{border-color:rgba(var(--acc),.25);color:var(--p2)}
+.tac-tab.on{background:var(--pl);border-color:var(--p);color:var(--p2);box-shadow:0 0 16px rgba(var(--acc),.09)}
 .sec-bar{display:flex;gap:6px;margin:0 0 .9rem;flex-wrap:wrap}
 .sec-tab{flex:1;min-width:110px;padding:.45rem .5rem;border-radius:9px;border:1px solid var(--border);background:rgba(255,255,255,.02);color:var(--muted);font-size:10.5px;font-weight:800;cursor:pointer;transition:all .2s;font-family:inherit}
-.sec-tab:hover{border-color:rgba(200,200,200,.25);color:var(--p2)}
+.sec-tab:hover{border-color:rgba(var(--acc),.25);color:var(--p2)}
 .sec-tab.on{background:var(--pl);border-color:var(--p);color:#fff}
 .plan-compare{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:.7rem 0 .3rem}
 .pc-col{text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:.7rem .75rem}
 .pc-col.hit{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.05)}
-.pc-h{font-size:11px;font-weight:900;letter-spacing:.6px;text-transform:uppercase;color:#fff;margin-bottom:.45rem;display:flex;align-items:center;gap:6px}
+.pc-h{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:#fff;margin-bottom:.45rem;display:flex;align-items:center;gap:6px}
 .pc-h small{font-size:8px;color:var(--gold2);letter-spacing:1px}
 .pc-li{font-size:10.5px;line-height:1.45;color:#b8b8b8;padding-left:15px;position:relative;margin:.22rem 0}
-.pc-li::before{content:'✓';position:absolute;left:0;color:#e8e8e8;font-weight:900}
+.pc-li::before{content:'✓';position:absolute;left:0;color:#e8e8e8;font-weight:800}
 .pc-li.no{color:#7a7a7a}.pc-li.no::before{content:'–';color:#7a7a7a}
 /* ── ТРЕКЕР СЕССИИ ── */
 .trk{display:grid;gap:12px}
 .trk-card{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:14px;padding:.9rem 1rem}
 .trk-set{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
 .trk-set label{display:block;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
-.trk-set input,.trk-set select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border2);border-radius:9px;padding:.55rem .6rem;color:#fff;font:700 13px Montserrat,sans-serif;outline:none;box-sizing:border-box}
+.trk-set input,.trk-set select{width:100%;background:rgba(255,255,255,.05);border:1px solid var(--border2);border-radius:9px;padding:.55rem .6rem;color:#fff;font:700 13px Inter,sans-serif;outline:none;box-sizing:border-box}
 .trk-set select option{background:#141414}
 .trk-rec{font-size:11.5px;color:#bdbdbd;margin-top:.65rem;display:flex;gap:10px;flex-wrap:wrap;align-items:center;line-height:1.5}
-.trk-btn{background:rgba(255,255,255,.07);border:1px solid var(--border2);color:#eee;border-radius:9px;padding:.42rem .8rem;font:800 11px Montserrat,sans-serif;cursor:pointer;transition:all .15s}
+.trk-btn{background:rgba(255,255,255,.07);border:1px solid var(--border2);color:#eee;border-radius:9px;padding:.42rem .8rem;font:800 11px Inter,sans-serif;cursor:pointer;transition:all .15s}
 .trk-btn:hover{background:rgba(255,255,255,.13)}
 .trk-btn.dim{color:#999}
 .trk-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .trk-stat{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:.65rem .75rem}
 .trk-stat small{display:block;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
-.trk-stat b{font-size:17px;font-weight:900;color:#fff}
+.trk-stat b{font-size:17px;font-weight:800;color:#fff}
 .trk-stat b.pos{color:#4ade80}.trk-stat b.neg{color:#f87171}
 .trk-adv{border-radius:12px;padding:.85rem 1rem;font-size:12.5px;line-height:1.65;border:1px solid var(--border2);background:rgba(255,255,255,.04);color:#ddd}
 .trk-adv.bad{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.08)}
@@ -821,19 +822,19 @@ body::after{
 .trk-adv .acts{margin-top:.6rem;display:flex;gap:8px;flex-wrap:wrap}
 .trk-adv .sub{margin-top:.35rem;font-size:11px;color:#9a9a9a}
 .trk-pad{display:grid;grid-template-columns:repeat(13,1fr);gap:4px}
-.trk-n{aspect-ratio:1;border-radius:8px;border:1px solid rgba(255,255,255,.1);font:800 12px Montserrat,sans-serif;color:#fff;cursor:pointer;padding:0;transition:transform .08s}
+.trk-n{aspect-ratio:1;border-radius:8px;border:1px solid rgba(255,255,255,.1);font:800 12px Inter,sans-serif;color:#fff;cursor:pointer;padding:0;transition:transform .08s}
 .trk-n:active{transform:scale(.93)}
 .trk-n.r{background:#a02323}.trk-n.b{background:#171717}.trk-n.g{background:#1d8049;grid-row:1 / span 3;aspect-ratio:auto}
 .trk-hist{display:flex;gap:5px;flex-wrap:wrap;min-height:30px;align-items:center}
-.trk-h{min-width:30px;padding:5px 6px;border-radius:7px;font:800 12px Montserrat,sans-serif;text-align:center;color:#fff}
+.trk-h{min-width:30px;padding:5px 6px;border-radius:7px;font:800 12px Inter,sans-serif;text-align:center;color:#fff}
 .trk-h.r{background:#a02323}.trk-h.b{background:#232323;border:1px solid rgba(255,255,255,.12)}.trk-h.g{background:#1d8049}
 .trk-dz{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .trk-dzc{background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:.6rem .75rem}
 .trk-dzc.cold{border-color:rgba(245,196,81,.55)}
 .trk-dzc small{display:block;font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
-.trk-dzc b{font-size:15px;font-weight:900;color:#fff}
+.trk-dzc b{font-size:15px;font-weight:800;color:#fff}
 .trk-bar{height:4px;border-radius:3px;background:rgba(255,255,255,.08);margin-top:6px;overflow:hidden}.trk-bar i{display:block;height:100%;background:#f5c451}
-.trk-key{width:132px;background:rgba(255,255,255,.05);border:1px solid var(--border2);border-radius:9px;padding:.4rem .6rem;color:#fff;font:700 12px Montserrat,sans-serif;outline:none;text-align:center}
+.trk-key{width:132px;background:rgba(255,255,255,.05);border:1px solid var(--border2);border-radius:9px;padding:.4rem .6rem;color:#fff;font:700 12px Inter,sans-serif;outline:none;text-align:center}
 .trk-log{display:flex;justify-content:space-between;gap:10px;padding:.5rem 0;border-top:1px solid var(--border);font-size:12px;color:#bdbdbd}
 .trk-log b.pos,.trk-logsum b.pos{color:#4ade80}.trk-log b.neg,.trk-logsum b.neg{color:#f87171}
 .trk-logsum{font-size:12px;color:#9a9a9a;margin-bottom:.4rem}.trk-logsum b{color:#fff}
@@ -846,7 +847,7 @@ body::after{
 
 .tac-desc{display:flex;flex-direction:column;gap:5px;margin-top:.9rem}
 .tac-row{display:flex;align-items:center;gap:.55rem;font-size:12px;color:var(--muted);background:var(--bg1);border:1px solid var(--border);border-radius:8px;padding:.45rem .7rem;transition:border-color .15s}
-.tac-row:hover{border-color:rgba(200,200,200,.14)}
+.tac-row:hover{border-color:rgba(var(--acc),.14)}
 .tac-row strong{color:var(--text)}
 .tac-note{font-size:10px;color:var(--teal2);background:var(--teall);border:1px solid rgba(20,184,166,.2);border-radius:8px;padding:.4rem .7rem;margin-top:3px}
 .chip-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;border:2px solid rgba(255,255,255,.3)}
@@ -869,16 +870,16 @@ body::after{
 .br-whale{border-color:var(--border);box-shadow:none}
 
 .br-badge{display:inline-flex;align-items:center;background:rgba(255,255,255,.05);border:1px solid var(--border2);border-radius:6px;padding:2px 8px;font-size:9px;font-weight:800;color:#fff;letter-spacing:.5px;text-transform:uppercase;margin-bottom:.8rem}
-.br-badge-gold{background:var(--goldl);border-color:rgba(220,220,220,.18);color:#fff}
-.br-badge-pu{background:var(--pl);border-color:rgba(200,200,200,.2);color:#fff}
+.br-badge-gold{background:var(--goldl);border-color:rgba(var(--acc2),.18);color:#fff}
+.br-badge-pu{background:var(--pl);border-color:rgba(var(--acc),.2);color:#fff}
 
 .br-top{display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem}
-.br-chip{width:42px;height:42px;border-radius:50%;border:3px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;color:#000;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2)}
+.br-chip{width:42px;height:42px;border-radius:50%;border:3px solid rgba(255,255,255,.25);display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:800;color:#000;flex-shrink:0;box-shadow:0 4px 12px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.2)}
 .ch-5k{background:radial-gradient(circle at 35% 35%,#d0d0d0,#1d4ed8)}
 .ch-25k{background:radial-gradient(circle at 35% 35%,#909090,#2a2a2a)}
 .ch-50k{background:radial-gradient(circle at 35% 35%,#fbbf24,#b45309)}
 .ch-100k{background:radial-gradient(circle at 35% 35%,#ffffff,#808080)}
-.br-tac{font-size:13px;font-weight:900;color:var(--text)}
+.br-tac{font-size:13px;font-weight:800;color:var(--text)}
 .br-chip-label{font-size:10px;color:var(--muted);margin-top:2px}
 
 .br-bets{display:flex;flex-direction:column;gap:4px;margin-bottom:.8rem}
@@ -906,7 +907,7 @@ body::after{
 .brs-4{background:radial-gradient(circle at 35% 35%,#d0d0d0,#1d4ed8)}
 .brs-5{background:radial-gradient(circle at 35% 35%,#fbbf24,#b45309)}
 .brs-6{background:radial-gradient(circle at 35% 35%,#ffffff,#808080)}
-.brs-val{font-size:9px;font-weight:900;color:var(--gold)}
+.brs-val{font-size:9px;font-weight:800;color:var(--gold)}
 .brs-lbl{font-size:8px;color:var(--muted)}
 .br-scale-arrow{color:var(--muted);font-size:12px;opacity:.4}
 
@@ -922,7 +923,7 @@ body::after{
 }
 .pm-cell:hover{transform:scale(1.08);z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.6)}
 .pm-cell .pmn{font-size:8px;font-weight:800;color:rgba(255,255,255,.45);display:block;margin-bottom:1px}
-.pm-cell .pmv{font-size:11px;font-weight:900;display:block}
+.pm-cell .pmv{font-size:11px;font-weight:800;display:block}
 .pm-s3{background:rgba(16,185,129,.22);border:1px solid rgba(16,185,129,.5)}
 .pm-s3 .pmv{color:#c0c0c0}
 .pm-s2{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.25)}
@@ -937,9 +938,9 @@ body::after{
 .pm-m3 .pmv{color:#606060}
 @keyframes profitPulse{0%,100%{box-shadow:0 0 0 1px rgba(16,185,129,.5),0 0 8px rgba(16,185,129,.15)}50%{box-shadow:0 0 0 2px rgba(16,185,129,.85),0 0 20px rgba(16,185,129,.45)}}
 .pm-s3{animation:profitPulse 2.2s ease-in-out infinite}
-.pm-zero{background:rgba(200,200,200,.14);border:1px solid rgba(200,200,200,.3)!important}
+.pm-zero{background:rgba(var(--acc),.14);border:1px solid rgba(var(--acc),.3)!important}
 .pm-zero .pmv{color:var(--p2);font-size:14px}
-@keyframes zeroPulse{0%,100%{box-shadow:0 0 0 1px rgba(200,200,200,.3),0 0 10px rgba(200,200,200,.14)}50%{box-shadow:0 0 0 2px rgba(200,200,200,.65),0 0 26px rgba(200,200,200,.32)}}
+@keyframes zeroPulse{0%,100%{box-shadow:0 0 0 1px rgba(var(--acc),.3),0 0 10px rgba(var(--acc),.14)}50%{box-shadow:0 0 0 2px rgba(var(--acc),.65),0 0 26px rgba(var(--acc),.32)}}
 .pm-zero{animation:zeroPulse 2s ease-in-out infinite}
 .profit-legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:.7rem}
 .pl-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--muted);font-weight:600}
@@ -954,10 +955,10 @@ body::after{
 .sc-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .2s}
 .sc-card:hover::after{opacity:1}
 .sc-bal{font-size:10px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px}
-.sc-chip{font-size:19px;font-weight:900;color:var(--gold)}
+.sc-chip{font-size:19px;font-weight:800;color:var(--gold)}
 .sc-tac{font-size:10px;color:var(--teal2);font-weight:700;margin-top:2px}
 .sc-note{font-size:10px;color:var(--muted);margin-top:5px;line-height:1.5}
-.sc-mega{border-color:rgba(245,158,11,.25)!important;background:rgba(220,220,220,.025)!important}
+.sc-mega{border-color:rgba(245,158,11,.25)!important;background:rgba(var(--acc2),.025)!important}
 .sc-mega .sc-chip{background:linear-gradient(135deg,var(--gold),var(--teal2));-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* ══ EXTRA ANIMS ══ */
@@ -972,7 +973,7 @@ body::after{
 @keyframes chipBounce{0%,100%{transform:translateY(0) rotate(0deg)}30%{transform:translateY(-4px) rotate(-8deg)}70%{transform:translateY(-2px) rotate(5deg)}}
 .onchip{animation:chipBounce 2s ease-in-out infinite!important}
 
-.tac-row:hover{border-color:rgba(200,200,200,.2)!important;background:rgba(200,200,200,.04)!important}
+.tac-row:hover{border-color:rgba(var(--acc),.2)!important;background:rgba(var(--acc),.04)!important}
 
 /* Custom Toast Notification (replaces alert) */
 #toast-msg{
@@ -996,7 +997,7 @@ body::after{
 .sgame{cursor:pointer!important;touch-action:manipulation!important;}
 .sgame::before,.sgame::after{pointer-events:none!important;}
 .sg-badge,.sg-cs,.sg-rust,.sg-dota,.sg-sb,.sg-cs em,.sg-sb em{pointer-events:none!important;cursor:pointer!important;}
-.sgame.on{border-color:rgba(200,200,200,.45)!important;background:rgba(200,200,200,.06)!important;box-shadow:0 0 0 2px rgba(200,200,200,.25),0 4px 16px rgba(200,200,200,.14)!important;}
+.sgame.on{border-color:rgba(var(--acc),.45)!important;background:rgba(var(--acc),.06)!important;box-shadow:0 0 0 2px rgba(var(--acc),.25),0 4px 16px rgba(var(--acc),.14)!important;}
 /* pcard fix */
 .pcard{cursor:pointer!important;touch-action:manipulation!important;}
 .pcard .pv,.pcard .pl,.pcard .pd,.pcard>div:not(.plan-info-btn){pointer-events:none!important}
@@ -1005,11 +1006,11 @@ body::after{
 .ptb::after{pointer-events:none!important;}
 .ptb *{pointer-events:none!important;}
 /* renew block */
-.renew-code-section{margin-top:1rem;background:rgba(200,200,200,.04);border:1px solid rgba(200,200,200,.14);border-radius:12px;padding:1rem 1.2rem;}
+.renew-code-section{margin-top:1rem;background:rgba(var(--acc),.04);border:1px solid rgba(var(--acc),.14);border-radius:12px;padding:1rem 1.2rem;}
 .renew-code-section h4{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--p2);margin-bottom:.6rem;}
 .renew-code-row{display:flex;gap:6px;}
 .renew-code-inp{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.5rem .8rem;font-size:12px;color:var(--text);font-family:inherit;outline:none;transition:border-color .15s;}
-.renew-code-inp:focus{border-color:rgba(200,200,200,.3);}
+.renew-code-inp:focus{border-color:rgba(var(--acc),.3);}
 .renew-code-btn{background:linear-gradient(135deg,var(--p3),var(--p));border:none;border-radius:8px;padding:.5rem 1rem;font-size:11px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;white-space:nowrap;}
 .renew-code-msg{font-size:11px;margin-top:.5rem;padding:.35rem .7rem;border-radius:6px;display:none;}
 .renew-code-msg.ok{display:block;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);color:#34d399;}
@@ -1034,11 +1035,11 @@ body::after{
 
 /* ── VIP REVIEW SECTION ── */
 .vip-review-section{
-  margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(200,200,200,.14);
+  margin-top:2rem;padding-top:2rem;border-top:1px solid rgba(var(--acc),.14);
 }
 .vip-review-card{
-  background:linear-gradient(135deg,rgba(200,200,200,.05),rgba(160,160,160,.03));
-  border:1px solid rgba(200,200,200,.2);border-radius:18px;padding:1.5rem;
+  background:linear-gradient(135deg,rgba(var(--acc),.05),rgba(var(--acc2),.03));
+  border:1px solid rgba(var(--acc),.2);border-radius:18px;padding:1.5rem;
   position:relative;overflow:hidden;
 }
 .vip-review-card::before{
@@ -1049,7 +1050,7 @@ body::after{
 @keyframes shimLine{0%{opacity:.4;background-position:0% 50%}50%{opacity:1}100%{opacity:.4;background-position:100% 50%}}
 .vip-crown{font-size:36px;margin-bottom:.6rem;display:block;animation:crownFloat 3s ease-in-out infinite}
 @keyframes crownFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-6px) rotate(3deg)}}
-.vip-review-title{font-size:1.3rem;font-weight:900;letter-spacing:-.3px;margin-bottom:.4rem}
+.vip-review-title{font-size:1.3rem;font-weight:800;letter-spacing:-.3px;margin-bottom:.4rem}
 .vip-review-title em{font-style:normal;background:linear-gradient(135deg,var(--gold),var(--teal2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .vip-review-sub{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:1rem}
 .vip-bullets{list-style:none;margin-bottom:1.2rem;display:flex;flex-direction:column;gap:.4rem}
@@ -1076,13 +1077,13 @@ body::after{
 
 /* ── PTB АНИМАЦИИ ── */
 .ptb{transition:all .25s cubic-bezier(.34,1.56,.64,1)!important}
-.ptb:hover{transform:translateY(-4px) scale(1.03)!important;box-shadow:0 12px 32px rgba(200,200,200,.18)!important}
+.ptb:hover{transform:translateY(-4px) scale(1.03)!important;box-shadow:0 12px 32px rgba(var(--acc),.18)!important}
 .ptb.on{
   background:linear-gradient(270deg,var(--p3),var(--p),var(--teal),var(--p))!important;
   background-size:300% 100%!important;
   animation:ptbShim 3s linear infinite!important;
   border-color:transparent!important;color:#fff!important;
-  box-shadow:0 0 28px rgba(200,200,200,.25)!important;
+  box-shadow:0 0 28px rgba(var(--acc),.25)!important;
 }
 @keyframes ptbShim{0%{background-position:200% center}100%{background-position:-200% center}}
 .ptb .pv{transition:transform .2s}
@@ -1093,11 +1094,11 @@ body::after{
   transition:all .22s cubic-bezier(.34,1.56,.64,1)!important;
   cursor:pointer!important;touch-action:manipulation!important;
 }
-.sgame:hover{transform:translateY(-3px) scale(1.02)!important;box-shadow:0 8px 22px rgba(200,200,200,.14)!important}
+.sgame:hover{transform:translateY(-3px) scale(1.02)!important;box-shadow:0 8px 22px rgba(var(--acc),.14)!important}
 .sgame.on{
-  border-color:rgba(200,200,200,.55)!important;
-  background:rgba(200,200,200,.07)!important;
-  box-shadow:0 0 0 2px rgba(200,200,200,.3),0 6px 20px rgba(200,200,200,.18)!important;
+  border-color:rgba(var(--acc),.55)!important;
+  background:rgba(var(--acc),.07)!important;
+  box-shadow:0 0 0 2px rgba(var(--acc),.3),0 6px 20px rgba(var(--acc),.18)!important;
   transform:translateY(-2px) scale(1.02)!important;
 }
 .sgame::before{pointer-events:none!important}
@@ -1113,7 +1114,7 @@ body::after{
   transition:all .2s!important;
 }
 @keyframes storyIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:none}}
-.story-card:hover{transform:translateX(4px)!important;border-color:rgba(200,200,200,.2)!important}
+.story-card:hover{transform:translateX(4px)!important;border-color:rgba(var(--acc),.2)!important}
 
 /* ── PROFIT-MAP HOVER ── */
 .pm-cell{transition:all .15s!important}
@@ -1143,24 +1144,24 @@ body::after{
 .sc-card:nth-child(6){animation-delay:.3s}
 
 /* ── GOLD GLOW на VIP ── */
-@keyframes vipGlow{0%,100%{box-shadow:0 0 0 1px rgba(220,220,220,.18),0 4px 20px rgba(220,220,220,.06)}50%{box-shadow:0 0 0 2px rgba(220,220,220,.45),0 8px 32px rgba(220,220,220,.18)}}
+@keyframes vipGlow{0%,100%{box-shadow:0 0 0 1px rgba(var(--acc2),.18),0 4px 20px rgba(var(--acc2),.06)}50%{box-shadow:0 0 0 2px rgba(var(--acc2),.45),0 8px 32px rgba(var(--acc2),.18)}}
 .ptb:last-child.on{animation:ptbShim 3s linear infinite,vipGlow 2s ease-in-out infinite!important}
 
 /* ── BODY LOCKED BLUR ── */
-body.locked > *:not(#gate):not(#upd-modal):not(#mb-layer):not(script):not(style){
+body.locked > *:not(#gate):not(#upd-modal):not(#mb-layer):not(#theme-sw):not(script):not(style){
   filter:blur(8px) brightness(.25)!important;
   pointer-events:none!important;user-select:none!important;
 }
-#gate{background:radial-gradient(ellipse at 30% 20%,rgba(200,200,200,.04),transparent 55%),
-              radial-gradient(ellipse at 70% 80%,rgba(160,160,160,.03),transparent 55%),
+#gate{background:radial-gradient(ellipse at 30% 20%,rgba(var(--acc),.04),transparent 55%),
+              radial-gradient(ellipse at 70% 80%,rgba(var(--acc2),.03),transparent 55%),
               rgb(3,4,10)!important;}
 
 /* ── RENEW BLOCK ── */
-.renew-code-section{margin-top:1rem;background:rgba(200,200,200,.04);border:1px solid rgba(200,200,200,.14);border-radius:12px;padding:1rem 1.2rem;}
+.renew-code-section{margin-top:1rem;background:rgba(var(--acc),.04);border:1px solid rgba(var(--acc),.14);border-radius:12px;padding:1rem 1.2rem;}
 .renew-code-section h4{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;color:var(--p2);margin-bottom:.6rem;}
 .renew-code-row{display:flex;gap:6px;}
 .renew-code-inp{flex:1;background:rgba(255,255,255,.04);border:1px solid var(--border);border-radius:8px;padding:.5rem .8rem;font-size:12px;color:var(--text);font-family:inherit;outline:none;transition:border-color .15s;}
-.renew-code-inp:focus{border-color:rgba(200,200,200,.3);}
+.renew-code-inp:focus{border-color:rgba(var(--acc),.3);}
 .renew-code-btn{background:linear-gradient(135deg,var(--p3),var(--p));border:none;border-radius:8px;padding:.5rem 1rem;font-size:11px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;white-space:nowrap;transition:opacity .15s;}
 .renew-code-btn:hover{opacity:.85}
 .renew-code-msg{font-size:11px;margin-top:.5rem;padding:.35rem .7rem;border-radius:6px;display:none;}
@@ -1217,7 +1218,7 @@ html{scroll-behavior:smooth}
   pointer-events:none;
 }
 #plan-info-box .pi-price{
-  font-size:2.2rem;font-weight:900;letter-spacing:-1px;line-height:1;
+  font-size:2.2rem;font-weight:800;letter-spacing:-1px;line-height:1;
   display:flex;align-items:baseline;gap:.3rem;margin-bottom:.25rem;
 }
 #plan-info-box .pi-tier{
@@ -1283,7 +1284,7 @@ html{scroll-behavior:smooth}
   background:linear-gradient(90deg,transparent,rgba(245,158,11,.6),rgba(168,85,247,.4),transparent);
 }
 .htp-title{
-  font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:2px;
+  font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:2px;
   color:var(--gold2);margin-bottom:.9rem;display:flex;align-items:center;gap:.4rem;
 }
 .htp-title::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(245,158,11,.3),transparent)}
@@ -1297,7 +1298,7 @@ html{scroll-behavior:smooth}
 .htp-num{
   width:26px;height:26px;border-radius:50%;flex-shrink:0;
   display:flex;align-items:center;justify-content:center;
-  font-size:11px;font-weight:900;
+  font-size:11px;font-weight:800;
   background:linear-gradient(135deg,rgba(245,158,11,.25),rgba(245,158,11,.08));
   border:1px solid rgba(245,158,11,.4);
   color:var(--gold2);
@@ -1361,6 +1362,45 @@ body[data-product="5rp"] .h-badge{background:rgba(255,138,43,.12);border-color:r
 .file-how summary{cursor:pointer;color:var(--p2);font-weight:700}
 .file-how p{margin-top:.4rem;line-height:1.6;white-space:pre-line}
 .file-note{margin-top:1rem;padding:.7rem 1rem;border:1px dashed var(--border2);border-radius:12px;font-size:12px;color:var(--muted);line-height:1.6}
+</style>
+<style id="theme-css">
+/* ═══ ТЕМЫ ═══ */
+html[data-theme="emerald"]{--bg:#060a08;--bg1:#0b110e;--bg2:#101712;--p:#34d399;--p2:#7ceac0;--p3:#0f9f6e;--pl:rgba(52,211,153,.10);--teal:#d6b86a;--teal2:#ecd28a;--teall:rgba(214,184,106,.10);--gold:#f3ead0;--gold2:#d6c28a;--goldl:rgba(243,234,208,.07);--text:#eef3ef;--muted:#8a948d;--acc:52,211,153;--acc2:214,184,106;--on-p:#04110b;--ru-blue:#0f9f6e;--ru-red:#34d399}
+html[data-theme="carbon"]{--bg:#080808;--bg1:#0f0f0f;--bg2:#141414;--p:#c0c0c0;--p2:#e8e8e8;--p3:#909090;--pl:rgba(192,192,192,.10);--teal:#8a8a8a;--teal2:#b0b0b0;--teall:rgba(138,138,138,.10);--gold:#ffffff;--gold2:#d4d4d4;--goldl:rgba(255,255,255,.06);--text:#f0f0f0;--muted:#8d8d8d;--acc:200,200,200;--acc2:160,160,160;--on-p:#0a0a0a;--ru-blue:#909090;--ru-red:#c0c0c0}
+html[data-theme="ruby"]{--bg:#0a0607;--bg1:#120b0c;--bg2:#181011;--p:#ef5b68;--p2:#ff9aa3;--p3:#b8323f;--pl:rgba(239,91,104,.10);--teal:#e9c496;--teal2:#f5dab4;--teall:rgba(233,196,150,.10);--gold:#fbeee6;--gold2:#e0bfa6;--goldl:rgba(251,238,230,.07);--text:#f4eeee;--muted:#98898b;--acc:239,91,104;--acc2:233,196,150;--on-p:#ffffff;--ru-blue:#b8323f;--ru-red:#ef5b68}
+html[data-theme="gold"]{--bg:#090806;--bg1:#110f0a;--bg2:#17140d;--p:#e7b94a;--p2:#f6d77f;--p3:#b5851f;--pl:rgba(231,185,74,.10);--teal:#c9b98f;--teal2:#e3d6ae;--teall:rgba(201,185,143,.10);--gold:#faf1d6;--gold2:#d9c68c;--goldl:rgba(250,241,214,.07);--text:#f3f0e8;--muted:#978f7d;--acc:231,185,74;--acc2:201,185,143;--on-p:#150f00;--ru-blue:#b5851f;--ru-red:#e7b94a}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.003em;transition:background-color .5s ease}
+::selection{background:rgba(var(--acc),.32);color:#fff}
+html{scrollbar-color:rgba(var(--acc),.35) var(--bg)}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:rgba(var(--acc),.28);border-radius:10px;border:2px solid var(--bg)}::-webkit-scrollbar-thumb:hover{background:rgba(var(--acc),.5)}
+/* ═══ ТИПОГРАФИКА ═══ */
+h1,h2,.st,.gate-title,.hero-title{letter-spacing:-.025em}
+.ss,.pd,.pc-li,.tac-row,.story-card p{line-height:1.6}
+.pv,.mc-num,.amount,.pm-price,.trk-stat b,.pmap *{font-variant-numeric:tabular-nums}
+.stag{color:rgba(var(--acc),.95)}
+/* ═══ КНОПКИ И АКЦЕНТЫ ═══ */
+.tgbtn,.btn-p,.crypto-pay.ready,.renew-code-btn{background:linear-gradient(135deg,var(--p3),var(--p))!important;color:var(--on-p)!important;border:none!important;box-shadow:0 8px 26px rgba(var(--acc),.26)!important}
+.tgbtn:hover,.btn-p:hover,.crypto-pay.ready:hover,.renew-code-btn:hover{filter:brightness(1.07);transform:translateY(-2px);box-shadow:0 12px 34px rgba(var(--acc),.34)!important}
+.sp-num{background:linear-gradient(135deg,var(--p3),var(--p))!important;color:var(--on-p)!important}
+.trk-bar i{background:var(--p)}
+.trk-btn:hover{border-color:rgba(var(--acc),.5)}
+.trk-stat b.pos,.trk-log b.pos,.trk-logsum b.pos{color:var(--p2)}
+/* ═══ АНИМАЦИИ ═══ */
+@keyframes thIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.scheme-panel.on,.ppanel.on{animation:thIn .45s cubic-bezier(.22,1,.36,1)}
+.pcard,.sc-card,.story-card,.tc,.pc-col,.trk-card,.trk-stat,.trk-dzc{transition:transform .3s cubic-bezier(.22,1,.36,1),border-color .3s,box-shadow .3s,background .3s}
+.pcard:hover,.sc-card:hover,.story-card:hover,.tc:hover,.pc-col:hover{transform:translateY(-3px);border-color:rgba(var(--acc),.38);box-shadow:0 16px 42px rgba(0,0,0,.45),0 0 0 1px rgba(var(--acc),.1)}
+.tac-tab,.sec-tab,.ptb,.pay-tab,.trk-btn,.btn-s,.code-btn,.trk-n{transition:all .22s cubic-bezier(.22,1,.36,1)}
+.tac-tab:active,.sec-tab:active,.ptb:active,.trk-btn:active,.btn-s:active,.tgbtn:active{transform:scale(.985)}
+@keyframes accPulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--acc),0)}50%{box-shadow:0 0 0 6px rgba(var(--acc),.09)}}
+.ptb.on,.pc-col.hit{animation:accPulse 3.2s ease-in-out infinite}
+.fadein{transition-duration:.75s}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* ═══ ПЕРЕКЛЮЧАТЕЛЬ ТЕМ ═══ */
+#theme-sw{position:fixed;left:14px;bottom:14px;z-index:99999;display:flex;gap:7px;padding:7px 9px;border-radius:999px;background:rgba(10,10,10,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--border2)}
+#theme-sw button{width:16px;height:16px;border-radius:50%;border:none;padding:0;cursor:pointer;background:var(--c);opacity:.7;transition:transform .2s,opacity .2s,box-shadow .2s}
+#theme-sw button:hover{transform:scale(1.2);opacity:1}
+#theme-sw button.on{opacity:1;box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px #fff}
 </style>
 </head>
 <body class="locked">
@@ -1480,7 +1520,6 @@ function pvLoad(p){
       <button class="pay-tab on" id="pt-card" onclick="switchPT('card')">💳 Card</button>
       <button class="pay-tab" id="pt-crypto" onclick="switchPT('crypto')">🔷 Crypto</button>
       <button class="pay-tab" id="pt-skins" onclick="switchPT('skins')">🎮 Skins</button>
-      <button class="pay-tab" id="pt-stars" onclick="switchPT('stars')">⭐ Stars</button>
     </div>
 
     <div class="ppanel on" id="pp-card">
@@ -1526,10 +1565,6 @@ function pvLoad(p){
       <div id="skins-price-line" style="margin:.4rem 0;font-size:11px;color:var(--gold2);font-weight:700;min-height:16px"></div>
       <button class="how-btn" onclick="openSP()">ℹ Как пополнить скинами →</button>
     </div>
-    <div class="ppanel" id="pp-stars">
-      <div class="cur-wrap"><span class="cur on">⭐ Telegram Stars</span></div>
-      <div style="font-size:10px;color:var(--muted);margin-top:.4rem">Оплата прямо в Telegram — мгновенно</div>
-    </div>
 
     <div class="price-confirm" id="pconf" style="display:none!important"></div>
 
@@ -1555,7 +1590,7 @@ function pvLoad(p){
     </div>
 
     <div class="gate-note">Выбери тариф → оплати → напиши @zxkssen5rp → получи код</div>
-    <a href="https://t.me/zxkssen5rp" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.7rem;padding:.55rem;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);font-size:11px;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='rgba(200,200,200,.25)';this.style.color='var(--p2)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">
+    <a href="https://t.me/zxkssen5rp" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:.5rem;margin-top:.7rem;padding:.55rem;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);font-size:11px;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='rgba(var(--acc),.25)';this.style.color='var(--p2)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">
       💬 Поддержка — @zxkssen5rp
     </a>
   </div>
@@ -1570,7 +1605,7 @@ function pvLoad(p){
   <div class="nav-links">
     <span class="navgrp" data-for="robrun"><a href="#tactic">Тактика</a><a href="#tracker">Трекер</a><a href="#bankroll">По банкролу</a></span><span class="navgrp" data-for="5rp"><a href="#inside">Что внутри</a><a href="#clips">Клипы</a><a href="#files">Файлы</a></span>
     <a href="#buy">Доступ</a>
-    <button onclick="openGateUpgrade()" style="cursor:pointer;color:var(--p2);border:1px solid rgba(200,200,200,.22);border-radius:6px;padding:3px 10px;background:var(--pl);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase"><span class="up-word">Купить тактику</span></button>
+    <button onclick="openGateUpgrade()" style="cursor:pointer;color:var(--p2);border:1px solid rgba(var(--acc),.22);border-radius:6px;padding:3px 10px;background:var(--pl);font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.5px;text-transform:uppercase"><span class="up-word">Купить тактику</span></button>
   </div>
 </nav>
 
@@ -1684,7 +1719,7 @@ function pvLoad(p){
       <div class="renew-code-msg" id="renew-msg"></div>
     </div>
     <div id="post-unlock-btns" style="display:none;margin-top:1rem;flex-direction:column;gap:.6rem">
-      <a href="https://t.me/zxkssen5rp" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.6rem;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);font-size:11px;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='rgba(200,200,200,.25)';this.style.color='var(--p2)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">
+      <a href="https://t.me/zxkssen5rp" target="_blank" style="display:flex;align-items:center;justify-content:center;gap:.5rem;padding:.6rem;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--border);color:var(--muted);font-size:11px;font-weight:700;text-decoration:none;transition:all .2s" onmouseover="this.style.borderColor='rgba(var(--acc),.25)';this.style.color='var(--p2)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--muted)'">
         💬 Поддержка — @zxkssen5rp
       </a>
     </div>
@@ -1692,7 +1727,7 @@ function pvLoad(p){
   <div class="pay-blocks">
     <div class="pay-blk"><div class="pay-blk-t">💳 Card</div><div class="pgrid"><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/ru.png" alt="RU" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>RUB</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/ua.png" alt="UA" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>UAH</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/by.png" alt="BY" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>BYN</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/kz.png" alt="KZ" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>KZT</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/pl.png" alt="PL" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>PLN</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/us.png" alt="US" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>USD</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/eu.png" alt="EU" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>EUR</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/uz.png" alt="UZ" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>UZS</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/tr.png" alt="TR" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>TRY</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/br.png" alt="BR" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>BRL</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/ro.png" alt="RO" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>RON</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/ar.png" alt="AR" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>ARS</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/mx.png" alt="MX" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>MXN</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/vn.png" alt="VN" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>VND</div><div class="pi"><span class="ic"><img src="https://flagcdn.com/w40/id.png" alt="ID" style="width:24px;height:24px;object-fit:cover;border-radius:50%;display:block;margin:0 auto"></span>IDR</div></div></div>
     <div class="pay-blk"><div class="pay-blk-t">🔷 Crypto</div><div class="pgrid"><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/usdt.svg" alt="USDT" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>USDT TRC</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/usdt.svg" alt="USDT" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>USDT BSC</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/usdt.svg" alt="USDT" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>USDT TON</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/usdt.svg" alt="USDT" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>USDT ERC</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/usdt.svg" alt="USDT" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>USDT SOL</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/usdt.svg" alt="USDT" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>USDT ARB</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/usdt.svg" alt="USDT" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>USDT OP</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/usdt.svg" alt="USDT" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>USDT POLY</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/usdc.svg" alt="USDC" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>USDC ERC</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/usdc.svg" alt="USDC" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>USDC SOL</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/usdc.svg" alt="USDC" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>USDC BASE</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/usdc.svg" alt="USDC" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>USDC BSC</div><div class="pi"><span class="ic"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230098EA'/%3E%3Cpath d='M21.4 9.5H10.6C8.6 9.5 7.4 11.7 8.4 13.4L15.1 24.9C15.5 25.6 16.5 25.6 16.9 24.9L23.6 13.4C24.6 11.7 23.4 9.5 21.4 9.5ZM15.1 21.3L13.7 18.6L10.3 12.4C10.1 12.1 10.3 11.6 10.7 11.6H15.1V21.3ZM21.7 12.4L18.3 18.6L16.9 21.3V11.6H21.3C21.7 11.6 21.9 12.1 21.7 12.4Z' fill='white'/%3E%3C/svg%3E" alt="TON" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>TON</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/eth.svg" alt="ETH" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>ETH</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/btc.svg" alt="BTC" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>BTC</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/ltc.svg" alt="LTC" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>LTC</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/sol.svg" alt="SOL" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>SOL</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/trx.svg" alt="TRX" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>TRX</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/xmr.svg" alt="XMR" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>XMR</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/bnb.svg" alt="BNB" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>BNB</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/matic.svg" alt="MATIC" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>MATIC</div><div class="pi"><span class="ic"><img src="data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23213147'/%3E%3Cpath d='M16 5.5L25 10.7V21.3L16 26.5L7 21.3V10.7L16 5.5Z' stroke='%2396BEDC' stroke-width='1.8' fill='%232D374B'/%3E%3Cpath d='M16.9 11.2L21.3 19.2L19.4 20.3L16 14.1L12.6 20.3L10.7 19.2L15.1 11.2H16.9Z' fill='white'/%3E%3Cpath d='M18.6 16.5L20.4 19.8L18.8 20.7L17.1 17.6L18.6 16.5Z' fill='%2328A0F0'/%3E%3Cpath d='M16.2 18.3L17.5 20.7H14.5L15.8 18.3H16.2Z' fill='%2328A0F0'/%3E%3C/svg%3E" alt="ARB" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>ARB</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/bch.svg" alt="BCH" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>BCH</div><div class="pi"><span class="ic"><img src="https://cdn.jsdelivr.net/gh/spothq/cryptocurrency-icons@master/svg/color/dash.svg" alt="DASH" style="width:24px;height:24px;object-fit:contain;border-radius:50%;display:block;margin:0 auto"></span>DASH</div></div></div>
-    <div class="pay-blk" id="buy-skins-blk" style="border-color:rgba(200,200,200,.09)">
+    <div class="pay-blk" id="buy-skins-blk" style="border-color:rgba(var(--acc),.09)">
       <div class="pay-blk-t" style="color:var(--p2)">🎮 Skins — Steam</div>
       <!-- Пикер валюты -->
       <div style="font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:.4rem 0 .2rem">Валюта для цены скинов</div>
@@ -1724,7 +1759,6 @@ function pvLoad(p){
       </div>
       <div style="font-size:10px;color:var(--muted);margin-top:.4rem">Выбери игру → откроется TG с ценой</div>
     </div>
-    <div class="pay-blk"><div class="pay-blk-t">⭐ Telegram Stars</div><div style="font-size:12px;color:var(--muted)">Оплата прямо в Telegram — мгновенно</div></div>
   </div>
 </div>
 
@@ -1739,10 +1773,6 @@ function pvLoad(p){
       <div>
         <div style="font-size:9px;color:var(--muted);margin-bottom:2px">Итого</div>
         <div class="pm-price-local" id="pm-local">—</div>
-      </div>
-      <div style="text-align:right">
-        <div style="font-size:9px;color:var(--muted);margin-bottom:2px">В звёздах</div>
-        <div class="pm-price-stars" id="pm-stars">—</div>
       </div>
     </div>
     <div class="pm-btns">
@@ -1765,7 +1795,7 @@ function openPayModal(key,label){
   // читаем актуальный выбор тарифа из buy-секции
   pmStars=planStars; pmCurTier=planTier;
   document.getElementById('pm-method-name').textContent=label;
-  var tierNames={base:'Базовый — 300 ⭐',full:'Полный — 500 ⭐',vip:'VIP — 800 ⭐'};
+  var tierNames={base:'Базовый',full:'Полный',vip:'VIP'};
   var lbl=document.getElementById('pm-selected-plan-label');
   if(lbl)lbl.textContent='Тариф: '+tierNames[pmCurTier];
   // sync pm-plan buttons
@@ -1790,15 +1820,14 @@ function pmSelPlan(el,stars,tier){
 let pmSelectedUrl='';
 function pmUpdPrice(){
   const local=calcPrice(pmStars,pmKey);
-  const tierName=pmCurTier==='base'?'Базовый 300⭐':pmCurTier==='full'?'Полный 500⭐':'VIP 800⭐';
+  const tierName=pmCurTier==='base'?'Базовый':pmCurTier==='full'?'Полный':'VIP';
   const msg=`${_tgp()} хочу ${tierName} | Оплата: ${pmLabel} | Цена: ${local}`;
   pmSelectedUrl='https://t.me/zxkssen5rp?text='+encodeURIComponent(msg);
   document.getElementById('pm-local').textContent=local;
-  document.getElementById('pm-stars').textContent=pmStars+' ⭐';
 }
 function pmConfirmSelect(){
   // запоминаем выбор и показываем confirm bar
-  const tierName=pmCurTier==='base'?'Базовый 300⭐':pmCurTier==='full'?'Полный 500⭐':'VIP 800⭐';
+  const tierName=pmCurTier==='base'?'Базовый':pmCurTier==='full'?'Полный':'VIP';
   const local=document.getElementById('pm-local').textContent;
   const bar=document.getElementById('pm-confirm-bar');
   document.getElementById('pm-confirm-info').textContent=tierName+' · '+pmLabel+' · '+local;
@@ -1833,19 +1862,9 @@ document.addEventListener('DOMContentLoaded',function(){
       } else if(blkTitle.includes('Crypto')){
         // USDT TRC → key USDT
         key=code.split(' ')[0];label='🔷 '+code;
-      } else if(blkTitle.includes('Stars')){
-        key='';label='⭐ Telegram Stars';
       }
       openPayModal(key,label);
     });
-  });
-  // Stars блок тоже кликабельный
-  document.querySelectorAll('.pay-blk').forEach(function(blk){
-    const t=blk.querySelector('.pay-blk-t');
-    if(t&&t.textContent.includes('Stars')){
-      blk.style.cursor='pointer';
-      blk.addEventListener('click',function(){openPayModal('','⭐ Telegram Stars');});
-    }
   });
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closePayModal();});
@@ -1868,20 +1887,18 @@ function showToast(msg){
   for(let i=0;i<25;i++){
     const p=document.createElement('div');
     const size=Math.random()*3+1;
-    const colors=['rgba(200,200,200,.25)','rgba(20,184,166,.3)','rgba(220,220,220,.18)'];
+    const colors=['rgba(var(--acc),.25)','rgba(var(--acc2),.3)','rgba(var(--acc),.18)'];
     p.style.cssText=`position:absolute;width:${size}px;height:${size}px;border-radius:50%;background:${colors[Math.floor(Math.random()*3)]};left:${Math.random()*100}%;top:${Math.random()*100}%;animation:orbFloat ${6+Math.random()*8}s ${Math.random()*5}s ease-in-out infinite`;
     c.appendChild(p);
   }
 })();
 
 // ══ CODES — одноразовые через localStorage ══
-// 🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟 КЛЮЧИ ЗДЕСЬ 🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟
 const TIER_CODES={
   base: '',
   full: '',
   vip:  ''
 };
-// 🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟🌟
 var USED_KEY=_K('used');
 function getUsed(){try{return JSON.parse(localStorage.getItem(USED_KEY)||'[]')}catch{return[]}}
 function markUsed(code){const u=getUsed();u.push(code);localStorage.setItem(USED_KEY,JSON.stringify(u))}
@@ -1898,7 +1915,7 @@ const SYM={RUB:'₽',UAH:'₴',BYN:'Br',KZT:'₸',PLN:'zł',USD:'$',EUR:'€',UZ
 const DEC={RUB:0,UAH:0,BYN:2,KZT:0,PLN:2,USD:2,EUR:2,UZS:0,TRY:0,BRL:2,RON:2,ARS:0,MXN:0,VND:0,IDR:0,USDT:2,USDC:2,SOL:4,TON:3,ETH:6,LTC:4,TRX:1,BTC:8,MATIC:2,BNB:5,DASH:4,BCH:5,ARB:2,XMR:5};
 const CRYPTO=['USDT','USDC','SOL','TON','ETH','LTC','TRX','BTC','MATIC','BNB','DASH','BCH','ARB','XMR'];
 function calcPrice(stars,key){
-  if(!key||!FX[key]) return stars+'⭐';
+  if(!key||!FX[key]) key='RUB';
   const usd=stars*STAR_USD;const amount=usd*FX[key];const dec=DEC[key]??2;const sym=SYM[key]||key;
   const fmt=dec===0?Math.round(amount).toLocaleString('ru'):amount.toFixed(dec);
   return CRYPTO.includes(key)?`${fmt} ${sym}`:`${sym} ${fmt}`;
@@ -1909,7 +1926,6 @@ function _tierName(){return planTier==='base'?'Базовый':planTier==='full'
 function _priceKey(){
   var k;
   if(payTab==='skins') k=window.skinsCurKey||'RUB';
-  else if(payTab==='stars') k='RUB';
   else k=payKey||(payTab==='crypto'?'USDT':'RUB');
   return FX[k]?k:'RUB';
 }
@@ -1931,16 +1947,16 @@ function updCryptoBtn(){
     return;
   }
   var price=calcPrice(planStars,payKey), tn=_tierName();
-  var msg=_tgp()+' хочу доступ — '+tn+' '+planStars+'⭐ | Оплата: '+payMethod+' | Цена: '+price;
-  if(row) row.innerHTML='Тариф: <b>'+tn+' · '+planStars+' ⭐</b> &nbsp;·&nbsp; К оплате: <b>'+price+'</b>';
+  var msg=_tgp()+' хочу доступ — '+tn+' | Оплата: '+payMethod+' | Цена: '+price;
+  if(row) row.innerHTML='Тариф: <b>'+tn+'</b> &nbsp;·&nbsp; К оплате: <b>'+price+'</b>';
   btn.className='crypto-pay ready';
   btn.setAttribute('href','https://t.me/zxkssen5rp?text='+encodeURIComponent(msg));
-  btn.innerHTML='<span>✈ Оплатить '+price+'</span><small>'+tn+' '+planStars+' ⭐ · '+payMethod+' → @zxkssen5rp</small>';
+  btn.innerHTML='<span>✈ Оплатить '+price+'</span><small>'+tn+' · '+payMethod+' → @zxkssen5rp</small>';
 }
 function updLink(){
   const price=calcPrice(planStars,payKey);
   const tierName=_tierName();
-  const tierLabel=tierName+' '+planStars+'⭐';
+  const tierLabel=tierName;
   const tgbtn=document.getElementById('tgbtn');
   const confirmBtn=document.getElementById('gate-confirm-btn');
   const pc=document.getElementById('pconf');
@@ -1961,12 +1977,6 @@ function updLink(){
       tgbtn.textContent='✈ Написать @zxkssen5rp';
     }
     tgbtn.style.display='flex';
-  } else if(payTab==='stars'){
-    const msg=_tgp()+' хочу доступ — '+tierLabel+' | Оплата: Telegram Stars';
-    tgbtn.href='https://t.me/zxkssen5rp?text='+encodeURIComponent(msg);
-    tgbtn.textContent='✈ Оплатить '+tierName+' — '+planStars+' ⭐ → @zxkssen5rp';
-    tgbtn.style.display='flex';
-    confirmBtn.style.display='none';
   } else if(payTab==='crypto'){
     // оплата — синяя кнопка внутри крипто-панели, общие кнопки прячем
     confirmBtn.style.display='none';
@@ -1995,9 +2005,9 @@ function selPlan(el,stars,tier){
 }
 function switchPT(tab){
   payTab=tab;
-  ['card','crypto','skins','stars'].forEach(t=>{document.getElementById('pp-'+t).classList.toggle('on',t===tab);document.getElementById('pt-'+t).classList.toggle('on',t===tab);});
+  ['card','crypto','skins'].forEach(t=>{document.getElementById('pp-'+t).classList.toggle('on',t===tab);document.getElementById('pt-'+t).classList.toggle('on',t===tab);});
   document.querySelectorAll('.cur.on').forEach(c=>c.classList.remove('on'));document.querySelectorAll('.sgame.on').forEach(c=>c.classList.remove('on'));
-  payKey='';payMethod=tab==='stars'?'⭐ Telegram Stars':'';updLink();
+  payKey='';payMethod='';updLink();
 }
 function selCur(el,key,label){
   payKey=key;payMethod=label||key;
@@ -2246,7 +2256,7 @@ function buildTacTable(idx){
       const z=document.createElement('div');
       z.className='rn3 r3z';
       z.textContent='0';
-      z.style.cssText='width:44px;min-width:44px;height:112px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:900;border-radius:6px;background:linear-gradient(170deg,#22904a,#125628);box-shadow:'+(numHL[0]?'0 0 0 2px var(--gold),0 0 14px rgba(220,220,220,.4)':'0 2px 0 rgba(0,0,0,.5)')+';position:relative;z-index:3';
+      z.style.cssText='width:44px;min-width:44px;height:112px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:800;border-radius:6px;background:linear-gradient(170deg,#22904a,#125628);box-shadow:'+(numHL[0]?'0 0 0 2px var(--gold),0 0 14px rgba(var(--acc2),.4)':'0 2px 0 rgba(0,0,0,.5)')+';position:relative;z-index:3';
       if(numChip[0]){
         const c=numChip[0];
         // Фишка на нолике строго по серединке
@@ -2282,7 +2292,7 @@ function buildTacTable(idx){
     lbl.className='rclbl3';
     lbl.textContent='2:1';
     const hasColBet=!!colC[r];
-    lbl.style.cssText='width:34px;min-width:34px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:900;border-radius:5px;position:relative;'+(
+    lbl.style.cssText='width:34px;min-width:34px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:800;border-radius:5px;position:relative;'+(
       hasColBet
         ?'background:rgba(239,68,68,.2);border:1.5px solid #f87171;color:#fca5a5;box-shadow:0 0 12px rgba(239,68,68,.35)'
         :'color:rgba(255,255,255,.4);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08)'
@@ -2428,9 +2438,9 @@ function secUI(idx){
 function setSector(idx,s){SECTOR[idx]=s;buildTacTable(idx);buildProfitMap('pmap'+idx,idx);}
 
 // ══ ВОДЯНЫЕ ЗНАКИ ТАКТИКИ: бренд и ID покупателя ровно по краям стола, плюс подписи у легенды и профита ══
-const MK_BASE="position:absolute!important;z-index:30!important;pointer-events:none!important;display:block!important;visibility:visible!important;opacity:1!important;font:800 10px/1 Montserrat,Arial,sans-serif!important;letter-spacing:3px!important;text-transform:uppercase!important;white-space:nowrap!important;color:rgba(255,226,150,.62)!important;text-shadow:0 1px 2px rgba(0,0,0,.7)!important;";
+const MK_BASE="position:absolute!important;z-index:30!important;pointer-events:none!important;display:block!important;visibility:visible!important;opacity:1!important;font:800 10px/1 Inter,Arial,sans-serif!important;letter-spacing:3px!important;text-transform:uppercase!important;white-space:nowrap!important;color:rgba(255,226,150,.62)!important;text-shadow:0 1px 2px rgba(0,0,0,.7)!important;";
 const MK_POS={tl:"left:20px!important;top:17px!important;",bl:"left:20px!important;bottom:6px!important;",br:"right:20px!important;bottom:6px!important;"};
-const MK_LINE="display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;text-align:right!important;font:800 9px/1 Montserrat,Arial,sans-serif!important;letter-spacing:2px!important;color:rgba(255,255,255,.32)!important;margin:.5rem .3rem 0!important;text-transform:uppercase!important;";
+const MK_LINE="display:block!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;text-align:right!important;font:800 9px/1 Inter,Arial,sans-serif!important;letter-spacing:2px!important;color:rgba(255,255,255,.32)!important;margin:.5rem .3rem 0!important;text-transform:uppercase!important;";
 function ensureTacWm(){
   const id=(window.__PVC&&window.__PVC.wm)||'';
   document.querySelectorAll('.scheme-panel').forEach(p=>{
@@ -2486,16 +2496,17 @@ document.querySelectorAll('.fadein').forEach(el=>obs.observe(el));
 ['hero-canvas','hero-canvas-5'].forEach(function(_cid){
   const canvas=document.getElementById(_cid);if(!canvas)return;
   const ctx=canvas.getContext('2d');
-  let W,H,pts=[];
+  let W,H,pts=[],ACCS='200,200,200',ACC2S='160,160,160';
   function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
   resize();window.addEventListener('resize',()=>{resize();init();});
   function rand(a,b){return a+Math.random()*(b-a)}
   function init(){
+    ACCS=themeRGB('--acc');ACC2S=themeRGB('--acc2');
     pts=[];
     for(let i=0;i<80;i++){
       pts.push({x:rand(0,W),y:rand(0,H),vx:rand(-.3,.3),vy:rand(-.5,-.1),
         size:rand(.8,2.5),
-        color:['rgba(200,200,200,','rgba(20,184,166,','rgba(245,158,11,'][Math.floor(Math.random()*3)],
+        color:['rgba('+ACCS+',','rgba('+ACC2S+',','rgba('+ACCS+','][Math.floor(Math.random()*3)],
         alpha:rand(.3,.9),life:rand(0,1),speed:rand(.002,.005)});
     }
   }
@@ -2517,7 +2528,7 @@ document.querySelectorAll('.fadein').forEach(el=>obs.observe(el));
         if(dist<80){
           ctx.beginPath();ctx.moveTo(pts[i].x,pts[i].y-pts[i].life*H*.3);
           ctx.lineTo(pts[j].x,pts[j].y-pts[j].life*H*.3);
-          ctx.strokeStyle='rgba(200,200,200,'+(1-dist/80)*.08+')';ctx.lineWidth=.5;ctx.stroke();
+          ctx.strokeStyle='rgba('+ACCS+','+(1-dist/80)*.08+')';ctx.lineWidth=.5;ctx.stroke();
         }
       }
     }
@@ -2597,7 +2608,7 @@ function buildProfitMap(cid, tidx) {
   }
   h += '</div>';
   h += `<div class="profit-legend">
-    <div class="pl-item"><div class="pl-dot" style="background:rgba(200,200,200,.45)"></div>0 (×35 залёт)</div>
+    <div class="pl-item"><div class="pl-dot" style="background:rgba(var(--acc),.45)"></div>0 (×35 залёт)</div>
     <div class="pl-item"><div class="pl-dot" style="background:rgba(16,185,129,.7)"></div>Плюс</div>
     <div class="pl-item"><div class="pl-dot" style="background:rgba(255,255,255,.12)"></div>Ноль</div>
     <div class="pl-item"><div class="pl-dot" style="background:rgba(239,68,68,.2)"></div>Малый минус</div>
@@ -2660,7 +2671,7 @@ buildAllProfitMaps();
           updateSkinsPriceLine();
           // обновляем ссылку в tgbtn но НЕ открываем тг сразу — ждём кнопку подтвердить
           var tier = typeof planTier!=='undefined'?planTier:'full';
-          var tl = tier==='base'?'Базовый 300⭐':tier==='full'?'Полный 500⭐':'VIP 800⭐';
+          var tl = tier==='base'?'Базовый':tier==='full'?'Полный':'VIP';
           var ckey = window.skinsCurKey||'USD';
           var price = typeof calcPrice==='function'?calcPrice(typeof planStars!=='undefined'?planStars:300, ckey):'';
           var msg = _tgp()+' хочу купить подписку — '+tl+' | Оплата скинами: '+label+(price?' | Цена: '+price:'');
@@ -2726,21 +2737,21 @@ buildAllProfitMaps();
 </script>
 
 <!-- ══ UPDATE PURCHASE MODAL ══ -->
-<div id="upd-modal" style="display:none;position:fixed;inset:0;z-index:950;overflow-y:auto;align-items:flex-start;justify-content:center;padding:1.5rem 1rem;background:radial-gradient(ellipse at 30% 20%,rgba(220,220,220,.04),transparent 55%),radial-gradient(ellipse at 70% 80%,rgba(239,68,68,.05),transparent 55%),rgba(3,4,10,.98)">
-  <div style="width:100%;max-width:430px;margin:auto;background:var(--bg1);border:1px solid rgba(245,158,11,.25);border-radius:24px;padding:2rem 1.5rem 1.5rem;position:relative;overflow:visible;box-shadow:0 0 80px rgba(220,220,220,.05),0 24px 70px rgba(0,0,0,.7);animation:gateIn .4s ease both">
+<div id="upd-modal" style="display:none;position:fixed;inset:0;z-index:950;overflow-y:auto;align-items:flex-start;justify-content:center;padding:1.5rem 1rem;background:radial-gradient(ellipse at 30% 20%,rgba(var(--acc2),.04),transparent 55%),radial-gradient(ellipse at 70% 80%,rgba(239,68,68,.05),transparent 55%),rgba(3,4,10,.98)">
+  <div style="width:100%;max-width:430px;margin:auto;background:var(--bg1);border:1px solid rgba(245,158,11,.25);border-radius:24px;padding:2rem 1.5rem 1.5rem;position:relative;overflow:visible;box-shadow:0 0 80px rgba(var(--acc2),.05),0 24px 70px rgba(0,0,0,.7);animation:gateIn .4s ease both">
     <!-- top gradient line -->
     <div style="position:absolute;top:0;left:0;right:0;height:1px;border-radius:24px 24px 0 0;background:linear-gradient(90deg,transparent,var(--gold),var(--red),var(--gold),transparent);animation:shimmerLine 3s linear infinite"></div>
     <!-- close btn -->
     <button onclick="closeUpd()" style="position:absolute;top:14px;right:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:8px;color:var(--text);font-size:18px;width:36px;height:36px;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;z-index:10">✕</button>
     <!-- header -->
     <div style="text-align:center;margin-bottom:1.4rem">
-      <div style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:18px;font-size:28px;background:linear-gradient(135deg,rgba(220,220,220,.18),rgba(239,68,68,.3));border:1px solid rgba(245,158,11,.4);box-shadow:0 8px 28px rgba(245,158,11,.35);margin-bottom:.7rem;animation:iconPulse 2.5s ease-in-out infinite">🔄</div>
-      <h2 style="font-size:19px;font-weight:900;letter-spacing:-.3px">Одно обновление <span class="upd-word">тактики</span></h2>
+      <div style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;border-radius:18px;font-size:28px;background:linear-gradient(135deg,rgba(var(--acc2),.18),rgba(239,68,68,.3));border:1px solid rgba(245,158,11,.4);box-shadow:0 8px 28px rgba(245,158,11,.35);margin-bottom:.7rem;animation:iconPulse 2.5s ease-in-out infinite">🔄</div>
+      <h2 style="font-size:19px;font-weight:800;letter-spacing:-.3px">Одно обновление <span class="upd-word">тактики</span></h2>
       <p style="font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:1px;text-transform:uppercase">Разовый доступ к новой версии</p>
     </div>
     <!-- fixed price badge -->
-    <div style="display:flex;align-items:center;justify-content:center;gap:.5rem;background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(239,68,68,.08));border:1px solid rgba(220,220,220,.18);border-radius:14px;padding:.7rem 1rem;margin-bottom:1rem">
-      <span style="font-size:22px;font-weight:900;color:var(--gold2)">300 ⭐</span>
+    <div style="display:flex;align-items:center;justify-content:center;gap:.5rem;background:linear-gradient(135deg,rgba(245,158,11,.12),rgba(239,68,68,.08));border:1px solid rgba(var(--acc2),.18);border-radius:14px;padding:.7rem 1rem;margin-bottom:1rem">
+      <span id="upd-fixed-price" style="font-size:22px;font-weight:800;color:var(--gold2)">—</span>
       <span style="font-size:10px;color:var(--muted);letter-spacing:.5px;text-transform:uppercase">фиксированная цена</span>
     </div>
     <!-- pay tabs -->
@@ -2748,7 +2759,6 @@ buildAllProfitMaps();
       <button class="pay-tab on" id="upt-card" onclick="switchUPT('card')">💳 Card</button>
       <button class="pay-tab" id="upt-crypto" onclick="switchUPT('crypto')">🔷 Crypto</button>
       <button class="pay-tab" id="upt-skins" onclick="switchUPT('skins')">🎮 Skins</button>
-      <button class="pay-tab" id="upt-stars" onclick="switchUPT('stars')">⭐ Stars</button>
     </div>
     <!-- panels -->
     <div class="ppanel on" id="upp-card">
@@ -2790,17 +2800,12 @@ buildAllProfitMaps();
       <div id="upd-skins-price-line" style="margin:.4rem 0;font-size:11px;color:var(--gold2);font-weight:700;min-height:16px"></div>
       <button class="how-btn" onclick="openSP()">ℹ Как пополнить скинами →</button>
     </div>
-    <div class="ppanel" id="upp-stars">
-      <div class="cur-wrap"><span class="cur on">⭐ Telegram Stars</span></div>
-      <div style="font-size:10px;color:var(--muted);margin-top:.4rem">Оплата прямо в Telegram — мгновенно</div>
-    </div>
     <!-- price confirm -->
     <div class="price-confirm" id="upconf">
       <div>
-        <div class="amount" id="upamt">300 ⭐</div>
+        <div class="amount" id="upamt">—</div>
         <div id="upway" style="font-size:9px;color:var(--muted);margin-top:2px"></div>
       </div>
-      <div style="font-size:10px;color:var(--muted);text-align:right">≈ <span id="upstars"></span> ⭐</div>
     </div>
     <!-- tg button -->
     <a id="upd-tgbtn" href="https://t.me/zxkssen5rp" target="_blank" class="tgbtn" style="background:linear-gradient(135deg,rgba(180,80,20,1),var(--gold),rgba(220,100,30,1))">✈ Написать @zxkssen5rp</a>
@@ -2824,7 +2829,7 @@ function openUpd(){
   if(mbl){mbl.style.backdropFilter='blur(0px)';mbl.style.webkitBackdropFilter='blur(0px)';}
   updKey=''; updMethod=''; updTab='card';
   // reset tabs
-  ['card','crypto','skins','stars'].forEach(t=>{
+  ['card','crypto','skins'].forEach(t=>{
     const btn=document.getElementById('upt-'+t);
     if(btn) btn.classList.toggle('on', t==='card');
     const pan=document.getElementById('upp-'+t);
@@ -2841,11 +2846,11 @@ function closeUpd(){
 }
 function switchUPT(tab){
   updTab=tab;
-  ['card','crypto','skins','stars'].forEach(t=>{
+  ['card','crypto','skins'].forEach(t=>{
     document.getElementById('upt-'+t).classList.toggle('on',t===tab);
     document.getElementById('upp-'+t).classList.toggle('on',t===tab);
   });
-  updKey=''; updMethod=(tab==='stars'?'⭐ Telegram Stars':'');
+  updKey=''; updMethod='';
   updUptLink();
 }
 function selUptCur(el,key,label){
@@ -2856,7 +2861,7 @@ function selUptCur(el,key,label){
 }
 function updUptLink(){
   const price=calcPrice(UPD_STARS, updKey);
-  let msg=_tgp()+' хочу купить одно обновление '+_updWord()+' — 300⭐';
+  let msg=_tgp()+' хочу купить одно обновление '+_updWord();
   if(updTab==='skins' && window.updSkinsGameLabel){
     const skinPrice=calcPrice(UPD_STARS, window.updSkinsCurKey||'USD');
     msg+=' | Оплата скинами: '+window.updSkinsGameLabel+' | Цена: '+skinPrice;
@@ -2865,22 +2870,10 @@ function updUptLink(){
   }
   document.getElementById('upd-tgbtn').href='https://t.me/zxkssen5rp?text='+encodeURIComponent(msg);
   const pc=document.getElementById('upconf');
-  if(updKey){
-    document.getElementById('upamt').textContent=price;
-    document.getElementById('upway').textContent=updMethod;
-    document.getElementById('upstars').textContent='300';
-    pc.style.display='flex';
-  } else if(updTab==='stars'){
-    document.getElementById('upamt').textContent='300 ⭐';
-    document.getElementById('upway').textContent='Telegram Stars';
-    document.getElementById('upstars').textContent='';
-    pc.style.display='flex';
-  } else {
-    document.getElementById('upamt').textContent='300 ⭐';
-    document.getElementById('upway').textContent='';
-    document.getElementById('upstars').textContent='';
-    pc.style.display='flex';
-  }
+  document.getElementById('upamt').textContent=updKey?price:calcPrice(UPD_STARS,'RUB');
+  document.getElementById('upway').textContent=updKey?updMethod:'';
+  const fp=document.getElementById('upd-fixed-price'); if(fp) fp.textContent=calcPrice(UPD_STARS,'RUB');
+  pc.style.display='flex';
 }
 // close on backdrop click
 document.getElementById('upd-modal').addEventListener('click',function(e){if(e.target===this)closeUpd()});
@@ -2946,7 +2939,7 @@ function buySelectPlan(el, stars, tier){
 var PLAN_INFO = {
   base: {
     title: '300 — Базовый',
-    color: 'rgba(200,200,200,.5)',
+    color: 'rgba(var(--acc),.5)',
     items: [
       ['✅','1 тактика — Тактика 1 (8 фишек)'],
       ['✅','Под один баланс — от 100 000'],
@@ -3040,7 +3033,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePlan
 </script>
 
 <style>
-.plan-info-btn{position:absolute;top:7px;right:8px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#b45309,#f59e0b);border:none;color:#0a0a12;font-size:12px;font-weight:900;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;z-index:10;box-shadow:0 2px 10px rgba(245,158,11,.5);transition:transform .15s;pointer-events:all}
+.plan-info-btn{position:absolute;top:7px;right:8px;width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#b45309,#f59e0b);border:none;color:#0a0a12;font-size:12px;font-weight:800;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center;z-index:10;box-shadow:0 2px 10px rgba(245,158,11,.5);transition:transform .15s;pointer-events:all}
 .plan-info-btn:hover{transform:scale(1.2);box-shadow:0 4px 16px rgba(245,158,11,.7)}
 .plan-info-btn:active{transform:scale(.95)}
 #plan-info-overlay{display:none}
@@ -3063,7 +3056,7 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePlan
   display:flex;align-items:center;justify-content:center;gap:.5rem;
   width:100%;padding:.9rem;border-radius:14px;
   background:linear-gradient(135deg,#b45309,#f59e0b);
-  color:#0a0a12;font-size:14px;font-weight:900;
+  color:#0a0a12;font-size:14px;font-weight:800;
   text-decoration:none;letter-spacing:.3px;
   box-shadow:0 4px 24px rgba(245,158,11,.4);
   transition:all .2s
@@ -3154,21 +3147,19 @@ document.addEventListener('keydown', function(e){ if(e.key==='Escape') closePlan
         var selPlan = document.querySelector('.pm-plan.on');
         if(selPlan){
           var ppv = selPlan.querySelector('.ppv');
-          // звёзды прямо из текста "300 ⭐"
+          // цена тарифа из текста
           if(ppv){ var s=parseInt(ppv.textContent); if(s) tierStars=s; }
-          // tier по количеству звёзд
+          // tier по цене
           if(tierStars===500) tier='full';
           else if(tierStars===800) tier='vip';
           else tier='base';
         }
         var tierName = nameMap[tier]||'Базовый';
-        var priceStr, starsStr;
+        var priceStr;
         if(tierStars && tierName){
           priceStr = tierName+': '+fmtSkinPrice(tierStars, buySkinsCur);
-          starsStr = tierStars+' ⭐ ('+tierName+')';
         } else {
           priceStr = PLANS.map(function(p){return p.name+': '+fmtSkinPrice(p.stars, buySkinsCur);}).join(' / ');
-          starsStr = PLANS.map(function(p){return p.stars+' ⭐ ('+p.name+')'}).join(' / ');
         }
 
         // цены всех трёх тарифов
@@ -3222,7 +3213,7 @@ function _applyRobrunAccess(tier){
       bankroll.style.overflow='hidden';
       var lockDiv = document.createElement('div');
       lockDiv.style.cssText='position:absolute;inset:0;background:rgba(5,7,16,.85);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;border-radius:16px;gap:.5rem';
-      lockDiv.innerHTML='<div style="font-size:28px">🔒</div><div style="font-size:13px;font-weight:800;color:rgba(255,255,255,.7)">Доступно в Полном тарифе</div><a href="#buy" style="font-size:11px;color:var(--teal2);font-weight:700;text-decoration:none">↑ Купить Полный — 500 ⭐ ≈ '+(typeof calcPrice==='function'?calcPrice(500,typeof _priceKey==='function'?_priceKey():'RUB'):'')+'</a>';
+      lockDiv.innerHTML='<div style="font-size:28px">🔒</div><div style="font-size:13px;font-weight:800;color:rgba(255,255,255,.7)">Доступно в Полном тарифе</div><a href="#buy" style="font-size:11px;color:var(--teal2);font-weight:700;text-decoration:none">↑ Купить Полный — '+(typeof calcPrice==='function'?calcPrice(500,typeof _priceKey==='function'?_priceKey():'RUB'):'')+'</a>';
       var _old=bankroll.querySelector('[style*="backdrop-filter"]');if(_old)_old.remove();
       bankroll.appendChild(lockDiv);
     }
@@ -3286,7 +3277,7 @@ function applyTierAccess(tier){
             if(m[i]){tier=m[i].t;stars=m[i].s;}
           }
         });
-        var tl=tier==='base'?'Базовый 300⭐':tier==='full'?'Полный 500⭐':'VIP 800⭐';
+        var tl=tier==='base'?'Базовый':tier==='full'?'Полный':'VIP';
         var text=_tgp()+' хочу купить подписку — '+tl+' | Оплата скинами: '+g.label;
         var url='https://t.me/zxkssen5rp?text='+encodeURIComponent(text);
         var btn=document.getElementById('skin-pay-btn');
@@ -3307,7 +3298,7 @@ function applyTierAccess(tier){
       payBtn.href='#';
       payBtn.target='_blank';
       payBtn.textContent='✈ Выбери игру выше';
-      payBtn.style.cssText='display:block;width:100%;margin-top:.5rem;padding:.7rem;border-radius:10px;background:linear-gradient(135deg,#1a1a1a,#4a4a4a);border:1px solid rgba(200,200,200,.2);color:#e0e0e0;font-size:13px;font-weight:800;text-align:center;text-decoration:none;box-sizing:border-box;opacity:.5;cursor:default;';
+      payBtn.style.cssText='display:block;width:100%;margin-top:.5rem;padding:.7rem;border-radius:10px;background:linear-gradient(135deg,#1a1a1a,#4a4a4a);border:1px solid rgba(var(--acc),.2);color:#e0e0e0;font-size:13px;font-weight:800;text-align:center;text-decoration:none;box-sizing:border-box;opacity:.5;cursor:default;';
       ppSkins.insertBefore(payBtn, ppSkins.querySelector('button'));
     }
   }
@@ -3361,12 +3352,12 @@ if(ri) ri.addEventListener('keydown',function(e){if(e.key==='Enter')window.tryRe
 
 <!-- ── FLOATING SUPPORT ── -->
 <div id="float-support" style="display:none;position:fixed;bottom:1.4rem;right:1.4rem;z-index:800;flex-direction:column;align-items:flex-end;gap:8px">
-  <div id="float-menu" style="display:none;background:#0c0c0c;border:1px solid rgba(200,200,200,.18);border-radius:14px;padding:.8rem;min-width:180px;box-shadow:0 12px 40px rgba(0,0,0,.85);animation:gateIn .2s ease both">
-    <a href="https://t.me/zxkssen5rp" target="_blank" style="display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border-radius:9px;text-decoration:none;color:#e2e8f0;font-size:12px;font-weight:700;transition:background .15s" onmouseover="this.style.background='rgba(200,200,200,.08)'" onmouseout="this.style.background='transparent'">
+  <div id="float-menu" style="display:none;background:#0c0c0c;border:1px solid rgba(var(--acc),.18);border-radius:14px;padding:.8rem;min-width:180px;box-shadow:0 12px 40px rgba(0,0,0,.85);animation:gateIn .2s ease both">
+    <a href="https://t.me/zxkssen5rp" target="_blank" style="display:flex;align-items:center;gap:.6rem;padding:.55rem .7rem;border-radius:9px;text-decoration:none;color:#e2e8f0;font-size:12px;font-weight:700;transition:background .15s" onmouseover="this.style.background='rgba(var(--acc),.08)'" onmouseout="this.style.background='transparent'">
       <span style="font-size:16px">💬</span> Поддержка @zxkssen5rp
     </a>
   </div>
-  <button onclick="var m=document.getElementById('float-menu');m.style.display=m.style.display==='none'?'block':'none'" style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#1a1a1a,#4a4a4a);border:1px solid rgba(200,200,200,.2);cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .2s" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">💬</button>
+  <button onclick="var m=document.getElementById('float-menu');m.style.display=m.style.display==='none'?'block':'none'" style="width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#1a1a1a,#4a4a4a);border:1px solid rgba(var(--acc),.2);cursor:pointer;box-shadow:0 6px 24px rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;font-size:22px;transition:transform .2s" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">💬</button>
 </div>
 
 <script>
@@ -3994,6 +3985,25 @@ pvRevalidate();
     save();render();
   });
   render();
+})();
+</script>
+<div id="theme-sw" role="group" aria-label="Тема оформления">
+  <button data-th="emerald" title="Изумруд" style="--c:#34d399"></button>
+  <button data-th="carbon" title="Карбон" style="--c:#c0c0c0"></button>
+  <button data-th="ruby" title="Рубин" style="--c:#ef5b68"></button>
+  <button data-th="gold" title="Золото" style="--c:#e7b94a"></button>
+</div>
+<script>
+(function(){
+  var box=document.getElementById('theme-sw');if(!box)return;
+  function mark(){var cur=document.documentElement.getAttribute('data-theme');box.querySelectorAll('button').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-th')===cur);});}
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-th]');if(!b)return;
+    var th=b.getAttribute('data-th');document.documentElement.setAttribute('data-theme',th);
+    try{localStorage.setItem('pv_theme',th);}catch(_){}
+    mark();setTimeout(function(){window.dispatchEvent(new Event('resize'));},60);   // перерисовать canvas героя в цвете темы
+  });
+  mark();
 })();
 </script>
 </body>
